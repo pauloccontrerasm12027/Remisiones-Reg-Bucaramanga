@@ -4,34 +4,354 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Remisiones Regional Bucaramanga — Analizador Diario</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Librería Excel (con respaldo automático si la red bloquea CDN) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f4f6f9;
-      color: #1e293b;
+    /* ==========================================================================
+       ESTILOS NATIVOS 100% AUTOCONTENIDOS (SIN DEPENDENCIAS EXTERNAS)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .panel-box {
-      background: #ffffff;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f3f5f8;
+      color: #1e293b;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button, input, select {
+      font-family: inherit;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* BARRA SUPERIOR OSCURA */
+    .top-header {
+      background-color: #0b1320;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #114b46;
+      border: 1px solid #14b8a6;
+      color: #5eead4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .brand-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-secure {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: #064e3b;
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+      display: inline-block;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-blue {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .btn-blue:hover { background-color: #2563eb; }
+    .btn-teal {
+      background-color: #0d9488;
+      color: #ffffff;
+    }
+    .btn-teal:hover { background-color: #0f766e; }
+    .btn-dark {
+      background-color: #1e293b;
+      border-color: #475569;
+      color: #ffffff;
+    }
+    .btn-dark:hover { background-color: #334155; }
+    .btn-light {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .btn-light:hover { background-color: #f8fafc; }
+
+    /* CONTENEDOR PRINCIPAL */
+    .main-container {
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .panel {
+      background-color: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
+      padding: 16px 18px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
+
+    /* PANEL SUPERIOR: REGLAS ACTIVAS + 5 KPI PASTEL */
+    .top-panel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .rules-col {
+      flex: 1 1 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rules-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag-reglas {
+      background-color: #d1fae5;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .tag-catalog {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tag-catalog:hover { background-color: #dbeafe; }
+    .strip-box {
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .strip-gray {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    .strip-blue {
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      color: #1e40af;
+    }
+
+    /* 5 RECUADROS KPI DE COLORES */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(98px, 1fr));
+      gap: 10px;
+      flex: 0 1 550px;
+    }
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); flex: 1 1 100%; }
+    }
+    .kpi-card {
+      border-radius: 11px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid #e2e8f0;
+    }
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+    .kpi-gray { background-color: #f8fafc; border-color: #e2e8f0; color: #0f172a; }
+    .kpi-gray .kpi-label { color: #475569; }
+    .kpi-yellow { background-color: #fefce8; border-color: #fde047; color: #a16207; }
+    .kpi-yellow .kpi-label { color: #854d0e; }
+    .kpi-green { background-color: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .kpi-green .kpi-label { color: #065f46; }
+    .kpi-orange { background-color: #fff7ed; border-color: #fdba74; color: #c2410c; }
+    .kpi-orange .kpi-label { color: #9a3412; }
+    .kpi-blue { background-color: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .kpi-blue .kpi-label { color: #1e40af; }
+
+    /* MAPEO DE COLUMNAS */
+    .mapper-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      background-color: #fffbeb;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .mapper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .mapper-grid label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .mapper-grid select {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 12px;
+    }
+
+    /* SECCIÓN DE TARJETAS DE IPS (5 COLUMNAS COMO LA FOTO) */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .section-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      width: 230px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #0d9488;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15);
+    }
+    .ips-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 1200px) { .ips-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .ips-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .ips-grid { grid-template-columns: 1fr; } }
+
     .ips-card {
       border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
       background-color: #ffffff;
-      transition: all 0.18s ease;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
     .ips-card:hover {
       border-color: #94a3b8;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
-    /* Estado cargado idéntico a "Clínica San Luis" en la imagen */
+    /* Tarjeta verde como "Clínica San Luis" en la foto */
     .ips-card.has-cases {
       border: 1.5px dashed #10b981;
       background-color: #ecfdf5;
@@ -39,69 +359,235 @@
     .ips-card.selected-filter {
       border: 2px solid #0d9488;
       background-color: #d1fae5;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
     }
-    .upload-pill-btn {
+    .ips-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .city-badge {
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ips-card.has-cases .city-badge {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+    .count-pill {
+      background-color: #059669;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .ips-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+      min-height: 34px;
+    }
+    .upload-btn-label {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
       background-color: #f1f5f9;
       border: 1px solid #e2e8f0;
       color: #334155;
-      transition: all 0.15s ease;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
     }
-    .ips-card.has-cases .upload-pill-btn {
+    .upload-btn-label:hover { background-color: #e2e8f0; }
+    .ips-card.has-cases .upload-btn-label {
       background-color: #ffffff;
       border-color: #a7f3d0;
       color: #065f46;
     }
-    .upload-pill-btn:hover {
-      background-color: #e2e8f0;
+
+    /* CHIPS DE ESPECIALIDADES */
+    .chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-btn:hover { background-color: #ecfdf5; border-color: #6ee7b7; }
+    .chip-btn.active {
+      background-color: #065f46;
+      border-color: #065f46;
+      color: #ffffff;
+    }
+    .chip-count {
+      background-color: rgba(0, 0, 0, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* TABLAS CON BANNERS DE COLOR COMO EL GRUPO 1 DE LA IMAGEN */
+    .table-panel {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .banner-green {
+      background-color: #065f46;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .banner-blue {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .banner-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .banner-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .banner-badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .th-green { background-color: #f0fdf4; color: #065f46; }
+    .th-blue { background-color: #eff6ff; color: #1e3a8a; }
+    td {
+      padding: 10px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+    }
+    tr:hover td { background-color: #f8fafc; }
+    .day-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .day-crit { background-color: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .day-warn { background-color: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .day-ok { background-color: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .esp-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 600;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
   <!-- BARRA SUPERIOR OSCURA -->
-  <header class="bg-[#0f172a] text-white border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-[1460px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-[#134e4a] border border-teal-500/40 flex items-center justify-center text-teal-300 font-bold text-xl shrink-0">
-          +
-        </div>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-icon">+</div>
         <div>
-          <h1 class="text-base sm:text-[17px] font-bold tracking-tight text-white leading-snug">
-            Analizador Diario de Remisiones — Regional Bucaramanga
-          </h1>
-          <p class="text-xs text-slate-400">
-            Control de Pacientes Pendientes: IPS Remitente, Especialidad Requerida y Días de Espera
-          </p>
+          <div class="brand-title">Analizador Diario de Remisiones — Regional Bucaramanga</div>
+          <div class="brand-subtitle">Control de Pacientes Pendientes: IPS Remitente, Especialidad Requerida y Días de Espera</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Badge Seguridad -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#064e3b] border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <div class="header-actions">
+        <div class="badge-secure">
+          <span class="dot-pulse"></span>
           100% Local · Cero Exposición
         </div>
 
-        <!-- Botón Privacidad -->
-        <button onclick="togglePrivacyMode()" id="btnPrivacy" class="px-3 py-1.5 rounded-lg bg-[#1e293b] hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition">
-          Ocultar Nombres
-        </button>
-
-        <!-- Botón Azul (como Cargar Maestro CIE-10) -->
-        <button onclick="document.getElementById('globalExcelInput').click()" class="px-3.5 py-1.5 rounded-lg bg-[#1d4ed8] hover:bg-blue-600 text-white text-xs font-semibold transition shadow-sm">
-          Cargar Excel Consolidado
-        </button>
-
-        <!-- Botón Verde (como Exportar Excel 4 Hojas) -->
-        <button onclick="exportReport()" class="px-3.5 py-1.5 rounded-lg bg-[#0d9488] hover:bg-teal-600 text-white text-xs font-semibold transition shadow-sm">
-          Exportar Excel (3 Hojas)
-        </button>
-
-        <!-- Botón Limpiar Todo -->
-        <button onclick="clearAllData()" class="px-3.5 py-1.5 rounded-lg bg-[#1e293b] hover:bg-rose-950 hover:border-rose-700 border border-slate-600 text-white text-xs font-semibold transition">
-          Limpiar Todo
-        </button>
+        <button class="btn btn-dark" onclick="togglePrivacyMode()" id="btnPrivacy">Ocultar Nombres</button>
+        <button class="btn btn-blue" onclick="document.getElementById('globalExcelInput').click()">Cargar Excel Consolidado</button>
+        <button class="btn btn-teal" onclick="exportReport()">Exportar Excel (3 Hojas)</button>
+        <button class="btn btn-dark" onclick="clearAllData()">Limpiar Todo</button>
 
         <input type="file" id="globalExcelInput" accept=".xlsx,.xls,.csv" multiple class="hidden" onchange="handleGlobalFiles(this.files)" />
       </div>
@@ -109,229 +595,182 @@
   </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="max-w-[1460px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4 flex-1">
+  <main class="main-container">
 
-    <!-- PANEL 1: REGLAS ACTIVAS + 5 TARJETAS KPI DE COLORES -->
-    <section class="panel-box p-4">
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        
-        <!-- Lado Izquierdo: Reglas Activas y Franjas de Clasificación -->
-        <div class="flex-1 space-y-2.5">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-md bg-[#d1fae5] text-[#065f46] text-[11px] font-extrabold tracking-wide uppercase">
-              REGLAS ACTIVAS
-            </span>
-            <span class="text-xs text-slate-700">
+    <!-- PANEL 1: REGLAS ACTIVAS + 5 RECUADROS KPI -->
+    <section class="panel">
+      <div class="top-panel-grid">
+        <div class="rules-col">
+          <div class="rules-header">
+            <span class="tag-reglas">REGLAS ACTIVAS</span>
+            <span style="font-size: 12px; color: #334155;">
               Solo casos <strong>Pendientes</strong> (Excluye Aceptados, Ubicados o Cancelados)
             </span>
-            <button onclick="downloadTemplate()" class="px-2.5 py-0.5 rounded-md bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] hover:bg-blue-100 text-xs font-semibold transition">
-              Descargar Plantilla Excel
-            </button>
-            <button onclick="loadDemoData()" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">
-              Cargar Datos Ejemplo
-            </button>
+            <button class="tag-catalog" onclick="downloadTemplate()">Plantilla Excel</button>
+            <button class="tag-catalog" onclick="loadDemoData()">Cargar Datos Ejemplo</button>
           </div>
 
-          <!-- Franja 1 (Gris/Verde suave) -->
-          <div class="rounded-lg bg-[#f8fafc] border border-[#e2e8f0] px-3 py-2 text-xs text-slate-700">
-            <strong class="text-slate-900">Cuadro 1 (Alta Prioridad / Críticos &ge; 3 días):</strong>
-            Pacientes con mayor tiempo de espera en urgencias u hospitalización que requieren gestión inmediata de referencia y contrarreferencia.
+          <div class="strip-box strip-gray">
+            <strong>Cuadro 1 (Críticos / Alta Prioridad &ge; 3 días):</strong>
+            Pacientes con mayor tiempo de espera en urgencias u hospitalización que requieren gestión inmediata de referencia.
           </div>
 
-          <!-- Franja 2 (Azul suave con texto azul como Grupo 2 en tu imagen) -->
-          <div class="rounded-lg bg-[#eff6ff] border border-[#dbeafe] px-3 py-2 text-xs text-[#1e40af]">
+          <div class="strip-box strip-blue">
             <strong>Cuadro 2 (Seguimiento Activo / 0 a 2 días):</strong>
-            Remisiones recientes en proceso de valoración por especialidad ·
-            <span id="loadedFilesStatus" class="font-semibold underline">Sin archivos cargados hoy</span>
+            Remisiones recientes en trámite por especialidad ·
+            <span id="loadedFilesStatus" style="font-weight: 700; text-decoration: underline;">Sin archivos cargados hoy</span>
           </div>
         </div>
 
-        <!-- Lado Derecho: 5 Tarjetas KPI con los mismos colores pastel de tu imagen -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 xl:w-[560px] shrink-0">
-          <!-- KPI 1: Gris -->
-          <div class="rounded-xl bg-[#f8fafc] border border-[#e2e8f0] p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">IPS CON CASOS</span>
-            <div class="mt-1 text-slate-900">
-              <span id="kpiIpsActive" class="text-xl font-extrabold">0</span><span id="kpiIpsTotal" class="text-xs font-semibold text-slate-500">/20</span>
-            </div>
+        <!-- 5 TARJETAS KPI DE COLORES -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-gray">
+            <span class="kpi-label">IPS CARGADAS</span>
+            <div class="kpi-val"><span id="kpiIpsActive">0</span><span class="kpi-sub" id="kpiIpsTotal">/20</span></div>
           </div>
-
-          <!-- KPI 2: Amarillo Pastel -->
-          <div class="rounded-xl bg-[#fefce8] border border-[#fde047] p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#854d0e]">TOTAL PENDIENTES</span>
-            <span id="kpiTotalPendientes" class="text-xl font-extrabold text-[#a16207] mt-1">0</span>
+          <div class="kpi-card kpi-yellow">
+            <span class="kpi-label">PENDIENTES</span>
+            <div class="kpi-val" id="kpiTotalPendientes">0</div>
           </div>
-
-          <!-- KPI 3: Verde Menta Pastel -->
-          <div class="rounded-xl bg-[#ecfdf5] border border-[#6ee7b7] p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#065f46]">CRÍTICOS (&ge;5 DÍAS)</span>
-            <span id="kpiCriticos" class="text-xl font-extrabold text-[#047857] mt-1">0</span>
+          <div class="kpi-card kpi-green">
+            <span class="kpi-label">CRÍTICOS (&ge;5D)</span>
+            <div class="kpi-val" id="kpiCriticos">0</div>
           </div>
-
-          <!-- KPI 4: Naranja Pastel -->
-          <div class="rounded-xl bg-[#fff7ed] border border-[#fdba74] p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#9a3412]">ALERTA (3–4 DÍAS)</span>
-            <span id="kpiAlerta" class="text-xl font-extrabold text-[#c2410c] mt-1">0</span>
+          <div class="kpi-card kpi-orange">
+            <span class="kpi-label">ALERTA (3–4D)</span>
+            <div class="kpi-val" id="kpiAlerta">0</div>
           </div>
-
-          <!-- KPI 5: Azul Pastel -->
-          <div class="col-span-2 sm:col-span-1 rounded-xl bg-[#eff6ff] border border-[#93c5fd] p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1e40af]">PROM. DÍAS</span>
-            <span id="kpiPromDias" class="text-xl font-extrabold text-[#1d4ed8] mt-1">0</span>
+          <div class="kpi-card kpi-blue">
+            <span class="kpi-label">PROM. DÍAS</span>
+            <div class="kpi-val" id="kpiPromDias">0</div>
           </div>
         </div>
       </div>
 
-      <!-- Barra desplegable de ajuste de columnas por si el Excel del usuario tiene otros encabezados -->
-      <div id="columnMapperBar" class="hidden mt-3 pt-3 border-t border-slate-200 bg-amber-50/70 rounded-xl p-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-bold text-amber-900">
-            ⚙️ Columnas detectadas en tu Excel (si alguna no coincide, selecciónala aquí):
+      <!-- AJUSTE DE COLUMNAS DEL EXCEL -->
+      <div id="columnMapperBar" class="mapper-bar hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700; color: #92400e;">
+            ⚙️ Columnas detectadas en tu Excel (verifica que coincidan):
           </span>
-          <button onclick="applyManualMapping()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">
-            Actualizar Lectura
-          </button>
+          <button class="btn btn-teal" style="padding: 4px 12px;" onclick="applyManualMapping()">Actualizar Lectura</button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+        <div class="mapper-grid">
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">IPS Origen</label>
-            <select id="mapIps" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
+            <label>IPS Origen</label>
+            <select id="mapIps"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Especialidad</label>
-            <select id="mapEsp" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
+            <label>Especialidad Requerida</label>
+            <select id="mapEsp"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Fecha / Días Espera</label>
-            <select id="mapFecha" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
+            <label>Fecha Solicitud / Días</label>
+            <select id="mapFecha"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Estado</label>
-            <select id="mapEstado" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
+            <label>Estado</label>
+            <select id="mapEstado"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Paciente</label>
-            <select id="mapPaciente" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
+            <label>Paciente</label>
+            <select id="mapPaciente"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Documento</label>
-            <select id="mapDoc" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
+            <label>Documento</label>
+            <select id="mapDoc"></select>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 2: CUADRÍCULA DE TARJETAS POR IPS (IDÉNTICA A LA CAPTURA) -->
-    <section class="panel-box p-4 sm:p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+    <!-- PANEL 2: CUADRÍCULA DE TARJETAS POR INSTITUCIÓN (5x4 COMO LA FOTO) -->
+    <section class="panel">
+      <div class="section-header">
         <div>
-          <h2 class="text-[15px] font-bold text-slate-800">
-            Carga Diaria y Estado por Institución (IPS Remitentes — Regional Bucaramanga)
-          </h2>
-          <p class="text-xs text-slate-500">
-            Sube un Excel consolidado arriba o arrastra archivos individuales en cada clínica. Haz clic en una IPS verde para filtrar sus pacientes.
-          </p>
+          <div class="section-title">Carga Diaria por Institución (1, 2 o más archivos Excel o CSV por clínica)</div>
+          <div class="section-sub">Selecciona un archivo en cada clínica o sube un Excel consolidado arriba. Haz clic en una tarjeta verde para filtrar sus casos.</div>
         </div>
-
-        <div class="flex items-center gap-2">
-          <input type="text" id="searchIpsInput" oninput="renderIpsGrid()" placeholder="Filtrar clínica o ciudad..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-teal-600 w-52 sm:w-60" />
-          <button id="btnToggleGrid" onclick="toggleIpsGrid()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
-            Contraer
-          </button>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <input type="text" id="searchIpsInput" class="search-input" oninput="renderIpsGrid()" placeholder="Filtrar clínica o ciudad..." />
+          <button class="btn btn-light" id="btnToggleGrid" onclick="toggleIpsGrid()">Contraer</button>
         </div>
       </div>
 
-      <!-- Grid de 5 columnas x 4 filas -->
-      <div id="ipsCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <!-- Se genera dinámicamente -->
+      <div id="ipsCardsContainer" class="ips-grid"></div>
+    </section>
+
+    <!-- PANEL 3: FILTROS POR ESPECIALIDAD REQUERIDA -->
+    <section class="panel">
+      <div class="chips-bar">
+        <div class="chips-list">
+          <span style="font-size: 12px; font-weight: 700; color: #0f172a; margin-right: 4px;">Especialidad requerida:</span>
+          <div id="specialtyChipsContainer" class="chips-list">
+            <span style="font-size: 12px; color: #94a3b8; font-style: italic;">Carga un Excel para visualizar especialidades...</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <input type="text" id="globalSearchInput" class="search-input" oninput="renderTables()" placeholder="Buscar paciente, cédula, diagnóstico..." />
+          <button id="btnClearFilters" class="btn btn-light hidden" style="color: #be123c; border-color: #fecdd3; background: #fff1f2;" onclick="resetFilters()">✕ Quitar filtros</button>
+        </div>
       </div>
     </section>
 
-    <!-- BARRA DE FILTROS RÁPIDOS POR ESPECIALIDAD -->
-    <section class="panel-box px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 flex-1">
-        <span class="text-xs font-bold text-slate-700 mr-1">Especialidades requeridas:</span>
-        <div id="specialtyChipsContainer" class="flex flex-wrap gap-1.5">
-          <span class="text-xs text-slate-400 italic">Carga un Excel para ver especialidades...</span>
+    <!-- CUADRO 1: BANNER VERDE OSCURO (IDÉNTICO AL BANNER INFERIOR DE TU FOTO) -->
+    <section class="table-panel">
+      <div class="banner-green">
+        <div>
+          <span class="banner-title">CUADRO 1: REMISIONES CRÍTICAS Y ALTA PRIORIDAD (&ge; 3 DÍAS DE ESPERA)</span>
+          <span class="banner-badge" id="badgeCuadro1">0 casos</span>
         </div>
+        <span class="banner-sub">GESTIÓN INMEDIATA | ORDENADO POR MAYOR TIEMPO DE ESPERA</span>
       </div>
-      <div class="flex items-center gap-2">
-        <input type="text" id="globalSearchInput" oninput="renderTables()" placeholder="Buscar paciente, cédula, diagnóstico..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-teal-600 w-56" />
-        <button id="btnClearFilters" onclick="resetFilters()" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 text-xs font-bold transition">
-          ✕ Limpiar filtros
-        </button>
-      </div>
-    </section>
-
-    <!-- CUADRO 1: BANNER VERDE ESMERALDA OSCURO (IGUAL AL DE TU IMAGEN) -->
-    <section class="panel-box overflow-hidden">
-      <div class="bg-[#065f46] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xs sm:text-[13px] font-extrabold tracking-wide uppercase">
-            CUADRO 1: REMISIONES CRÍTICAS Y ALTA PRIORIDAD (&ge; 3 DÍAS DE ESPERA)
-          </span>
-          <span id="badgeCuadro1" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold">0 casos</span>
-        </div>
-        <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-200">
-          GESTIÓN INMEDIATA | ORDENADO POR MAYOR ESPERA
-        </span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="bg-emerald-50/70 border-b border-emerald-100 text-[11px] font-bold uppercase text-emerald-950">
-              <th class="py-2.5 px-3.5">Días Espera</th>
-              <th class="py-2.5 px-3.5">IPS Origen</th>
-              <th class="py-2.5 px-3.5">Especialidad Requerida</th>
-              <th class="py-2.5 px-3.5">Paciente</th>
-              <th class="py-2.5 px-3.5">Documento</th>
-              <th class="py-2.5 px-3.5">Fecha Solicitud</th>
-              <th class="py-2.5 px-3.5">Diagnóstico / Motivo</th>
-              <th class="py-2.5 px-3.5">Estado</th>
+            <tr>
+              <th class="th-green">Días Espera</th>
+              <th class="th-green">IPS Origen</th>
+              <th class="th-green">Especialidad Requerida</th>
+              <th class="th-green">Paciente</th>
+              <th class="th-green">Documento</th>
+              <th class="th-green">Fecha Solicitud</th>
+              <th class="th-green">Diagnóstico / Motivo</th>
+              <th class="th-green">Estado</th>
             </tr>
           </thead>
-          <tbody id="tableCuadro1Body" class="divide-y divide-slate-100 text-xs text-slate-700">
-            <tr>
-              <td colspan="8" class="py-6 text-center text-slate-400">Sin remisiones críticas cargadas.</td>
-            </tr>
+          <tbody id="tableCuadro1Body">
+            <tr><td colspan="8" style="text-align: center; padding: 24px; color: #94a3b8;">Sin remisiones críticas cargadas.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- CUADRO 2: BANNER AZUL MARINO OSCURO (ESTILO GRUPO 2) -->
-    <section class="panel-box overflow-hidden">
-      <div class="bg-[#1e3a8a] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xs sm:text-[13px] font-extrabold tracking-wide uppercase">
-            CUADRO 2: REMISIONES RECIENTES Y EN SEGUIMIENTO (0 A 2 DÍAS DE ESPERA)
-          </span>
-          <span id="badgeCuadro2" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold">0 casos</span>
+    <!-- CUADRO 2: BANNER AZUL MARINO OSCURO -->
+    <section class="table-panel">
+      <div class="banner-blue">
+        <div>
+          <span class="banner-title">CUADRO 2: REMISIONES RECIENTES Y EN SEGUIMIENTO (0 A 2 DÍAS DE ESPERA)</span>
+          <span class="banner-badge" id="badgeCuadro2">0 casos</span>
         </div>
-        <span class="text-[11px] font-bold tracking-wider uppercase text-blue-200">
-          TRÁMITE ACTIVO | REGIONAL BUCARAMANGA
-        </span>
+        <span class="banner-sub">TRÁMITE ACTIVO | REGIONAL BUCARAMANGA</span>
       </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="bg-blue-50/70 border-b border-blue-100 text-[11px] font-bold uppercase text-blue-950">
-              <th class="py-2.5 px-3.5">Días Espera</th>
-              <th class="py-2.5 px-3.5">IPS Origen</th>
-              <th class="py-2.5 px-3.5">Especialidad Requerida</th>
-              <th class="py-2.5 px-3.5">Paciente</th>
-              <th class="py-2.5 px-3.5">Documento</th>
-              <th class="py-2.5 px-3.5">Fecha Solicitud</th>
-              <th class="py-2.5 px-3.5">Diagnóstico / Motivo</th>
-              <th class="py-2.5 px-3.5">Estado</th>
+            <tr>
+              <th class="th-blue">Días Espera</th>
+              <th class="th-blue">IPS Origen</th>
+              <th class="th-blue">Especialidad Requerida</th>
+              <th class="th-blue">Paciente</th>
+              <th class="th-blue">Documento</th>
+              <th class="th-blue">Fecha Solicitud</th>
+              <th class="th-blue">Diagnóstico / Motivo</th>
+              <th class="th-blue">Estado</th>
             </tr>
           </thead>
-          <tbody id="tableCuadro2Body" class="divide-y divide-slate-100 text-xs text-slate-700">
-            <tr>
-              <td colspan="8" class="py-6 text-center text-slate-400">Sin remisiones recientes cargadas.</td>
-            </tr>
+          <tbody id="tableCuadro2Body">
+            <tr><td colspan="8" style="text-align: center; padding: 24px; color: #94a3b8;">Sin remisiones recientes cargadas.</td></tr>
           </tbody>
         </table>
       </div>
@@ -340,10 +779,9 @@
   </main>
 
   <script>
-    // Catálogo de 20 IPS de Bucaramanga y Regional Santander (5x4 como en la imagen)
     const INITIAL_IPS_LIST = [
       { name: "Fundación Cardiovascular de Colombia", city: "FLORIDABLANCA" },
-      { name: "Hospital Internacional de Colombia", city: "PIEDECUESTA" },
+      { name: "Hospital Internacional", city: "PIEDECUESTA" },
       { name: "Clínica San Luis", city: "BUCARAMANGA" },
       { name: "Hospital Universitario de Santander", city: "BUCARAMANGA" },
       { name: "Clínica Foscal / Foscal Internacional", city: "FLORIDABLANCA" },
@@ -378,11 +816,7 @@
     let loadedFilesCount = 0;
 
     function normalizeStr(str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
+      return String(str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
     function inferCity(ipsName) {
@@ -401,22 +835,44 @@
       return 'BUCARAMANGA';
     }
 
-    // Carga desde botón superior (Excel consolidado)
+    // Lector CSV nativo por si la red bloquea SheetJS con archivos CSV
+    function parseCsvFallback(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const sep = lines[0].includes(';') ? ';' : ',';
+      const cols = lines[0].split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+      return lines.slice(1).map(line => {
+        const vals = line.split(sep).map(v => v.replace(/^"|"$/g, '').trim());
+        const obj = {};
+        cols.forEach((c, i) => obj[c] = vals[i] || '');
+        return obj;
+      });
+    }
+
+    async function readSpreadsheetFile(file) {
+      if (typeof XLSX !== 'undefined') {
+        const data = await file.arrayBuffer();
+        const wb = XLSX.read(data, { type: 'array', cellDates: true });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        return XLSX.utils.sheet_to_json(sheet, { defval: "" });
+      } else if (file.name.toLowerCase().endsWith('.csv')) {
+        const text = await file.text();
+        return parseCsvFallback(text);
+      } else {
+        alert("Tu red bloqueó la librería de lectura .xlsx. Por favor guarda el Excel como 'CSV (delimitado por comas)' y súbelo aquí.");
+        return [];
+      }
+    }
+
     async function handleGlobalFiles(fileList) {
       if (!fileList || fileList.length === 0) return;
       let newRows = [];
       for (const file of fileList) {
         loadedFilesCount++;
-        const data = await file.arrayBuffer();
-        const wb = XLSX.read(data, { type: 'array', cellDates: true });
-        const sheet = wb.Sheets[wb.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+        const json = await readSpreadsheetFile(file);
         newRows = newRows.concat(json);
       }
-      if (newRows.length === 0) {
-        alert("El archivo seleccionado no contiene filas con datos.");
-        return;
-      }
+      if (newRows.length === 0) return;
       rawRows = newRows;
       headers = Object.keys(rawRows[0]);
       document.getElementById('loadedFilesStatus').textContent = `${loadedFilesCount} archivo(s) cargado(s) (${rawRows.length} registros)`;
@@ -425,30 +881,24 @@
       applyManualMapping();
     }
 
-    // Carga individual desde una tarjeta de IPS específica
     async function handleSingleIpsFile(fileList, ipsName) {
       if (!fileList || fileList.length === 0) return;
       let addedRows = [];
       for (const file of fileList) {
         loadedFilesCount++;
-        const data = await file.arrayBuffer();
-        const wb = XLSX.read(data, { type: 'array', cellDates: true });
-        const sheet = wb.Sheets[wb.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
-        // Inyectar la IPS de la tarjeta si el archivo no trae columna IPS
+        const json = await readSpreadsheetFile(file);
         json.forEach(r => {
           r.__FORCED_IPS__ = ipsName;
           addedRows.push(r);
         });
       }
+      if (addedRows.length === 0) return;
       rawRows = rawRows.concat(addedRows);
-      if (rawRows.length > 0) {
-        headers = Object.keys(rawRows[0]).filter(k => k !== '__FORCED_IPS__');
-        document.getElementById('loadedFilesStatus').textContent = `${loadedFilesCount} archivo(s) cargado(s) (${rawRows.length} registros)`;
-        populateColumnMappers(headers);
-        document.getElementById('columnMapperBar').classList.remove('hidden');
-        applyManualMapping();
-      }
+      headers = Object.keys(rawRows[0]).filter(k => k !== '__FORCED_IPS__');
+      document.getElementById('loadedFilesStatus').textContent = `${loadedFilesCount} archivo(s) cargado(s) (${rawRows.length} registros)`;
+      populateColumnMappers(headers);
+      document.getElementById('columnMapperBar').classList.remove('hidden');
+      applyManualMapping();
     }
 
     function populateColumnMappers(cols) {
@@ -558,7 +1008,6 @@
           ? row.__FORCED_IPS__
           : (colIps && row[colIps]) ? String(row[colIps]).trim() : 'IPS No Especificada';
 
-        // Si viene una IPS nueva en el Excel que no estaba en las 20 iniciales, agregarla
         const existsInCatalog = ipsCatalog.some(i => normalizeStr(i.name) === normalizeStr(ips));
         if (!existsInCatalog && ips !== 'IPS No Especificada') {
           ipsCatalog.unshift({ name: ips, city: inferCity(ips) });
@@ -614,7 +1063,6 @@
       const container = document.getElementById('ipsCardsContainer');
       const search = normalizeStr(document.getElementById('searchIpsInput').value);
 
-      // Contar casos por IPS
       const counts = {};
       const maxDays = {};
       processedCases.forEach(c => {
@@ -627,43 +1075,31 @@
         !search || normalizeStr(item.name).includes(search) || normalizeStr(item.city).includes(search)
       );
 
-      // Ordenar poniendo primero las IPS que tienen casos cargados
       list.sort((a, b) => (counts[normalizeStr(b.name)] || 0) - (counts[normalizeStr(a.name)] || 0));
 
-      container.innerHTML = list.map((ips, index) => {
+      container.innerHTML = list.map(ips => {
         const key = normalizeStr(ips.name);
         const count = counts[key] || 0;
         const maxD = maxDays[key] || 0;
         const isSelected = selectedIpsFilter && normalizeStr(selectedIpsFilter) === key;
 
-        const cardClasses = [
-          'ips-card p-3.5 flex flex-col justify-between cursor-pointer',
-          count > 0 ? 'has-cases' : '',
-          isSelected ? 'selected-filter' : ''
-        ].join(' ');
+        const classes = ['ips-card'];
+        if (count > 0) classes.push('has-cases');
+        if (isSelected) classes.push('selected-filter');
 
         return `
-          <div onclick="toggleIpsFilter('${ips.name.replace(/'/g, "\\'")}')" class="${cardClasses}">
+          <div onclick="toggleIpsFilter('${ips.name.replace(/'/g, "\\'")}')" class="${classes.join(' ')}">
             <div>
-              <div class="flex items-center justify-between gap-1.5 mb-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">
-                  ${ips.city}
-                </span>
-                ${count > 0
-                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
-                      ${count} pend. · máx ${maxD}d
-                    </span>`
-                  : ''
-                }
+              <div class="ips-card-top">
+                <span class="city-badge">${ips.city}</span>
+                ${count > 0 ? `<span class="count-pill">${count} pend. · máx ${maxD}d</span>` : ''}
               </div>
-              <h3 class="text-[13px] font-bold text-slate-800 leading-snug line-clamp-2" title="${ips.name}">
-                ${ips.name}
-              </h3>
+              <div class="ips-name">${ips.name}</div>
             </div>
 
-            <div class="mt-3" onclick="event.stopPropagation()">
-              <label class="upload-pill-btn w-full py-1.5 px-2.5 rounded-lg text-[11px] font-semibold flex items-center justify-center cursor-pointer text-center">
-                <span>${count > 0 ? `✓ ${count} caso(s) · Añadir Excel` : 'Subir archivo (Excel, CSV)'}</span>
+            <div onclick="event.stopPropagation()">
+              <label class="upload-btn-label">
+                ${count > 0 ? `✓ ${count} caso(s) · Añadir Excel` : 'Subir 1 o 2 archivos (Excel, CSV)'}
                 <input type="file" accept=".xlsx,.xls,.csv" multiple class="hidden" onchange="handleSingleIpsFile(this.files, '${ips.name.replace(/'/g, "\\'")}')" />
               </label>
             </div>
@@ -675,7 +1111,7 @@
     function renderSpecialtyChips() {
       const container = document.getElementById('specialtyChipsContainer');
       if (processedCases.length === 0) {
-        container.innerHTML = `<span class="text-xs text-slate-400 italic">Carga un Excel para ver especialidades...</span>`;
+        container.innerHTML = `<span style="font-size: 12px; color: #94a3b8; font-style: italic;">Carga un Excel para visualizar especialidades...</span>`;
         return;
       }
 
@@ -688,13 +1124,9 @@
       container.innerHTML = sorted.map(([esp, count]) => {
         const active = selectedSpecialtyFilter === esp;
         return `
-          <button onclick="toggleSpecialtyFilter('${esp.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition flex items-center gap-1.5 ${
-            active
-              ? 'bg-[#065f46] text-white border-[#065f46]'
-              : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border-slate-200'
-          }">
+          <button onclick="toggleSpecialtyFilter('${esp.replace(/'/g, "\\'")}')" class="chip-btn ${active ? 'active' : ''}">
             <span>${esp}</span>
-            <span class="px-1.5 py-0.2 rounded bg-black/10 text-[11px] font-bold">${count}</span>
+            <span class="chip-count">${count}</span>
           </button>
         `;
       }).join('');
@@ -725,15 +1157,10 @@
 
     function buildRowsHtml(list, emptyMsg) {
       if (list.length === 0) {
-        return `<tr><td colspan="8" class="py-6 text-center text-slate-400">${emptyMsg}</td></tr>`;
+        return `<tr><td colspan="8" style="text-align: center; padding: 24px; color: #94a3b8;">${emptyMsg}</td></tr>`;
       }
       return list.map(c => {
-        const badge = c.dias >= 5
-          ? 'bg-rose-100 text-rose-800 border-rose-200 font-extrabold'
-          : c.dias >= 3
-            ? 'bg-amber-100 text-amber-800 border-amber-200 font-bold'
-            : 'bg-blue-100 text-blue-800 border-blue-200 font-semibold';
-
+        const pillClass = c.dias >= 5 ? 'day-crit' : c.dias >= 3 ? 'day-warn' : 'day-ok';
         const pacName = privacyMode
           ? c.paciente.split(' ').map(w => w[0] + '***').join(' ')
           : c.paciente;
@@ -742,30 +1169,20 @@
           : c.documento;
 
         return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-3.5 whitespace-nowrap">
-              <span class="px-2.5 py-0.5 rounded-full border text-[11px] ${badge}">
-                ${c.dias} ${c.dias === 1 ? 'día' : 'días'}
-              </span>
+          <tr>
+            <td style="white-space: nowrap;">
+              <span class="day-pill ${pillClass}">${c.dias} ${c.dias === 1 ? 'día' : 'días'}</span>
             </td>
-            <td class="py-2.5 px-3.5 font-bold text-slate-800">
-              ${c.ips}
-              <span class="block text-[10px] font-normal text-slate-400">${c.city}</span>
+            <td>
+              <strong style="color: #0f172a;">${c.ips}</strong>
+              <div style="font-size: 10px; color: #64748b;">${c.city}</div>
             </td>
-            <td class="py-2.5 px-3.5">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold border border-slate-200">
-                ${c.especialidad}
-              </span>
-            </td>
-            <td class="py-2.5 px-3.5 font-medium text-slate-800">${pacName}</td>
-            <td class="py-2.5 px-3.5 font-mono text-slate-600">${pacDoc}</td>
-            <td class="py-2.5 px-3.5 text-slate-500 whitespace-nowrap">${c.fechaTexto}</td>
-            <td class="py-2.5 px-3.5 text-slate-600 max-w-xs truncate" title="${c.diagnostico}">${c.diagnostico}</td>
-            <td class="py-2.5 px-3.5">
-              <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">
-                ${c.estado}
-              </span>
-            </td>
+            <td><span class="esp-pill">${c.especialidad}</span></td>
+            <td style="font-weight: 600;">${pacName}</td>
+            <td style="font-family: monospace;">${pacDoc}</td>
+            <td style="white-space: nowrap; color: #64748b;">${c.fechaTexto}</td>
+            <td style="max-width: 240px;">${c.diagnostico}</td>
+            <td><span class="status-pill">${c.estado}</span></td>
           </tr>
         `;
       }).join('');
@@ -815,6 +1232,15 @@
     }
 
     function downloadTemplate() {
+      if (typeof XLSX === 'undefined') {
+        const csvContent = "IPS Origen;Especialidad Requerida;Fecha Solicitud;Estado;Paciente;Documento;Diagnostico\nClínica San Luis;Neurocirugía;20/11/2026;Pendiente;Carlos Andrés Gómez;91234567;Trauma craneoencefálico\n";
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Plantilla_Remisiones_Bucaramanga.csv";
+        link.click();
+        return;
+      }
       const sample = [
         { "IPS Origen": "Clínica San Luis", "Especialidad Requerida": "Neurocirugía", "Fecha Solicitud": new Date(Date.now() - 6 * 86400000).toLocaleDateString('es-CO'), "Estado": "Pendiente", "Paciente": "Carlos Andrés Gómez", "Documento": "91234567", "Diagnóstico": "Trauma craneoencefálico" },
         { "IPS Origen": "Hospital Regional de San Gil", "Especialidad Requerida": "Hemodinamia / Cardiología", "Fecha Solicitud": new Date(Date.now() - 2 * 86400000).toLocaleDateString('es-CO'), "Estado": "Pendiente", "Paciente": "María Fernanda Díaz", "Documento": "63456789", "Diagnóstico": "Síndrome coronario agudo" }
@@ -828,6 +1254,10 @@
     function exportReport() {
       if (processedCases.length === 0) {
         alert("Carga un archivo Excel o los datos de ejemplo primero.");
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        alert("La red bloqueó la exportación .xlsx, pero puedes usar Ctrl+P para guardar como PDF.");
         return;
       }
       const detalle = processedCases.map(c => ({
@@ -883,7 +1313,6 @@
       applyManualMapping();
     }
 
-    // Inicializar
     renderAll();
   </script>
 </body>
