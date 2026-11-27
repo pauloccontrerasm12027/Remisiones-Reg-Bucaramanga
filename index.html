@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Remisiones Regional Bucaramanga — Analizador Diario</title>
+  <title>Panorama Nacional y Regional — Remisiones</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <style>
     *, *::before, *::after {
@@ -13,7 +13,7 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f3f5f8;
+      background-color: #f0f4f8;
       color: #1e293b;
       line-height: 1.4;
       min-height: 100vh;
@@ -33,7 +33,7 @@
       z-index: 30;
     }
     .header-inner {
-      max-width: 1540px;
+      max-width: 1560px;
       margin: 0 auto;
       padding: 12px 24px;
       display: flex;
@@ -51,9 +51,9 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background-color: #114b46;
-      border: 1px solid #14b8a6;
-      color: #5eead4;
+      background-color: #0f4c81;
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -65,12 +65,10 @@
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
-      letter-spacing: -0.01em;
     }
     .brand-subtitle {
       font-size: 12px;
       color: #94a3b8;
-      margin-top: 1px;
     }
     .header-actions {
       display: flex;
@@ -110,8 +108,8 @@
       justify-content: center;
       gap: 6px;
     }
-    .btn-blue { background-color: #1d4ed8; color: #ffffff; }
-    .btn-blue:hover { background-color: #2563eb; }
+    .btn-blue { background-color: #0284c7; color: #ffffff; }
+    .btn-blue:hover { background-color: #0369a1; }
     .btn-teal { background-color: #0d9488; color: #ffffff; }
     .btn-teal:hover { background-color: #0f766e; }
     .btn-dark { background-color: #1e293b; border-color: #475569; color: #ffffff; }
@@ -121,104 +119,27 @@
 
     /* CONTENEDOR PRINCIPAL */
     .main-container {
-      max-width: 1540px;
+      max-width: 1560px;
       width: 100%;
       margin: 0 auto;
       padding: 16px 24px 32px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       flex: 1;
     }
     .panel {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 15px 18px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
-    /* PANEL SUPERIOR: REGLAS ACTIVAS + 5 KPI PASTEL */
-    .top-panel-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .rules-col {
-      flex: 1 1 560px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .rules-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .tag-reglas {
-      background-color: #d1fae5;
-      color: #065f46;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    /* 5 RECUADROS KPI DE COLORES */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(100px, 1fr));
-      gap: 10px;
-      flex: 0 1 560px;
-    }
-    @media (max-width: 768px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); flex: 1 1 100%; }
-    }
-    .kpi-card {
-      border-radius: 11px;
-      padding: 12px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border: 1px solid #e2e8f0;
-    }
-    .kpi-label {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .kpi-val {
-      font-size: 21px;
-      font-weight: 800;
-      margin-top: 3px;
-    }
-    .kpi-sub {
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.75;
-    }
-    .kpi-gray { background-color: #f8fafc; border-color: #e2e8f0; color: #0f172a; }
-    .kpi-gray .kpi-label { color: #475569; }
-    .kpi-yellow { background-color: #fefce8; border-color: #fde047; color: #a16207; }
-    .kpi-yellow .kpi-label { color: #854d0e; }
-    .kpi-green { background-color: #ecfdf5; border-color: #6ee7b7; color: #047857; }
-    .kpi-green .kpi-label { color: #065f46; }
-    .kpi-orange { background-color: #fff7ed; border-color: #fdba74; color: #c2410c; }
-    .kpi-orange .kpi-label { color: #9a3412; }
-    .kpi-blue { background-color: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    .kpi-blue .kpi-label { color: #1e40af; }
-
-    /* ZONA DE CARGA DIRECTA DEL ARCHIVO */
+    /* ZONA DE CARGA + KPI */
     .drop-banner {
-      border: 2px dashed #93c5fd;
-      background-color: #f8fafc;
+      border: 2px dashed #7dd3fc;
+      background-color: #f0f9ff;
       border-radius: 12px;
       padding: 12px 16px;
       display: flex;
@@ -230,11 +151,201 @@
       transition: all 0.15s ease;
     }
     .drop-banner:hover {
-      border-color: #1d4ed8;
-      background-color: #eff6ff;
+      border-color: #0284c7;
+      background-color: #e0f2fe;
     }
 
-    /* PANEL DE FILTROS GEOGRÁFICOS: 5 REGIONALES + CIUDAD + IPS */
+    /* ==========================================================================
+       SECCIÓN PANORAMA NACIONAL (ESTILO POWER BI / IMAGEN DE REFERENCIA)
+       ========================================================================== */
+    .panorama-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 1080px) {
+      .panorama-grid { grid-template-columns: 1fr; }
+    }
+    .panorama-banner-pill {
+      background-color: #0b4a75;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(11, 74, 117, 0.25);
+    }
+    .sub-chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* TREEMAP POR REGIONAL + KPI CENTRAL */
+    .treemap-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .treemap-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 74px;
+      gap: 3px;
+      background-color: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      min-height: 152px;
+    }
+    .tm-tile {
+      padding: 8px 10px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+      position: relative;
+    }
+    .tm-tile:hover { filter: brightness(1.08); }
+    .tm-tile.active-tm {
+      outline: 3px solid #f59e0b;
+      z-index: 2;
+    }
+    .tm-name {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tm-metric {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+    .big-stat-box {
+      text-align: center;
+      padding: 10px 6px;
+      border-left: 1px solid #e2e8f0;
+    }
+    .big-stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .big-stat-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    /* BARRAS HORIZONTALES (AL DÍA VS ATRASADA / OPORTUNIDAD) */
+    .bars-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 12px;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .bar-label { width: 88px; text-align: right; flex-shrink: 0; }
+    .bar-track {
+      flex: 1;
+      background-color: #f1f5f9;
+      height: 22px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill-blue { background-color: #118dff; height: 100%; transition: width 0.4s ease; }
+    .bar-fill-dark { background-color: #12239e; height: 100%; transition: width 0.4s ease; }
+    .bar-val-text {
+      margin-left: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* MAPA DE COLOMBIA CON BURBUJAS INTERACTIVAS */
+    .map-card {
+      background-color: #aadaff; /* Azul océano estilo Azure Maps / Power BI */
+      border-radius: 12px;
+      border: 1px solid #93c5fd;
+      position: relative;
+      overflow: hidden;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 11px;
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .map-tooltip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(11, 19, 32, 0.92);
+      color: #ffffff;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      pointer-events: none;
+      max-width: 240px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .city-bubble {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .city-bubble:hover {
+      opacity: 0.85;
+    }
+
+    /* FILTROS EN CASCADA */
     .geo-filter-panel {
       background: linear-gradient(to right, #f8fafc, #eff6ff);
       border: 1px solid #bfdbfe;
@@ -250,17 +361,6 @@
       align-items: center;
       gap: 8px;
     }
-    .filter-section-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: #1e3a8a;
-      margin-right: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
     .reg-btn {
       padding: 6px 13px;
       border-radius: 9px;
@@ -273,17 +373,11 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.15s ease;
-    }
-    .reg-btn:hover {
-      border-color: #2563eb;
-      background-color: #eff6ff;
     }
     .reg-btn.active {
-      background-color: #1d4ed8;
-      border-color: #1d4ed8;
+      background-color: #0b4a75;
+      border-color: #0b4a75;
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
     }
     .reg-pill-count {
       padding: 1px 7px;
@@ -297,7 +391,6 @@
       background-color: rgba(255, 255, 255, 0.25);
       color: #ffffff;
     }
-
     .cascading-selects-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -313,7 +406,7 @@
       color: #475569;
       margin-bottom: 4px;
     }
-    .geo-select {
+    .geo-select, .search-input {
       width: 100%;
       padding: 7px 10px;
       border-radius: 8px;
@@ -323,128 +416,9 @@
       font-size: 12px;
       font-weight: 600;
       outline: none;
-      cursor: pointer;
-    }
-    .geo-select:focus {
-      border-color: #1d4ed8;
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
     }
 
-    /* TARJETAS DE IPS REMITENTES */
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .section-sub {
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 2px;
-    }
-    .search-input {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 12px;
-      width: 240px;
-      outline: none;
-      background-color: #ffffff;
-    }
-    .search-input:focus {
-      border-color: #0d9488;
-      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15);
-    }
-    .ips-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 1200px) { .ips-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 768px) { .ips-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 500px) { .ips-grid { grid-template-columns: 1fr; } }
-
-    .ips-card {
-      border: 1.5px dashed #10b981;
-      border-radius: 12px;
-      background-color: #ecfdf5;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .ips-card:hover {
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
-      transform: translateY(-1px);
-    }
-    .ips-card.selected-filter {
-      border: 2px solid #065f46;
-      background-color: #d1fae5;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
-    }
-    .ips-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .city-badge {
-      background-color: #d1fae5;
-      color: #065f46;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .count-pill {
-      background-color: #059669;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .ips-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.3;
-      min-height: 34px;
-    }
-    .ips-footer-pill {
-      margin-top: 10px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background-color: #ffffff;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* CHIPS DE SERVICIO / ESPECIALIDAD */
-    .chips-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    /* CHIPS DE SERVICIO */
     .chips-list {
       display: flex;
       flex-wrap: wrap;
@@ -464,7 +438,6 @@
       align-items: center;
       gap: 6px;
     }
-    .chip-btn:hover { background-color: #ecfdf5; border-color: #6ee7b7; }
     .chip-btn.active {
       background-color: #065f46;
       border-color: #065f46;
@@ -478,7 +451,7 @@
       font-weight: 800;
     }
 
-    /* TABLAS CON BANNERS DE COLOR */
+    /* TABLAS DETALLADAS */
     .table-panel {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
@@ -497,7 +470,7 @@
       gap: 8px;
     }
     .banner-blue {
-      background-color: #1e3a8a;
+      background-color: #0b4a75;
       color: #ffffff;
       padding: 10px 16px;
       display: flex;
@@ -509,15 +482,7 @@
     .banner-title {
       font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.03em;
       text-transform: uppercase;
-    }
-    .banner-sub {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      opacity: 0.85;
     }
     .banner-badge {
       background-color: rgba(255, 255, 255, 0.2);
@@ -528,22 +493,17 @@
       margin-left: 8px;
     }
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
     th {
       padding: 9px 11px;
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
       border-bottom: 1px solid #e2e8f0;
       white-space: nowrap;
     }
     .th-green { background-color: #f0fdf4; color: #065f46; }
-    .th-blue { background-color: #eff6ff; color: #1e3a8a; }
+    .th-blue { background-color: #f0f9ff; color: #0b4a75; }
     td {
       padding: 9px 11px;
       font-size: 11.5px;
@@ -558,12 +518,11 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      border: 1px solid transparent;
       white-space: nowrap;
     }
-    .day-crit { background-color: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
-    .day-warn { background-color: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .day-ok { background-color: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .day-crit { background-color: #ffe4e6; color: #9f1239; }
+    .day-warn { background-color: #fef3c7; color: #92400e; }
+    .day-ok { background-color: #dbeafe; color: #1e40af; }
     .esp-pill {
       display: inline-block;
       padding: 2px 7px;
@@ -573,29 +532,18 @@
       color: #0f172a;
       font-weight: 700;
     }
-    .status-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background-color: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #b45309;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR OSCURA -->
+  <!-- BARRA SUPERIOR -->
   <header class="top-header">
     <div class="header-inner">
       <div class="brand-box">
         <div class="brand-icon">+</div>
         <div>
-          <div class="brand-title">Analizador Diario de Remisiones — Regional Bucaramanga</div>
-          <div class="brand-subtitle">Clasificación por Regional, Ciudad, InstituciónRemite, Servicio Requerido y Días de Espera</div>
+          <div class="brand-title">Panorama Nacional y Regional — Analizador de Remisiones</div>
+          <div class="brand-subtitle">Visualización Geográfica por Ciudad, Regional, IPS Remitente, Servicio Requerido y Días de Espera</div>
         </div>
       </div>
 
@@ -618,131 +566,198 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main class="main-container">
 
-    <!-- PANEL 1: REGLAS ACTIVAS + 5 KPI PASTEL -->
-    <section class="panel">
-      <div class="top-panel-grid">
-        <div class="rules-col">
-          <div class="rules-header">
-            <span class="tag-reglas">REGLAS ACTIVAS</span>
-            <span style="font-size: 12px; color: #334155;">
-              Lectura automática (<code>Regional</code>, <code>Ciudad</code>, <code>InstituciónRemite</code>, <code>Servicio</code>, <code>FechaRadicación</code>)
-            </span>
-            <select id="statusFilterMode" onchange="reprocessWithFilter()" style="padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 600;">
-              <option value="PENDIENTES">Solo Pendientes / En Trámite</option>
-              <option value="TODOS">Mostrar Todos los Estados del Archivo</option>
-            </select>
+    <!-- ZONA DE CARGA RÁPIDA -->
+    <section class="panel" style="padding: 12px 16px;">
+      <div id="dropZone" class="drop-banner" onclick="document.getElementById('globalExcelInput').click()">
+        <div>
+          <div style="font-size: 13px; font-weight: 700; color: #0f172a;">
+            📂 Haz clic aquí o arrastra tu archivo Excel diario (.xlsx, .xls, .csv)
           </div>
-
-          <div id="dropZone" class="drop-banner" onclick="document.getElementById('globalExcelInput').click()">
-            <div>
-              <div style="font-size: 13px; font-weight: 700; color: #0f172a;">
-                📂 Haz clic aquí o arrastra tu archivo Excel diario (.xlsx, .xls, .csv)
-              </div>
-              <div style="font-size: 11.5px; color: #475569; margin-top: 2px;">
-                Clasifica las 5 Regionales, Ciudades, IPS donde está cada paciente, Servicio requerido y tiempos de espera.
-              </div>
-            </div>
-            <div onclick="event.stopPropagation()">
-              <span id="loadedFilesStatus" style="padding: 6px 10px; border-radius: 8px; background: #e2e8f0; color: #334155; font-size: 11.5px; font-weight: 700;">
-                Sin archivo cargado
-              </span>
-            </div>
+          <div style="font-size: 11.5px; color: #475569;">
+            Ubica automáticamente las ciudades y regionales en el mapa de Colombia y clasifica por IPS, servicio y días de espera.
           </div>
         </div>
-
-        <!-- 5 TARJETAS KPI DE COLORES -->
-        <div class="kpi-grid">
-          <div class="kpi-card kpi-gray">
-            <span class="kpi-label">IPS REMITENTES</span>
-            <div class="kpi-val" id="kpiIpsActive">0</div>
-          </div>
-          <div class="kpi-card kpi-yellow">
-            <span class="kpi-label">TOTAL CASOS</span>
-            <div class="kpi-val" id="kpiTotalPendientes">0</div>
-          </div>
-          <div class="kpi-card kpi-green">
-            <span class="kpi-label">CRÍTICOS (&ge;5D)</span>
-            <div class="kpi-val" id="kpiCriticos">0</div>
-          </div>
-          <div class="kpi-card kpi-orange">
-            <span class="kpi-label">ALERTA (3–4D)</span>
-            <div class="kpi-val" id="kpiAlerta">0</div>
-          </div>
-          <div class="kpi-card kpi-blue">
-            <span class="kpi-label">PROM. ESPERA</span>
-            <div class="kpi-val"><span id="kpiPromDias">0</span><span class="kpi-sub">d</span></div>
-          </div>
+        <div style="display: flex; align-items: center; gap: 8px;" onclick="event.stopPropagation()">
+          <select id="statusFilterMode" onchange="reprocessWithFilter()" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #93c5fd; background: #ffffff; color: #0b4a75; font-size: 12px; font-weight: 700;">
+            <option value="PENDIENTES">Solo Pendientes / En Trámite</option>
+            <option value="TODOS">Todos los Estados</option>
+          </select>
+          <span id="loadedFilesStatus" style="padding: 6px 11px; border-radius: 8px; background: #e2e8f0; color: #334155; font-size: 11.5px; font-weight: 700;">
+            Sin archivo cargado
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- NUEVO PANEL DE FILTRADO RÁPIDO: LAS 5 REGIONALES + CIUDAD + IPS -->
+    <!-- SECCIÓN PANORAMA NACIONAL (TREEMAP + BARRAS + MAPA DE COLOMBIA) -->
+    <section class="panel">
+      <div class="panorama-grid">
+        
+        <!-- COLUMNA IZQUIERDA: BANNER PANORAMA NACIONAL + TREEMAP + BARRAS -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="panorama-banner-pill">PANORAMA NACIONAL</div>
+
+            <div class="sub-chart-title">
+              <span>Distribución y Promedio Días de Espera (PDE) por Regional</span>
+              <span style="font-size: 11px; color: #64748b; font-weight: 500;">Clic en un bloque para filtrar</span>
+            </div>
+
+            <div class="treemap-wrapper">
+              <div id="regionalTreemap" class="treemap-box">
+                <div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; background: #f8fafc; color: #64748b; font-size: 12px;">
+                  Sube un Excel para ver los bloques por Regional
+                </div>
+              </div>
+
+              <div class="big-stat-box">
+                <div class="big-stat-num" id="statAvgPde">0,0</div>
+                <div class="big-stat-lbl">PDE (Prom. Días)</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sub-chart-title">
+              <span>Oportunidad de Gestión (&le; 2 días vs Atrasada &ge; 3 días)</span>
+            </div>
+
+            <div class="bars-wrapper">
+              <div>
+                <div class="bar-row">
+                  <span class="bar-label">AL DÍA (&le;2d)</span>
+                  <div class="bar-track">
+                    <div id="barAlDiaFill" class="bar-fill-blue" style="width: 0%;"></div>
+                    <span class="bar-val-text" id="barAlDiaVal">0</span>
+                  </div>
+                </div>
+                <div class="bar-row" style="margin-bottom: 0;">
+                  <span class="bar-label">ATRASADA (&ge;3d)</span>
+                  <div class="bar-track">
+                    <div id="barAtrasadaFill" class="bar-fill-dark" style="width: 0%;"></div>
+                    <span class="bar-val-text" id="barAtrasadaVal">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="big-stat-box">
+                <div class="big-stat-num" id="statTotalEventos">0</div>
+                <div class="big-stat-lbl">Total Casos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: MAPA DE COLOMBIA CON BURBUJAS POR CIUDAD -->
+        <div style="display: flex; flex-direction: column;">
+          <div class="sub-chart-title">
+            <span>Mapa por Ciudad de Hospitalización / Remisión</span>
+            <span style="font-size: 11px; color: #0284c7; font-weight: 700;" id="activeMapLabel">Vista Nacional Completa</span>
+          </div>
+
+          <div class="map-card">
+            <!-- Tooltip flotante -->
+            <div id="mapTooltip" class="map-tooltip">
+              <strong>Mapa Interactivo de Colombia</strong><br>
+              <span style="color: #94a3b8; font-size: 11px;">Pasa el cursor o haz clic sobre cualquier burbuja de ciudad para filtrar los pacientes.</span>
+            </div>
+
+            <!-- SVG Geográfico de Colombia con Contexto Vecino (estilo Azure Maps) -->
+            <svg id="colombiaMapSvg" viewBox="0 0 500 540" style="width: 100%; height: 100%; max-height: 430px;">
+              <!-- Países vecinos (Panamá, Venezuela, Ecuador, Brasil, Perú) en gris suave -->
+              <!-- Panamá -->
+              <path d="M 10,150 L 95,148 L 125,165 L 135,185 L 110,192 L 75,175 L 10,172 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="48" y="166" font-size="10" fill="#94a3b8" font-weight="700" letter-spacing="1">PANAMÁ</text>
+
+              <!-- Venezuela -->
+              <path d="M 275,55 L 395,55 L 490,75 L 490,260 L 390,275 L 365,245 L 350,210 L 315,205 L 295,170 L 275,135 L 265,95 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="395" y="155" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">VENEZUELA</text>
+
+              <!-- Ecuador -->
+              <path d="M 75,375 L 155,380 L 185,425 L 145,495 L 65,485 L 55,420 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="90" y="445" font-size="10" fill="#94a3b8" font-weight="700" letter-spacing="1">ECUADOR</text>
+
+              <!-- Perú y Brasil -->
+              <path d="M 145,495 L 185,425 L 245,445 L 315,525 L 145,535 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M 390,275 L 490,260 L 490,525 L 315,525 L 295,435 L 375,375 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
+
+              <!-- TERRITORIO DE COLOMBIA (Blanco limpio con borde) -->
+              <path d="M 265,38 L 288,42 L 278,68 L 262,88 L 272,115 L 278,145 L 298,172 L 320,202 L 358,208 L 385,235 L 395,272 L 378,315 L 385,355 L 365,382 L 325,388 L 295,425 L 312,485 L 295,505 L 275,465 L 245,445 L 195,425 L 160,395 L 130,378 L 118,350 L 135,310 L 138,255 L 128,205 L 135,180 L 152,165 L 168,140 L 195,112 L 222,82 L 245,55 Z"
+                    fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+
+              <!-- Líneas divisorias sutiles de regiones -->
+              <path d="M 168,140 Q 225,155 278,145" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <path d="M 138,255 Q 235,245 358,208" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <path d="M 135,310 Q 245,315 378,315" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+
+              <!-- Etiquetas de ciudades principales de referencia (estilo mapa base) -->
+              <text x="165" y="102" font-size="9.5" fill="#64748b" font-weight="600">Cartagena</text>
+              <text x="205" y="84" font-size="9.5" fill="#64748b" font-weight="600">Barranquilla</text>
+              <text x="262" y="176" font-size="9.5" fill="#475569" font-weight="700">Bucaramanga</text>
+              <text x="178" y="218" font-size="9.5" fill="#64748b" font-weight="600">Medellín</text>
+              <text x="226" y="268" font-size="9.5" fill="#475569" font-weight="700">Bogotá</text>
+              <text x="158" y="308" font-size="9.5" fill="#64748b" font-weight="600">Cali</text>
+              <text x="265" y="335" font-size="11" fill="#64748b" font-weight="700" letter-spacing="1.5">COLOMBIA</text>
+
+              <!-- Capa dinámica donde se dibujan las burbujas de ciudades -->
+              <g id="mapBubblesLayer"></g>
+            </svg>
+
+            <!-- Leyenda de colores de burbuja -->
+            <div class="map-legend">
+              <div style="font-weight: 800; margin-bottom: 4px; color: #0f172a;">Volumen / Criticidad</div>
+              <div><span class="legend-dot" style="background: #12239e;"></span>Mayor concentración / Crítico</div>
+              <div><span class="legend-dot" style="background: #118dff;"></span>Concentración media</div>
+              <div><span class="legend-dot" style="background: #00b7c3;"></span>Casos activos</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FILTROS EN CASCADA: REGIONAL + CIUDAD + IPS + SERVICIO -->
     <section class="geo-filter-panel">
-      <!-- Fila 1: Botones directos de las 5 Regionales -->
       <div class="regional-row">
-        <span class="filter-section-label">📍 Filtrar por Regional:</span>
+        <span style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #0b4a75; margin-right: 4px;">
+          📍 Filtrar por Regional:
+        </span>
         <div id="regionalButtonsContainer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px;">
           <button class="reg-btn active" onclick="selectRegional(null)">
-            Todas las Regionales <span class="reg-pill-count" id="regCountAll">0</span>
+            Todas las Regionales <span class="reg-pill-count">0</span>
           </button>
-          <span style="font-size: 12px; color: #64748b; font-style: italic;">(Se cargarán automáticamente las 5 regionales de tu Excel)</span>
         </div>
       </div>
 
-      <!-- Fila 2: Desplegables en cascada por Ciudad, IPS y Buscador General -->
       <div class="cascading-selects-row">
         <div class="select-group">
-          <label for="selectCityFilter">🏙️ Filtrar por Ciudad / Municipio</label>
+          <label for="selectCityFilter">🏙️ Ciudad / Municipio</label>
           <select id="selectCityFilter" class="geo-select" onchange="onCitySelectChange(this.value)">
             <option value="">Todas las ciudades (0)</option>
           </select>
         </div>
 
         <div class="select-group">
-          <label for="selectIpsFilter">🏥 Filtrar por IPS Remitente (Dónde está)</label>
+          <label for="selectIpsFilter">🏥 Institución / IPS (Dónde está)</label>
           <select id="selectIpsFilter" class="geo-select" onchange="onIpsSelectChange(this.value)">
             <option value="">Todas las IPS (0)</option>
           </select>
         </div>
 
         <div class="select-group">
-          <label for="globalSearchInput">🔍 Buscar Paciente, Cédula, Radicado o CIE-10</label>
+          <label for="globalSearchInput">🔍 Buscar Paciente, Cédula, Radicado o Diagnóstico</label>
           <div style="display: flex; gap: 6px;">
-            <input type="text" id="globalSearchInput" class="search-input" style="width: 100%;" oninput="renderAll()" placeholder="Escribe nombre, documento, radicado..." />
+            <input type="text" id="globalSearchInput" class="search-input" oninput="renderAll()" placeholder="Nombre, documento, radicado..." />
             <button id="btnClearFilters" class="btn btn-light hidden" style="color: #be123c; border-color: #fecdd3; background: #fff1f2; white-space: nowrap;" onclick="resetFilters()">✕ Limpiar</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- PANEL 2: TARJETAS POR IPS REMITENTE -->
-    <section class="panel">
-      <div class="section-header">
-        <div>
-          <div class="section-title">¿Dónde están los pacientes? — Tarjetas por Institución Remitente</div>
-          <div class="section-sub">Haz clic sobre cualquier institución para filtrar sus pacientes o usa los selectores superiores.</div>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <input type="text" id="searchIpsInput" class="search-input" oninput="renderIpsGrid()" placeholder="Buscar tarjeta de IPS o ciudad..." />
-          <button class="btn btn-light" id="btnToggleGrid" onclick="toggleIpsGrid()">Contraer</button>
-        </div>
-      </div>
-
-      <div id="ipsCardsContainer" class="ips-grid">
-        <div style="grid-column: 1 / -1; text-align: center; padding: 22px; color: #94a3b8; font-size: 12.5px; border: 1.5px dashed #cbd5e1; border-radius: 12px;">
-          Sube tu archivo Excel en el recuadro superior para clasificar automáticamente las instituciones donde están los pacientes.
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL 3: ¿QUÉ ESPECIALIDAD / SERVICIO NECESITAN? -->
-    <section class="panel">
-      <div class="chips-bar">
-        <div class="chips-list">
-          <span style="font-size: 12.5px; font-weight: 700; color: #0f172a; margin-right: 4px;">¿Qué especialidad necesitan? (Servicio):</span>
-          <div id="specialtyChipsContainer" class="chips-list">
-            <span style="font-size: 12px; color: #94a3b8; font-style: italic;">Esperando carga de archivo...</span>
-          </div>
+      <!-- Chips de Especialidad / Servicio -->
+      <div style="padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <span style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #0b4a75;">🩺 Especialidad / Servicio:</span>
+        <div id="specialtyChipsContainer" class="chips-list">
+          <span style="font-size: 12px; color: #64748b; font-style: italic;">Esperando archivo...</span>
         </div>
       </div>
     </section>
@@ -751,23 +766,23 @@
     <section class="table-panel">
       <div class="banner-green">
         <div>
-          <span class="banner-title">CUADRO 1: PACIENTES CON MAYOR TIEMPO DE ESPERA (&ge; 3 DÍAS DESDE RADICACIÓN)</span>
+          <span class="banner-title">CUADRO 1: CASOS ATRASADOS / ALTA PRIORIDAD (&ge; 3 DÍAS DE ESPERA)</span>
           <span class="banner-badge" id="badgeCuadro1">0 casos</span>
         </div>
-        <span class="banner-sub">ORDENADO DE MAYOR A MENOR DÍAS DE ESPERA</span>
+        <span style="font-size: 11px; font-weight: 700;">ORDENADO DE MAYOR A MENOR TIEMPO DE ESPERA</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th class="th-green">Días Espera</th>
-              <th class="th-green">N° Radicado</th>
-              <th class="th-green">Fecha Radicación</th>
+              <th class="th-green">Radicado / Higea</th>
+              <th class="th-green">Fecha</th>
               <th class="th-green">Regional</th>
               <th class="th-green">Ciudad</th>
-              <th class="th-green">Institución Remite (Dónde está)</th>
-              <th class="th-green">Servicio Requerido</th>
-              <th class="th-green">Nombre Paciente</th>
+              <th class="th-green">Institución (Dónde está)</th>
+              <th class="th-green">Servicio / Especialidad</th>
+              <th class="th-green">Paciente</th>
               <th class="th-green">Documento</th>
               <th class="th-green">Edad / Régimen</th>
               <th class="th-green">Diagnóstico</th>
@@ -782,27 +797,27 @@
       </div>
     </section>
 
-    <!-- CUADRO 2: RECIENTES (0 A 2 DÍAS) -->
+    <!-- CUADRO 2: AL DÍA (0 A 2 DÍAS) -->
     <section class="table-panel">
       <div class="banner-blue">
         <div>
-          <span class="banner-title">CUADRO 2: PACIENTES RECIENTES (0 A 2 DÍAS DESDE RADICACIÓN)</span>
+          <span class="banner-title">CUADRO 2: CASOS AL DÍA / SEGUIMIENTO ACTIVO (0 A 2 DÍAS DE ESPERA)</span>
           <span class="banner-badge" id="badgeCuadro2">0 casos</span>
         </div>
-        <span class="banner-sub">SEGUIMIENTO ACTIVO · DETALLE COMPLETO</span>
+        <span style="font-size: 11px; font-weight: 700;">DETALLE COMPLETO DE PACIENTES</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th class="th-blue">Días Espera</th>
-              <th class="th-blue">N° Radicado</th>
-              <th class="th-blue">Fecha Radicación</th>
+              <th class="th-blue">Radicado / Higea</th>
+              <th class="th-blue">Fecha</th>
               <th class="th-blue">Regional</th>
               <th class="th-blue">Ciudad</th>
-              <th class="th-blue">Institución Remite (Dónde está)</th>
-              <th class="th-blue">Servicio Requerido</th>
-              <th class="th-blue">Nombre Paciente</th>
+              <th class="th-blue">Institución (Dónde está)</th>
+              <th class="th-blue">Servicio / Especialidad</th>
+              <th class="th-blue">Paciente</th>
               <th class="th-blue">Documento</th>
               <th class="th-blue">Edad / Régimen</th>
               <th class="th-blue">Diagnóstico</th>
@@ -820,49 +835,136 @@
   </main>
 
   <script>
+    // Coordenadas SVG (viewBox 500x540) de ciudades de Colombia para ubicar las burbujas en el mapa
+    const COLOMBIA_CITY_COORDS = {
+      "riohacha": [268, 52],
+      "santa marta": [232, 65],
+      "barranquilla": [212, 74],
+      "soledad": [214, 78],
+      "cartagena": [194, 94],
+      "valledupar": [262, 86],
+      "sincelejo": [198, 122],
+      "monteria": [182, 138],
+      "apartado": [155, 165],
+      "cucuta": [288, 154],
+      "ocana": [264, 142],
+      "aguachica": [248, 146],
+      "bucaramanga": [262, 182],
+      "floridablanca": [265, 186],
+      "piedecuesta": [264, 191],
+      "giron": [258, 184],
+      "barrancabermeja": [238, 184],
+      "san gil": [260, 202],
+      "socorro": [256, 208],
+      "malaga": [276, 196],
+      "barbosa": [246, 222],
+      "velez": [242, 218],
+      "arauca": [345, 188],
+      "saravena": [306, 182],
+      "yopal": [288, 245],
+      "tunja": [248, 242],
+      "duitama": [256, 232],
+      "sogamoso": [262, 236],
+      "medellin": [186, 212],
+      "bello": [187, 208],
+      "envigado": [186, 216],
+      "rionegro": [194, 215],
+      "quibdo": [146, 232],
+      "manizales": [192, 252],
+      "pereira": [184, 262],
+      "armenia": [185, 274],
+      "ibague": [202, 278],
+      "bogota": [228, 274],
+      "soacha": [224, 278],
+      "chia": [230, 268],
+      "zipaquira": [232, 264],
+      "facatativa": [220, 272],
+      "fusagasuga": [222, 284],
+      "girardot": [212, 285],
+      "villavicencio": [244, 294],
+      "neiva": [198, 326],
+      "cali": [164, 314],
+      "palmira": [168, 310],
+      "tulua": [172, 296],
+      "buenaventura": [142, 308],
+      "popayan": [158, 348],
+      "florencia": [196, 368],
+      "pasto": [142, 384],
+      "ipiales": [136, 396],
+      "mocoa": [158, 386],
+      "leticia": [298, 495]
+    };
+
     let rawRows = [];
-    let allValidCases = [];       // Todos los casos tras filtro de estado (Pendientes / Todos)
-    let selectedRegional = null;  // Filtro Regional activo
-    let selectedCity = null;      // Filtro Ciudad activo
-    let selectedIps = null;       // Filtro IPS activo
-    let selectedSpecialty = null; // Filtro Servicio activo
+    let allValidCases = [];
+    let selectedRegional = null;
+    let selectedCity = null;
+    let selectedIps = null;
+    let selectedSpecialty = null;
     let privacyMode = false;
-    let gridCollapsed = false;
 
     const dropZone = document.getElementById('dropZone');
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.style.borderColor = '#1d4ed8';
-      dropZone.style.backgroundColor = '#eff6ff';
+      dropZone.style.borderColor = '#0284c7';
+      dropZone.style.backgroundColor = '#e0f2fe';
     });
     dropZone.addEventListener('dragleave', () => {
-      dropZone.style.borderColor = '#93c5fd';
-      dropZone.style.backgroundColor = '#f8fafc';
+      dropZone.style.borderColor = '#7dd3fc';
+      dropZone.style.backgroundColor = '#f0f9ff';
     });
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.style.borderColor = '#93c5fd';
-      dropZone.style.backgroundColor = '#f8fafc';
-      if (e.dataTransfer.files.length) {
-        handleGlobalFiles(e.dataTransfer.files);
-      }
+      dropZone.style.borderColor = '#7dd3fc';
+      dropZone.style.backgroundColor = '#f0f9ff';
+      if (e.dataTransfer.files.length) handleGlobalFiles(e.dataTransfer.files);
     });
 
     function normalizeStr(str) {
       return String(str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
-    function getColValue(row, targetKeywords) {
+    function getColValue(row, exactList, partialList = []) {
       const keys = Object.keys(row);
-      for (const kw of targetKeywords) {
-        const foundKey = keys.find(k => normalizeStr(k).replace(/\s+/g, '') === kw);
-        if (foundKey !== undefined && row[foundKey] !== "") return row[foundKey];
+      for (const ex of exactList) {
+        const found = keys.find(k => normalizeStr(k).replace(/\s+/g, '') === ex);
+        if (found !== undefined && row[found] !== "") return row[found];
       }
-      for (const kw of targetKeywords) {
-        const foundKey = keys.find(k => normalizeStr(k).replace(/\s+/g, '').includes(kw));
-        if (foundKey !== undefined && row[foundKey] !== "") return row[foundKey];
+      for (const pt of partialList) {
+        const found = keys.find(k => normalizeStr(k).replace(/\s+/g, '').includes(pt));
+        if (found !== undefined && row[found] !== "") return row[found];
       }
       return "";
+    }
+
+    function inferCityFromText(cityRaw, ipsRaw, regionalRaw) {
+      const cleanCity = normalizeStr(cityRaw).replace(/d\.c\.|d\.e\.|s\.a\.|ips|clinica|hospital/g, '').trim();
+      if (cleanCity && COLOMBIA_CITY_COORDS[cleanCity]) return cityRaw.trim();
+
+      const combined = normalizeStr(`${cityRaw} ${ipsRaw} ${regionalRaw}`);
+      for (const cityKey of Object.keys(COLOMBIA_CITY_COORDS)) {
+        if (combined.includes(cityKey)) {
+          return cityRaw && cityRaw !== 'Sin Ciudad'
+            ? cityRaw.trim()
+            : cityKey.charAt(0).toUpperCase() + cityKey.slice(1);
+        }
+      }
+      return cityRaw && cityRaw !== 'Sin Ciudad' ? cityRaw.trim() : (regionalRaw || 'Bucaramanga');
+    }
+
+    function getCoordsForCity(cityName, regionalName) {
+      const nCity = normalizeStr(cityName);
+      for (const [key, coords] of Object.entries(COLOMBIA_CITY_COORDS)) {
+        if (nCity.includes(key)) return coords;
+      }
+      const nReg = normalizeStr(regionalName);
+      for (const [key, coords] of Object.entries(COLOMBIA_CITY_COORDS)) {
+        if (nReg.includes(key)) return coords;
+      }
+      // Coordenada por defecto (centro del país) con leve dispersión determinística
+      let hash = 0;
+      for (let i = 0; i < nCity.length; i++) hash = nCity.charCodeAt(i) + ((hash << 5) - hash);
+      return [225 + (hash % 35), 240 + ((hash >> 3) % 35)];
     }
 
     function parseCsvFallback(text) {
@@ -889,8 +991,7 @@
           const data = await file.arrayBuffer();
           const wb = XLSX.read(data, { type: 'array', cellDates: true });
           const sheet = wb.Sheets[wb.SheetNames[0]];
-          const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
-          loadedRows = loadedRows.concat(json);
+          loadedRows = loadedRows.concat(XLSX.utils.sheet_to_json(sheet, { defval: "" }));
         } else if (file.name.toLowerCase().endsWith('.csv')) {
           const text = await file.text();
           loadedRows = loadedRows.concat(parseCsvFallback(text));
@@ -900,10 +1001,7 @@
         }
       }
 
-      if (loadedRows.length === 0) {
-        alert("El archivo no tiene filas de datos.");
-        return;
-      }
+      if (loadedRows.length === 0) return;
 
       rawRows = loadedRows;
       const statusEl = document.getElementById('loadedFilesStatus');
@@ -967,34 +1065,35 @@
       allValidCases = [];
 
       rawRows.forEach((row) => {
-        const estadoRaw = String(getColValue(row, ['estado']) || 'Pendiente').trim();
+        const estadoRaw = String(getColValue(row, ['estado'], ['estado']) || 'Pendiente').trim();
         const estadoNorm = normalizeStr(estadoRaw);
 
         if (mode === 'PENDIENTES' && estadoRaw !== '') {
-          const isClosed = estadoNorm.includes('aceptad') ||
-                           estadoNorm.includes('ubicad') ||
-                           estadoNorm.includes('trasladad') ||
-                           estadoNorm.includes('cancelad') ||
-                           estadoNorm.includes('egres') ||
-                           estadoNorm.includes('cerrad') ||
-                           estadoNorm.includes('efectiv') ||
-                           estadoNorm.includes('anulad');
+          const isClosed = estadoNorm.includes('aceptad') || estadoNorm.includes('ubicad') ||
+                           estadoNorm.includes('trasladad') || estadoNorm.includes('cancelad') ||
+                           estadoNorm.includes('egres') || estadoNorm.includes('cerrad') ||
+                           estadoNorm.includes('efectiv') || estadoNorm.includes('asignad') ||
+                           estadoNorm.includes('cumplid');
           if (isClosed) return;
         }
 
-        const radicado = String(getColValue(row, ['n°radicado', 'noradicado', 'nradicado', 'radicado']) || '—').trim();
-        const fechaRadRaw = getColValue(row, ['fecharadicacion', 'fecha']);
-        const documento = String(getColValue(row, ['numerodocumento', 'documento', 'cedula']) || '—').trim();
-        const nombre = String(getColValue(row, ['nombre', 'paciente']) || 'Sin Nombre').trim();
-        const edad = String(getColValue(row, ['edad']) || '—').trim();
-        const regimen = String(getColValue(row, ['regimen']) || '—').trim();
-        const institucion = String(getColValue(row, ['institucionremite', 'institucion', 'ips']) || 'Institución No Especificada').trim();
-        const diagnostico = String(getColValue(row, ['diagnostico', 'cie']) || '—').trim();
-        const observaciones = String(getColValue(row, ['observaciones', 'observacion']) || '').trim();
-        const regional = String(getColValue(row, ['regional']) || 'Sin Regional').trim();
-        const ciudad = String(getColValue(row, ['ciudad', 'municipio']) || 'Sin Ciudad').trim();
-        const servicio = String(getColValue(row, ['servicio', 'especialidad']) || 'Sin Servicio Especificado').trim();
-        const motivo = String(getColValue(row, ['motivoderemision', 'motivo']) || '').trim();
+        const radicado = String(getColValue(row, ['n°radicado', 'noradicado', 'nradicado', 'radicado', 'higea'], ['radicado', 'higea']) || '—').trim();
+        const fechaRadRaw = getColValue(row, ['fecharadicacion', 'fecha'], ['fecha']);
+        const tipoDoc = String(getColValue(row, ['doc', 'tipodoc'], []) || '').trim();
+        const documento = String(getColValue(row, ['numerodocumento', 'documento'], ['documento', 'cedula']) || '—').trim();
+        const nombre = String(getColValue(row, ['nombresyapellidos', 'nombre', 'paciente'], ['nombre', 'paciente']) || 'Sin Nombre').trim();
+        const edad = String(getColValue(row, ['edad'], ['edad']) || '—').trim();
+        const regimen = String(getColValue(row, ['regimen'], ['regimen']) || '').trim();
+        const institucion = String(getColValue(row, ['institucionremite', 'institucion'], ['institucion', 'ips']) || 'Institución No Especificada').trim();
+        const diagnostico = String(getColValue(row, ['diagnostico'], ['diagnostico', 'cie']) || '—').trim();
+        const observaciones = String(getColValue(row, ['observaciones', 'observacion'], ['observacion']) || '').trim();
+        const regional = String(getColValue(row, ['regional'], ['regional']) || 'Sin Regional').trim();
+        const ciudadRaw = String(getColValue(row, ['ciudad', 'municipio'], ['ciudad', 'municipio']) || '').trim();
+        const ciudad = inferCityFromText(ciudadRaw, institucion, regional);
+        const cups = String(getColValue(row, ['cups'], ['cups']) || '').trim();
+        const servicioRaw = String(getColValue(row, ['serviciosolicitado', 'servicio'], ['servicio', 'especialidad']) || 'Sin Servicio').trim();
+        const servicio = cups ? `${cups} - ${servicioRaw}` : servicioRaw;
+        const motivo = String(getColValue(row, ['motivoderemision'], ['motivo']) || '').trim();
 
         const dias = parseDaysWaiting(fechaRadRaw);
 
@@ -1002,6 +1101,7 @@
           radicado,
           fechaTexto: formatDisplayDate(fechaRadRaw),
           dias,
+          tipoDoc,
           documento,
           nombre,
           edad,
@@ -1021,13 +1121,12 @@
       renderAll();
     }
 
-    // Obtener casos filtrados por Regional, Ciudad, IPS, Servicio y Buscador
-    function getFilteredCases(ignoreIps = false, ignoreSpec = false) {
+    function getFilteredCases(ignoreCity = false, ignoreIps = false, ignoreSpec = false) {
       const q = normalizeStr(document.getElementById('globalSearchInput').value);
 
       return allValidCases.filter(c => {
         if (selectedRegional && normalizeStr(c.regional) !== normalizeStr(selectedRegional)) return false;
-        if (selectedCity && normalizeStr(c.ciudad) !== normalizeStr(selectedCity)) return false;
+        if (!ignoreCity && selectedCity && normalizeStr(c.ciudad) !== normalizeStr(selectedCity)) return false;
         if (!ignoreIps && selectedIps && normalizeStr(c.institucion) !== normalizeStr(selectedIps)) return false;
         if (!ignoreSpec && selectedSpecialty && c.servicio !== selectedSpecialty) return false;
         if (q) {
@@ -1039,39 +1138,162 @@
     }
 
     function renderAll() {
+      const currentFiltered = getFilteredCases(false, false, false);
+      renderPanoramaCharts(currentFiltered);
+      renderColombiaMap(getFilteredCases(true, false, false));
       renderRegionalButtons();
       renderCascadingDropdowns();
-
-      const currentFiltered = getFilteredCases(false, false);
-      updateKpis(currentFiltered);
-      renderIpsGrid(getFilteredCases(true, false));
-      renderSpecialtyChips(getFilteredCases(false, true));
+      renderSpecialtyChips(getFilteredCases(false, false, true));
       renderTables(currentFiltered);
 
       const hasAnyFilter = Boolean(selectedRegional || selectedCity || selectedIps || selectedSpecialty || document.getElementById('globalSearchInput').value.trim());
       document.getElementById('btnClearFilters').classList.toggle('hidden', !hasAnyFilter);
     }
 
-    // 1. Renderizar los botones de las 5 Regionales
+    // 1. RENDERIZAR TREEMAP DE REGIONALES Y BARRAS (PANORAMA NACIONAL)
+    function renderPanoramaCharts(filteredList) {
+      const treemapEl = document.getElementById('regionalTreemap');
+      const total = filteredList.length;
+      const sumDias = filteredList.reduce((acc, c) => acc + c.dias, 0);
+      const pde = total ? (sumDias / total).toFixed(1).replace('.', ',') : '0,0';
+
+      document.getElementById('statAvgPde').textContent = pde;
+      document.getElementById('statTotalEventos').textContent = total;
+
+      // Barras Al Día vs Atrasada
+      const alDia = filteredList.filter(c => c.dias <= 2).length;
+      const atrasada = filteredList.filter(c => c.dias >= 3).length;
+      const maxBar = Math.max(alDia, atrasada, 1);
+
+      document.getElementById('barAlDiaVal').textContent = alDia;
+      document.getElementById('barAtrasadaVal').textContent = atrasada;
+      document.getElementById('barAlDiaFill').style.width = `${Math.round((alDia / maxBar) * 82)}%`;
+      document.getElementById('barAtrasadaFill').style.width = `${Math.round((atrasada / maxBar) * 82)}%`;
+
+      // Treemap por Regional (usando allValidCases para permitir hacer clic entre regionales)
+      if (allValidCases.length === 0) {
+        treemapEl.innerHTML = `<div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; background: #f8fafc; color: #64748b; font-size: 12px;">Sube un Excel para ver los bloques por Regional</div>`;
+        return;
+      }
+
+      const regStats = {};
+      allValidCases.forEach(c => {
+        if (!regStats[c.regional]) regStats[c.regional] = { name: c.regional, count: 0, dias: 0 };
+        regStats[c.regional].count++;
+        regStats[c.regional].dias += c.dias;
+      });
+
+      const sortedRegs = Object.values(regStats).sort((a, b) => b.count - a.count);
+      const tileColors = ['#0277bd', '#2980b9', '#1a237e', '#00838f', '#26c6da', '#00695c'];
+
+      treemapEl.innerHTML = sortedRegs.slice(0, 6).map((r, idx) => {
+        const regPde = (r.dias / r.count).toFixed(1).replace('.', ',');
+        const isSelected = selectedRegional && normalizeStr(selectedRegional) === normalizeStr(r.name);
+        const spanStyle = idx === 0 ? 'grid-row: span 2;' : '';
+        return `
+          <div onclick="selectRegional('${r.name.replace(/'/g, "\\'")}')"
+               class="tm-tile ${isSelected ? 'active-tm' : ''}"
+               style="background-color: ${tileColors[idx % tileColors.length]}; ${spanStyle}"
+               title="${r.name}: ${r.count} casos · PDE ${regPde} días">
+            <div class="tm-name">${r.name}</div>
+            <div class="tm-metric">${r.count} casos · PDE ${regPde}d</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 2. RENDERIZAR BURBUJAS EN EL MAPA DE COLOMBIA POR CIUDAD
+    function renderColombiaMap(casesForMap) {
+      const layer = document.getElementById('mapBubblesLayer');
+      const labelEl = document.getElementById('activeMapLabel');
+
+      labelEl.textContent = selectedCity
+        ? `Ciudad: ${selectedCity}`
+        : selectedRegional
+          ? `Regional: ${selectedRegional}`
+          : 'Vista Nacional Completa';
+
+      if (casesForMap.length === 0) {
+        layer.innerHTML = '';
+        return;
+      }
+
+      const cityGroups = {};
+      casesForMap.forEach(c => {
+        const key = normalizeStr(c.ciudad);
+        if (!cityGroups[key]) {
+          cityGroups[key] = {
+            city: c.ciudad,
+            regional: c.regional,
+            count: 0,
+            criticos: 0,
+            maxDias: 0,
+            coords: getCoordsForCity(c.ciudad, c.regional)
+          };
+        }
+        cityGroups[key].count++;
+        if (c.dias >= 5) cityGroups[key].criticos++;
+        cityGroups[key].maxDias = Math.max(cityGroups[key].maxDias, c.dias);
+      });
+
+      const cities = Object.values(cityGroups).sort((a, b) => b.count - a.count);
+      const maxCount = cities[0].count || 1;
+
+      layer.innerHTML = cities.map(item => {
+        const [cx, cy] = item.coords;
+        const radius = Math.max(7, Math.min(24, 7 + Math.sqrt(item.count / maxCount) * 17));
+        const fill = item.criticos > 0 || item.count >= maxCount * 0.6
+          ? '#12239e'
+          : item.count >= maxCount * 0.25
+            ? '#118dff'
+            : '#00b7c3';
+
+        const isSelected = selectedCity && normalizeStr(selectedCity) === normalizeStr(item.city);
+        const strokeColor = isSelected ? '#f59e0b' : '#ffffff';
+        const strokeWidth = isSelected ? 3 : 1.5;
+
+        return `
+          <g class="city-bubble"
+             onclick="toggleCityBubble('${item.city.replace(/'/g, "\\'")}')"
+             onmouseenter="showMapTooltip('${item.city.replace(/'/g, "\\'")}', '${item.regional.replace(/'/g, "\\'")}', ${item.count}, ${item.criticos}, ${item.maxDias})">
+            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" fill-opacity="0.88" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
+            ${item.count >= 2 || cities.length <= 12
+              ? `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff" pointer-events="none">${item.count}</text>`
+              : ''
+            }
+          </g>
+        `;
+      }).join('');
+    }
+
+    function showMapTooltip(city, regional, count, criticos, maxDias) {
+      const tt = document.getElementById('mapTooltip');
+      tt.innerHTML = `
+        <div style="font-weight: 800; font-size: 13px; color: #38bdf8;">📍 ${city}</div>
+        <div style="font-size: 11px; color: #cbd5e1; margin-bottom: 4px;">Regional: ${regional}</div>
+        <div><strong>${count}</strong> paciente(s) en espera</div>
+        <div>Críticos (&ge;5d): <strong style="color: #fda4af;">${criticos}</strong> · Máx: <strong>${maxDias}d</strong></div>
+        <div style="font-size: 10px; color: #94a3b8; margin-top: 4px;">Haz clic en la burbuja para filtrar</div>
+      `;
+    }
+
+    function toggleCityBubble(cityName) {
+      selectedCity = (selectedCity && normalizeStr(selectedCity) === normalizeStr(cityName)) ? null : cityName;
+      selectedIps = null;
+      renderAll();
+    }
+
     function renderRegionalButtons() {
       const container = document.getElementById('regionalButtonsContainer');
       if (allValidCases.length === 0) {
-        container.innerHTML = `
-          <button class="reg-btn active" onclick="selectRegional(null)">
-            Todas las Regionales <span class="reg-pill-count">0</span>
-          </button>
-          <span style="font-size: 12px; color: #64748b; font-style: italic;">(Se mostrarán aquí las 5 regionales al subir tu archivo)</span>
-        `;
+        container.innerHTML = `<button class="reg-btn active" onclick="selectRegional(null)">Todas las Regionales <span class="reg-pill-count">0</span></button>`;
         return;
       }
 
       const regMap = {};
       allValidCases.forEach(c => {
-        const key = c.regional || 'Sin Regional';
-        regMap[key] = (regMap[key] || 0) + 1;
+        regMap[c.regional] = (regMap[c.regional] || 0) + 1;
       });
-
-      // Ordenar por mayor cantidad de casos (tomando todas las regionales detectadas, destacando las 5 principales)
       const sortedRegionals = Object.entries(regMap).sort((a, b) => b[1] - a[1]);
 
       let html = `
@@ -1088,24 +1310,19 @@
           </button>
         `;
       });
-
       container.innerHTML = html;
     }
 
-    // 2. Renderizar desplegables en cascada de Ciudad e IPS según la Regional elegida
     function renderCascadingDropdowns() {
       const citySelect = document.getElementById('selectCityFilter');
       const ipsSelect = document.getElementById('selectIpsFilter');
 
-      // Base de casos filtrados por Regional para poblar Ciudades
       const casesInRegional = allValidCases.filter(c =>
         !selectedRegional || normalizeStr(c.regional) === normalizeStr(selectedRegional)
       );
 
       const cityCounts = {};
-      casesInRegional.forEach(c => {
-        cityCounts[c.ciudad] = (cityCounts[c.ciudad] || 0) + 1;
-      });
+      casesInRegional.forEach(c => cityCounts[c.ciudad] = (cityCounts[c.ciudad] || 0) + 1);
       const sortedCities = Object.entries(cityCounts).sort((a, b) => b[1] - a[1]);
 
       citySelect.innerHTML = `<option value="">Todas las ciudades (${casesInRegional.length})</option>` +
@@ -1114,15 +1331,12 @@
           return `<option value="${city.replace(/"/g, '&quot;')}" ${sel}>${city} (${count})</option>`;
         }).join('');
 
-      // Base de casos filtrados por Regional + Ciudad para poblar IPS
       const casesInCity = casesInRegional.filter(c =>
         !selectedCity || normalizeStr(c.ciudad) === normalizeStr(selectedCity)
       );
 
       const ipsCounts = {};
-      casesInCity.forEach(c => {
-        ipsCounts[c.institucion] = (ipsCounts[c.institucion] || 0) + 1;
-      });
+      casesInCity.forEach(c => ipsCounts[c.institucion] = (ipsCounts[c.institucion] || 0) + 1);
       const sortedIps = Object.entries(ipsCounts).sort((a, b) => b[1] - a[1]);
 
       ipsSelect.innerHTML = `<option value="">Todas las IPS (${casesInCity.length})</option>` +
@@ -1134,7 +1348,6 @@
 
     function selectRegional(regName) {
       selectedRegional = (selectedRegional && regName && normalizeStr(selectedRegional) === normalizeStr(regName)) ? null : regName;
-      // Al cambiar de regional, limpiar ciudad e IPS si ya no pertenecen a la nueva regional
       selectedCity = null;
       selectedIps = null;
       renderAll();
@@ -1151,98 +1364,16 @@
       renderAll();
     }
 
-    function updateKpis(list) {
-      const ipsSet = new Set(list.map(c => normalizeStr(c.institucion)));
-      const criticos = list.filter(c => c.dias >= 5).length;
-      const alerta = list.filter(c => c.dias >= 3 && c.dias <= 4).length;
-      const sumDias = list.reduce((acc, c) => acc + c.dias, 0);
-
-      document.getElementById('kpiIpsActive').textContent = ipsSet.size;
-      document.getElementById('kpiTotalPendientes').textContent = list.length;
-      document.getElementById('kpiCriticos').textContent = criticos;
-      document.getElementById('kpiAlerta').textContent = alerta;
-      document.getElementById('kpiPromDias').textContent = list.length ? (sumDias / list.length).toFixed(1) : '0';
-    }
-
-    function renderIpsGrid(baseList) {
-      const container = document.getElementById('ipsCardsContainer');
-      const search = normalizeStr(document.getElementById('searchIpsInput').value);
-
-      if (allValidCases.length === 0) {
-        container.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 22px; color: #94a3b8; font-size: 12.5px; border: 1.5px dashed #cbd5e1; border-radius: 12px;">
-            Sube tu archivo Excel en el recuadro superior para clasificar automáticamente las instituciones donde están los pacientes.
-          </div>`;
-        return;
-      }
-
-      const ipsMap = {};
-      baseList.forEach(c => {
-        const key = normalizeStr(c.institucion);
-        if (!ipsMap[key]) {
-          ipsMap[key] = {
-            name: c.institucion,
-            city: c.ciudad || 'SANTANDER',
-            regional: c.regional || '',
-            count: 0,
-            maxDias: 0
-          };
-        }
-        ipsMap[key].count++;
-        ipsMap[key].maxDias = Math.max(ipsMap[key].maxDias, c.dias);
-      });
-
-      let list = Object.values(ipsMap).sort((a, b) => b.count - a.count);
-      if (search) {
-        list = list.filter(item =>
-          normalizeStr(item.name).includes(search) ||
-          normalizeStr(item.city).includes(search) ||
-          normalizeStr(item.regional).includes(search)
-        );
-      }
-
-      if (list.length === 0) {
-        container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: #94a3b8; font-size: 12px;">No hay IPS que coincidan con los filtros seleccionados.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(ips => {
-        const isSelected = selectedIps && normalizeStr(selectedIps) === normalizeStr(ips.name);
-        return `
-          <div onclick="toggleIpsCard('${ips.name.replace(/'/g, "\\'")}')" class="ips-card ${isSelected ? 'selected-filter' : ''}">
-            <div>
-              <div class="ips-card-top">
-                <span class="city-badge" title="${ips.regional}">${ips.city}</span>
-                <span class="count-pill">${ips.count} ${ips.count === 1 ? 'paciente' : 'pacientes'}</span>
-              </div>
-              <div class="ips-name">${ips.name}</div>
-            </div>
-            <div class="ips-footer-pill">
-              <span>Máx. espera: <strong>${ips.maxDias}d</strong></span>
-              <span>${isSelected ? '✓ Filtrado' : 'Ver detalle →'}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
     function renderSpecialtyChips(baseList) {
       const container = document.getElementById('specialtyChipsContainer');
       if (allValidCases.length === 0) {
-        container.innerHTML = `<span style="font-size: 12px; color: #94a3b8; font-style: italic;">Esperando carga de archivo...</span>`;
+        container.innerHTML = `<span style="font-size: 12px; color: #64748b; font-style: italic;">Esperando archivo...</span>`;
         return;
       }
 
       const map = {};
-      baseList.forEach(c => {
-        map[c.servicio] = (map[c.servicio] || 0) + 1;
-      });
-
+      baseList.forEach(c => map[c.servicio] = (map[c.servicio] || 0) + 1);
       const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
-      if (sorted.length === 0) {
-        container.innerHTML = `<span style="font-size: 12px; color: #94a3b8;">Sin especialidades en este filtro.</span>`;
-        return;
-      }
 
       container.innerHTML = sorted.map(([serv, count]) => {
         const active = selectedSpecialty === serv;
@@ -1253,6 +1384,11 @@
           </button>
         `;
       }).join('');
+    }
+
+    function toggleSpecialtyFilter(serv) {
+      selectedSpecialty = (selectedSpecialty === serv) ? null : serv;
+      renderAll();
     }
 
     function renderTables(filtered) {
@@ -1279,7 +1415,8 @@
           ? '****' + c.documento.slice(-4)
           : c.documento;
 
-        const edadReg = [c.edad && c.edad !== '—' ? `${c.edad} años` : '', c.regimen].filter(v => v && v !== '—').join(' · ') || '—';
+        const fullDoc = [c.tipoDoc, pacDoc].filter(Boolean).join(' ');
+        const edadReg = [c.edad && c.edad !== '—' ? c.edad : '', c.regimen].filter(Boolean).join(' · ') || '—';
         const motivoObs = [
           c.motivo ? `<strong>Motivo:</strong> ${c.motivo}` : '',
           c.observaciones ? `<strong>Obs:</strong> ${c.observaciones}` : ''
@@ -1290,29 +1427,19 @@
             <td><span class="day-pill ${pillClass}">${c.dias} ${c.dias === 1 ? 'día' : 'días'}</span></td>
             <td style="font-weight: 700; white-space: nowrap;">${c.radicado}</td>
             <td style="white-space: nowrap; color: #64748b;">${c.fechaTexto}</td>
-            <td style="font-weight: 600; color: #1e3a8a; white-space: nowrap;">${c.regional}</td>
+            <td style="font-weight: 600; color: #0b4a75; white-space: nowrap;">${c.regional}</td>
             <td style="color: #475569; white-space: nowrap;">${c.ciudad}</td>
             <td style="font-weight: 700; color: #0f172a;">${c.institucion}</td>
             <td><span class="esp-pill">${c.servicio}</span></td>
             <td style="font-weight: 600; color: #0f172a;">${pacName}</td>
-            <td style="font-family: monospace; white-space: nowrap;">${pacDoc}</td>
+            <td style="font-family: monospace; white-space: nowrap;">${fullDoc}</td>
             <td style="white-space: nowrap; font-size: 11px;">${edadReg}</td>
             <td style="max-width: 210px;">${c.diagnostico}</td>
-            <td style="max-width: 250px; font-size: 11px;">${motivoObs}</td>
-            <td><span class="status-pill">${c.estado}</span></td>
+            <td style="max-width: 240px; font-size: 11px;">${motivoObs}</td>
+            <td><span style="padding: 2px 8px; border-radius: 999px; background: #fffbeb; border: 1px solid #fde68a; color: #b45309; font-weight: 600; white-space: nowrap;">${c.estado}</span></td>
           </tr>
         `;
       }).join('');
-    }
-
-    function toggleIpsCard(ipsName) {
-      selectedIps = (selectedIps && normalizeStr(selectedIps) === normalizeStr(ipsName)) ? null : ipsName;
-      renderAll();
-    }
-
-    function toggleSpecialtyFilter(serv) {
-      selectedSpecialty = (selectedSpecialty === serv) ? null : serv;
-      renderAll();
     }
 
     function resetFilters() {
@@ -1321,7 +1448,6 @@
       selectedIps = null;
       selectedSpecialty = null;
       document.getElementById('globalSearchInput').value = '';
-      document.getElementById('searchIpsInput').value = '';
       renderAll();
     }
 
@@ -1329,12 +1455,6 @@
       privacyMode = !privacyMode;
       document.getElementById('btnPrivacy').textContent = privacyMode ? 'Mostrar Nombres' : 'Ocultar Nombres';
       renderAll();
-    }
-
-    function toggleIpsGrid() {
-      gridCollapsed = !gridCollapsed;
-      document.getElementById('ipsCardsContainer').classList.toggle('hidden', gridCollapsed);
-      document.getElementById('btnToggleGrid').textContent = gridCollapsed ? 'Expandir' : 'Contraer';
     }
 
     function clearAllData() {
@@ -1353,7 +1473,7 @@
     }
 
     function exportReport() {
-      const currentList = getFilteredCases(false, false);
+      const currentList = getFilteredCases(false, false, false);
       if (currentList.length === 0) {
         alert("No hay datos filtrados para exportar. Sube tu archivo Excel primero.");
         return;
@@ -1365,47 +1485,37 @@
 
       const detalle = currentList.map(c => ({
         "Días Espera": c.dias,
-        "N° Radicado": c.radicado,
-        "FechaRadicación": c.fechaTexto,
+        "Radicado": c.radicado,
+        "Fecha": c.fechaTexto,
         "Regional": c.regional,
         "Ciudad": c.ciudad,
-        "InstituciónRemite": c.institucion,
+        "Institución": c.institucion,
         "Servicio": c.servicio,
-        "Nombre": c.nombre,
-        "NúmeroDocumento": c.documento,
+        "Paciente": c.nombre,
+        "Documento": c.documento,
         "Edad": c.edad,
-        "Regimen": c.regimen,
-        "Diagnostico": c.diagnostico,
-        "Motivo de remision": c.motivo,
-        "Observaciones": c.observaciones,
+        "Diagnóstico": c.diagnostico,
         "Estado": c.estado
       }));
 
-      const porIps = {};
+      const porCiudad = {};
       currentList.forEach(c => {
-        if (!porIps[c.institucion]) {
-          porIps[c.institucion] = { "Regional": c.regional, "Ciudad": c.ciudad, "InstituciónRemite": c.institucion, "Total Pacientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
-        }
-        porIps[c.institucion]["Total Pacientes"]++;
-        if (c.dias >= 5) porIps[c.institucion]["Críticos (>=5d)"]++;
-        porIps[c.institucion]["Máx. Días Espera"] = Math.max(porIps[c.institucion]["Máx. Días Espera"], c.dias);
+        if (!porCiudad[c.ciudad]) porCiudad[c.ciudad] = { "Regional": c.regional, "Ciudad": c.ciudad, "Total Casos": 0, "Críticos (>=5d)": 0 };
+        porCiudad[c.ciudad]["Total Casos"]++;
+        if (c.dias >= 5) porCiudad[c.ciudad]["Críticos (>=5d)"]++;
       });
 
-      const porServ = {};
+      const porIps = {};
       currentList.forEach(c => {
-        if (!porServ[c.servicio]) {
-          porServ[c.servicio] = { "Servicio Requerido": c.servicio, "Total Pacientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
-        }
-        porServ[c.servicio]["Total Pacientes"]++;
-        if (c.dias >= 5) porServ[c.servicio]["Críticos (>=5d)"]++;
-        porServ[c.servicio]["Máx. Días Espera"] = Math.max(porServ[c.servicio]["Máx. Días Espera"], c.dias);
+        if (!porIps[c.institucion]) porIps[c.institucion] = { "Regional": c.regional, "Ciudad": c.ciudad, "Institución": c.institucion, "Total Casos": 0 };
+        porIps[c.institucion]["Total Casos"]++;
       });
 
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detalle), "Detalle_Pacientes");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porIps).sort((a, b) => b["Total Pacientes"] - a["Total Pacientes"])), "Por_Institucion");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porServ).sort((a, b) => b["Total Pacientes"] - a["Total Pacientes"])), "Por_Servicio");
-      XLSX.writeFile(wb, `Clasificacion_Remisiones_${selectedRegional || 'Regionales'}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porCiudad)), "Por_Ciudad");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porIps)), "Por_Institucion");
+      XLSX.writeFile(wb, `Panorama_Remisiones_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
   </script>
 </body>
