@@ -12,313 +12,325 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #f3f6fa;
+      background-color: #f4f6f9;
       color: #1e293b;
     }
-    .card-shadow {
-      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+    .panel-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .ips-card {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      background-color: #ffffff;
       transition: all 0.18s ease;
     }
     .ips-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.08);
+      border-color: #94a3b8;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-    .ips-card.active-filter {
-      ring: 2px;
-      border-color: #2563eb;
-      background-color: #eff6ff;
+    /* Estado cargado idéntico a "Clínica San Luis" en la imagen */
+    .ips-card.has-cases {
+      border: 1.5px dashed #10b981;
+      background-color: #ecfdf5;
     }
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+    .ips-card.selected-filter {
+      border: 2px solid #0d9488;
+      background-color: #d1fae5;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
     }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+    .upload-pill-btn {
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      transition: all 0.15s ease;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+    .ips-card.has-cases .upload-pill-btn {
+      background-color: #ffffff;
+      border-color: #a7f3d0;
+      color: #065f46;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .upload-pill-btn:hover {
+      background-color: #e2e8f0;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Barra Superior Oscura -->
+  <!-- BARRA SUPERIOR OSCURA -->
   <header class="bg-[#0f172a] text-white border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <div class="max-w-[1460px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400 font-bold text-xl shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-[#134e4a] border border-teal-500/40 flex items-center justify-center text-teal-300 font-bold text-xl shrink-0">
           +
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
-            Remisiones Regional Bucaramanga — Analizador Diario
+          <h1 class="text-base sm:text-[17px] font-bold tracking-tight text-white leading-snug">
+            Analizador Diario de Remisiones — Regional Bucaramanga
           </h1>
           <p class="text-xs text-slate-400">
-            Control de Casos Pendientes, IPS Origen, Especialidad Requerida y Tiempos de Espera
+            Control de Pacientes Pendientes: IPS Remitente, Especialidad Requerida y Días de Espera
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Insignia de Seguridad Local -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-semibold" title="Tus archivos Excel se procesan únicamente en la memoria de tu navegador. Ningún dato sale de tu equipo.">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Badge Seguridad -->
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#064e3b] border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           100% Local · Cero Exposición
         </div>
 
-        <!-- Modo Privacidad -->
-        <button id="btnPrivacy" onclick="togglePrivacyMode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5" title="Ocultar nombres y documentos de pacientes al compartir pantalla">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>
-          <span id="privacyLabel">Ocultar Nombres</span>
+        <!-- Botón Privacidad -->
+        <button onclick="togglePrivacyMode()" id="btnPrivacy" class="px-3 py-1.5 rounded-lg bg-[#1e293b] hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition">
+          Ocultar Nombres
         </button>
 
-        <!-- Descargar Plantilla -->
-        <button onclick="downloadTemplate()" class="px-3.5 py-1.5 rounded-lg bg-[#1d4ed8] hover:bg-blue-600 text-white text-xs font-semibold transition shadow-sm">
-          Plantilla Excel
+        <!-- Botón Azul (como Cargar Maestro CIE-10) -->
+        <button onclick="document.getElementById('globalExcelInput').click()" class="px-3.5 py-1.5 rounded-lg bg-[#1d4ed8] hover:bg-blue-600 text-white text-xs font-semibold transition shadow-sm">
+          Cargar Excel Consolidado
         </button>
 
-        <!-- Exportar Reporte -->
+        <!-- Botón Verde (como Exportar Excel 4 Hojas) -->
         <button onclick="exportReport()" class="px-3.5 py-1.5 rounded-lg bg-[#0d9488] hover:bg-teal-600 text-white text-xs font-semibold transition shadow-sm">
-          Exportar Reporte (3 Hojas)
+          Exportar Excel (3 Hojas)
         </button>
 
-        <!-- Limpiar Todo -->
-        <button onclick="clearAllData()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950 hover:border-rose-700 hover:text-rose-200 border border-slate-600 text-slate-200 text-xs font-semibold transition">
+        <!-- Botón Limpiar Todo -->
+        <button onclick="clearAllData()" class="px-3.5 py-1.5 rounded-lg bg-[#1e293b] hover:bg-rose-950 hover:border-rose-700 border border-slate-600 text-white text-xs font-semibold transition">
           Limpiar Todo
         </button>
+
+        <input type="file" id="globalExcelInput" accept=".xlsx,.xls,.csv" multiple class="hidden" onchange="handleGlobalFiles(this.files)" />
       </div>
     </div>
   </header>
 
-  <!-- Contenido Principal -->
-  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5 flex-1">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-[1460px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4 flex-1">
 
-    <!-- Panel Superior: Reglas Activas / Zona de Carga + Tarjetas KPI -->
-    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 card-shadow">
+    <!-- PANEL 1: REGLAS ACTIVAS + 5 TARJETAS KPI DE COLORES -->
+    <section class="panel-box p-4">
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         
-        <!-- Bloque Izquierdo: Carga de Archivos y Estado -->
-        <div class="flex-1 space-y-3">
+        <!-- Lado Izquierdo: Reglas Activas y Franjas de Clasificación -->
+        <div class="flex-1 space-y-2.5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold tracking-wide uppercase">
-              SEGURIDAD ACTIVA
+            <span class="px-2.5 py-1 rounded-md bg-[#d1fae5] text-[#065f46] text-[11px] font-extrabold tracking-wide uppercase">
+              REGLAS ACTIVAS
             </span>
-            <span class="text-xs sm:text-sm text-slate-700 font-medium">
-              Procesamiento local en memoria (Sin servidor · Cumple Habeas Data)
+            <span class="text-xs text-slate-700">
+              Solo casos <strong>Pendientes</strong> (Excluye Aceptados, Ubicados o Cancelados)
             </span>
-            <span id="fileBadge" class="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
-              Sin archivo cargado hoy
-            </span>
+            <button onclick="downloadTemplate()" class="px-2.5 py-0.5 rounded-md bg-[#eff6ff] border border-[#bfdbfe] text-[#1d4ed8] hover:bg-blue-100 text-xs font-semibold transition">
+              Descargar Plantilla Excel
+            </button>
+            <button onclick="loadDemoData()" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">
+              Cargar Datos Ejemplo
+            </button>
           </div>
 
-          <!-- Dropzone Compacto para Excel Diario -->
-          <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50/70 hover:bg-blue-50/40 rounded-xl p-3.5 transition cursor-pointer flex flex-col sm:flex-row items-center justify-between gap-3" onclick="document.getElementById('excelInput').click()">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-              </div>
-              <div>
-                <p class="text-xs sm:text-sm font-semibold text-slate-800">
-                  Cargar Excel Diario de Remisiones (.xlsx, .xls, .csv)
-                </p>
-                <p class="text-[11px] text-slate-500">
-                  Haz clic o arrastra uno o varios archivos. Detecta automáticamente IPS origen, especialidad, estado pendiente y días de espera.
-                </p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
-              <button onclick="loadDemoData()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">
-                Cargar Ejemplo
-              </button>
-              <button onclick="document.getElementById('excelInput').click()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm">
-                Seleccionar Excel
-              </button>
-            </div>
-            <input type="file" id="excelInput" accept=".xlsx,.xls,.csv" multiple class="hidden" onchange="handleFiles(this.files)" />
+          <!-- Franja 1 (Gris/Verde suave) -->
+          <div class="rounded-lg bg-[#f8fafc] border border-[#e2e8f0] px-3 py-2 text-xs text-slate-700">
+            <strong class="text-slate-900">Cuadro 1 (Alta Prioridad / Críticos &ge; 3 días):</strong>
+            Pacientes con mayor tiempo de espera en urgencias u hospitalización que requieren gestión inmediata de referencia y contrarreferencia.
+          </div>
+
+          <!-- Franja 2 (Azul suave con texto azul como Grupo 2 en tu imagen) -->
+          <div class="rounded-lg bg-[#eff6ff] border border-[#dbeafe] px-3 py-2 text-xs text-[#1e40af]">
+            <strong>Cuadro 2 (Seguimiento Activo / 0 a 2 días):</strong>
+            Remisiones recientes en proceso de valoración por especialidad ·
+            <span id="loadedFilesStatus" class="font-semibold underline">Sin archivos cargados hoy</span>
           </div>
         </div>
 
-        <!-- Bloque Derecho: 5 Tarjetas de Resumen KPI -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 xl:w-[600px] shrink-0">
-          <!-- KPI 1: Pendientes Totales -->
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">PENDIENTES</span>
-            <span id="kpiTotalPendientes" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</span>
-            <span id="kpiTotalRegistros" class="text-[10px] text-slate-400">de 0 cargados</span>
+        <!-- Lado Derecho: 5 Tarjetas KPI con los mismos colores pastel de tu imagen -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 xl:w-[560px] shrink-0">
+          <!-- KPI 1: Gris -->
+          <div class="rounded-xl bg-[#f8fafc] border border-[#e2e8f0] p-3 text-center flex flex-col justify-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">IPS CON CASOS</span>
+            <div class="mt-1 text-slate-900">
+              <span id="kpiIpsActive" class="text-xl font-extrabold">0</span><span id="kpiIpsTotal" class="text-xs font-semibold text-slate-500">/20</span>
+            </div>
           </div>
 
-          <!-- KPI 2: IPS con Remisiones -->
-          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800">IPS ORIGEN</span>
-            <span id="kpiIpsCount" class="text-2xl font-extrabold text-amber-700 mt-0.5">0</span>
-            <span class="text-[10px] text-amber-700/80">instituciones</span>
+          <!-- KPI 2: Amarillo Pastel -->
+          <div class="rounded-xl bg-[#fefce8] border border-[#fde047] p-3 text-center flex flex-col justify-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#854d0e]">TOTAL PENDIENTES</span>
+            <span id="kpiTotalPendientes" class="text-xl font-extrabold text-[#a16207] mt-1">0</span>
           </div>
 
-          <!-- KPI 3: Críticos (+5 días) -->
-          <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800">CRÍTICOS (&ge;5D)</span>
-            <span id="kpiCriticos" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</span>
-            <span class="text-[10px] text-rose-700/80">alta prioridad</span>
+          <!-- KPI 3: Verde Menta Pastel -->
+          <div class="rounded-xl bg-[#ecfdf5] border border-[#6ee7b7] p-3 text-center flex flex-col justify-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#065f46]">CRÍTICOS (&ge;5 DÍAS)</span>
+            <span id="kpiCriticos" class="text-xl font-extrabold text-[#047857] mt-1">0</span>
           </div>
 
-          <!-- KPI 4: Promedio Días -->
-          <div class="rounded-xl border border-orange-200 bg-orange-50/60 p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-800">PROM. ESPERA</span>
-            <span id="kpiPromDias" class="text-2xl font-extrabold text-orange-700 mt-0.5">0.0</span>
-            <span class="text-[10px] text-orange-700/80">días promedio</span>
+          <!-- KPI 4: Naranja Pastel -->
+          <div class="rounded-xl bg-[#fff7ed] border border-[#fdba74] p-3 text-center flex flex-col justify-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#9a3412]">ALERTA (3–4 DÍAS)</span>
+            <span id="kpiAlerta" class="text-xl font-extrabold text-[#c2410c] mt-1">0</span>
           </div>
 
-          <!-- KPI 5: Especialidad Top -->
-          <div class="col-span-2 sm:col-span-1 rounded-xl border border-blue-200 bg-blue-50/60 p-3 text-center flex flex-col justify-center">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-800">ESPECIALIDADES</span>
-            <span id="kpiEspCount" class="text-2xl font-extrabold text-blue-700 mt-0.5">0</span>
-            <span id="kpiTopEsp" class="text-[10px] text-blue-700/80 truncate" title="Especialidad más solicitada">—</span>
+          <!-- KPI 5: Azul Pastel -->
+          <div class="col-span-2 sm:col-span-1 rounded-xl bg-[#eff6ff] border border-[#93c5fd] p-3 text-center flex flex-col justify-center">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1e40af]">PROM. DÍAS</span>
+            <span id="kpiPromDias" class="text-xl font-extrabold text-[#1d4ed8] mt-1">0</span>
           </div>
         </div>
       </div>
 
-      <!-- Modal/Barra de Mapeo Manual por si el Excel tiene nombres de columnas distintos -->
-      <div id="columnMapperBar" class="hidden mt-4 pt-3.5 border-t border-slate-200 bg-amber-50/50 rounded-xl p-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-            <span>⚙️ Ajuste de Columnas del Excel (Verifica que coincidan con tu archivo):</span>
-          </div>
+      <!-- Barra desplegable de ajuste de columnas por si el Excel del usuario tiene otros encabezados -->
+      <div id="columnMapperBar" class="hidden mt-3 pt-3 border-t border-slate-200 bg-amber-50/70 rounded-xl p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-amber-900">
+            ⚙️ Columnas detectadas en tu Excel (si alguna no coincide, selecciónala aquí):
+          </span>
           <button onclick="applyManualMapping()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">
-            Aplicar Columnas
+            Actualizar Lectura
           </button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">IPS Origen *</label>
-            <select id="mapIps" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"></select>
+            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">IPS Origen</label>
+            <select id="mapIps" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Especialidad *</label>
-            <select id="mapEsp" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"></select>
+            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Especialidad</label>
+            <select id="mapEsp" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Fecha Solicitud / Días *</label>
-            <select id="mapFecha" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"></select>
+            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Fecha / Días Espera</label>
+            <select id="mapFecha" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Estado (Pendiente)</label>
-            <select id="mapEstado" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"></select>
+            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Estado</label>
+            <select id="mapEstado" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Nombre Paciente</label>
-            <select id="mapPaciente" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"></select>
+            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Paciente</label>
+            <select id="mapPaciente" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Documento / ID</label>
-            <select id="mapDoc" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"></select>
+            <label class="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Documento</label>
+            <select id="mapDoc" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"></select>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección de Tarjetas por IPS (Estilo Visual Idéntico a la Referencia) -->
-    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 card-shadow">
+    <!-- PANEL 2: CUADRÍCULA DE TARJETAS POR IPS (IDÉNTICA A LA CAPTURA) -->
+    <section class="panel-box p-4 sm:p-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-base font-bold text-slate-800">
-            Casos Pendientes por IPS Remitente — Regional Santander / Bucaramanga
+          <h2 class="text-[15px] font-bold text-slate-800">
+            Carga Diaria y Estado por Institución (IPS Remitentes — Regional Bucaramanga)
           </h2>
           <p class="text-xs text-slate-500">
-            Haz clic sobre cualquier institución para filtrar los pacientes en espera. Las IPS con casos cargados aparecen resaltadas.
+            Sube un Excel consolidado arriba o arrastra archivos individuales en cada clínica. Haz clic en una IPS verde para filtrar sus pacientes.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="relative">
-            <input type="text" id="searchIpsInput" oninput="renderDashboard()" placeholder="Filtrar IPS o municipio..." class="pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-blue-500 w-52 sm:w-60" />
-            <button onclick="document.getElementById('searchIpsInput').value=''; renderDashboard()" class="absolute right-2 top-1.5 text-slate-400 hover:text-slate-600 text-xs">✕</button>
-          </div>
-          <button id="btnToggleEmptyIps" onclick="toggleShowAllIps()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
-            Mostrar todas las IPS
-          </button>
+        <div class="flex items-center gap-2">
+          <input type="text" id="searchIpsInput" oninput="renderIpsGrid()" placeholder="Filtrar clínica o ciudad..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-teal-600 w-52 sm:w-60" />
           <button id="btnToggleGrid" onclick="toggleIpsGrid()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
             Contraer
           </button>
         </div>
       </div>
 
-      <!-- Grid de Tarjetas de IPS -->
+      <!-- Grid de 5 columnas x 4 filas -->
       <div id="ipsCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <!-- Se llena dinámicamente -->
+        <!-- Se genera dinámicamente -->
       </div>
     </section>
 
-    <!-- Sección de Análisis por Especialidad Requerida -->
-    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 card-shadow">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 class="text-base font-bold text-slate-800">
-            Especialidades Requeridas con Pacientes Pendientes
-          </h2>
-          <p class="text-xs text-slate-500">
-            Haz clic en una especialidad para filtrar la tabla detallada de casos.
-          </p>
+    <!-- BARRA DE FILTROS RÁPIDOS POR ESPECIALIDAD -->
+    <section class="panel-box px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1">
+        <span class="text-xs font-bold text-slate-700 mr-1">Especialidades requeridas:</span>
+        <div id="specialtyChipsContainer" class="flex flex-wrap gap-1.5">
+          <span class="text-xs text-slate-400 italic">Carga un Excel para ver especialidades...</span>
         </div>
-        <button id="btnClearFilters" onclick="resetFilters()" class="hidden px-3 py-1 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 text-xs font-semibold transition">
-          ✕ Quitar filtros activos
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="text" id="globalSearchInput" oninput="renderTables()" placeholder="Buscar paciente, cédula, diagnóstico..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-teal-600 w-56" />
+        <button id="btnClearFilters" onclick="resetFilters()" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 text-xs font-bold transition">
+          ✕ Limpiar filtros
         </button>
       </div>
+    </section>
 
-      <div id="specialtyChipsContainer" class="flex flex-wrap gap-2">
-        <span class="text-xs text-slate-400 italic">Carga un archivo Excel para visualizar la demanda por especialidad...</span>
+    <!-- CUADRO 1: BANNER VERDE ESMERALDA OSCURO (IGUAL AL DE TU IMAGEN) -->
+    <section class="panel-box overflow-hidden">
+      <div class="bg-[#065f46] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs sm:text-[13px] font-extrabold tracking-wide uppercase">
+            CUADRO 1: REMISIONES CRÍTICAS Y ALTA PRIORIDAD (&ge; 3 DÍAS DE ESPERA)
+          </span>
+          <span id="badgeCuadro1" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold">0 casos</span>
+        </div>
+        <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-200">
+          GESTIÓN INMEDIATA | ORDENADO POR MAYOR ESPERA
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emerald-50/70 border-b border-emerald-100 text-[11px] font-bold uppercase text-emerald-950">
+              <th class="py-2.5 px-3.5">Días Espera</th>
+              <th class="py-2.5 px-3.5">IPS Origen</th>
+              <th class="py-2.5 px-3.5">Especialidad Requerida</th>
+              <th class="py-2.5 px-3.5">Paciente</th>
+              <th class="py-2.5 px-3.5">Documento</th>
+              <th class="py-2.5 px-3.5">Fecha Solicitud</th>
+              <th class="py-2.5 px-3.5">Diagnóstico / Motivo</th>
+              <th class="py-2.5 px-3.5">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tableCuadro1Body" class="divide-y divide-slate-100 text-xs text-slate-700">
+            <tr>
+              <td colspan="8" class="py-6 text-center text-slate-400">Sin remisiones críticas cargadas.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Tabla Detallada de Casos Pendientes -->
-    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 card-shadow">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-            <span>Listado Detallado de Remisiones Pendientes</span>
-            <span id="tableCountBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0 casos</span>
-          </h2>
-          <p class="text-xs text-slate-500">
-            Ordenado automáticamente de mayor a menor tiempo de espera para priorizar gestión.
-          </p>
+    <!-- CUADRO 2: BANNER AZUL MARINO OSCURO (ESTILO GRUPO 2) -->
+    <section class="panel-box overflow-hidden">
+      <div class="bg-[#1e3a8a] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs sm:text-[13px] font-extrabold tracking-wide uppercase">
+            CUADRO 2: REMISIONES RECIENTES Y EN SEGUIMIENTO (0 A 2 DÍAS DE ESPERA)
+          </span>
+          <span id="badgeCuadro2" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold">0 casos</span>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="filterDaysSelect" onchange="renderTable()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 font-medium">
-            <option value="ALL">Todos los tiempos de espera</option>
-            <option value="CRITICO">Críticos (&ge; 5 días)</option>
-            <option value="ALERTA">En alerta (2 a 4 días)</option>
-            <option value="RECIENTE">Recientes (0 a 1 día)</option>
-          </select>
-
-          <input type="text" id="tableSearchInput" oninput="renderTable()" placeholder="Buscar paciente, documento, diagnóstico..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-blue-500 w-56 sm:w-64" />
-        </div>
+        <span class="text-[11px] font-bold tracking-wider uppercase text-blue-200">
+          TRÁMITE ACTIVO | REGIONAL BUCARAMANGA
+        </span>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-              <th class="py-3 px-3.5">Días Espera</th>
-              <th class="py-3 px-3.5">IPS Origen (Dónde está)</th>
-              <th class="py-3 px-3.5">Especialidad Requerida</th>
-              <th class="py-3 px-3.5">Paciente</th>
-              <th class="py-3 px-3.5">Documento</th>
-              <th class="py-3 px-3.5">Fecha Solicitud</th>
-              <th class="py-3 px-3.5">Diagnóstico / Observación</th>
-              <th class="py-3 px-3.5">Estado</th>
+            <tr class="bg-blue-50/70 border-b border-blue-100 text-[11px] font-bold uppercase text-blue-950">
+              <th class="py-2.5 px-3.5">Días Espera</th>
+              <th class="py-2.5 px-3.5">IPS Origen</th>
+              <th class="py-2.5 px-3.5">Especialidad Requerida</th>
+              <th class="py-2.5 px-3.5">Paciente</th>
+              <th class="py-2.5 px-3.5">Documento</th>
+              <th class="py-2.5 px-3.5">Fecha Solicitud</th>
+              <th class="py-2.5 px-3.5">Diagnóstico / Motivo</th>
+              <th class="py-2.5 px-3.5">Estado</th>
             </tr>
           </thead>
-          <tbody id="casesTableBody" class="divide-y divide-slate-100 text-xs text-slate-700">
+          <tbody id="tableCuadro2Body" class="divide-y divide-slate-100 text-xs text-slate-700">
             <tr>
-              <td colspan="8" class="py-10 text-center text-slate-400">
-                No hay casos pendientes cargados. Sube tu archivo Excel diario en el panel superior o haz clic en <strong>"Cargar Ejemplo"</strong>.
-              </td>
+              <td colspan="8" class="py-6 text-center text-slate-400">Sin remisiones recientes cargadas.</td>
             </tr>
           </tbody>
         </table>
@@ -327,56 +339,43 @@
 
   </main>
 
-  <footer class="max-w-[1440px] w-full mx-auto px-6 py-4 text-center text-[11px] text-slate-400">
-    Remisiones Regional Bucaramanga · Herramienta de análisis clínico 100% local en navegador (Sin almacenamiento en servidores externos).
-  </footer>
-
   <script>
-    // Catálogo base de IPS de Bucaramanga y Regional Santander (se complementa automáticamente con las IPS del Excel)
-    const BASE_IPS_CATALOG = [
-      { name: "Hospital Universitario de Santander (HUS)", city: "BUCARAMANGA" },
-      { name: "Fundación Cardiovascular de Colombia (FCV)", city: "FLORIDABLANCA" },
-      { name: "Hospital Internacional de Colombia (HIC)", city: "PIEDECUESTA" },
-      { name: "Clínica Foscal / Foscal Internacional", city: "FLORIDABLANCA" },
+    // Catálogo de 20 IPS de Bucaramanga y Regional Santander (5x4 como en la imagen)
+    const INITIAL_IPS_LIST = [
+      { name: "Fundación Cardiovascular de Colombia", city: "FLORIDABLANCA" },
+      { name: "Hospital Internacional de Colombia", city: "PIEDECUESTA" },
       { name: "Clínica San Luis", city: "BUCARAMANGA" },
+      { name: "Hospital Universitario de Santander", city: "BUCARAMANGA" },
+      { name: "Clínica Foscal / Foscal Internacional", city: "FLORIDABLANCA" },
+
       { name: "Clínica Chicamocha", city: "BUCARAMANGA" },
       { name: "Clínica Los Comuneros", city: "BUCARAMANGA" },
       { name: "Clínica Urgencias Bucaramanga", city: "BUCARAMANGA" },
       { name: "Hospital Local del Norte", city: "BUCARAMANGA" },
-      { name: "Clínica Piedecuesta", city: "PIEDECUESTA" },
+      { name: "Clínica La Magdalena", city: "BARRANCABERMEJA" },
+
       { name: "Hospital Regional Manuela Beltrán", city: "SOCORRO" },
       { name: "Hospital Regional de San Gil", city: "SAN GIL" },
-      { name: "Clínica La Magdalena", city: "BARRANCABERMEJA" },
-      { name: "Hospital Regional del Magdalena Medio", city: "BARRANCABERMEJA" },
-      { name: "Hospital Regional García Rovira", city: "MÁLAGA" }
+      { name: "Hospital Regional Magdalena Medio", city: "BARRANCABERMEJA" },
+      { name: "Clínica Piedecuesta", city: "PIEDECUESTA" },
+      { name: "Hospital Regional García Rovira", city: "MÁLAGA" },
+
+      { name: "Clínica Materno Infantil San Luis", city: "BUCARAMANGA" },
+      { name: "Hospital San Juan de Dios", city: "FLORIDABLANCA" },
+      { name: "Clínica Girón", city: "GIRÓN" },
+      { name: "Hospital Integrado San Bernardo", city: "BARBOSA" },
+      { name: "Hospital Regional Vélez", city: "VÉLEZ" }
     ];
 
+    let ipsCatalog = [...INITIAL_IPS_LIST];
     let rawRows = [];
     let headers = [];
     let processedCases = [];
     let selectedIpsFilter = null;
     let selectedSpecialtyFilter = null;
     let privacyMode = false;
-    let showAllIps = false;
     let gridCollapsed = false;
-    let loadedFileNames = [];
-
-    // Drag and drop
-    const dropZone = document.getElementById('dropZone');
-    dropZone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropZone.classList.add('border-blue-500', 'bg-blue-50/70');
-    });
-    dropZone.addEventListener('dragleave', () => {
-      dropZone.classList.remove('border-blue-500', 'bg-blue-50/70');
-    });
-    dropZone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropZone.classList.remove('border-blue-500', 'bg-blue-50/70');
-      if (e.dataTransfer.files.length) {
-        handleFiles(e.dataTransfer.files);
-      }
-    });
+    let loadedFilesCount = 0;
 
     function normalizeStr(str) {
       return String(str || '')
@@ -386,67 +385,98 @@
         .trim();
     }
 
-    async function handleFiles(fileList) {
+    function inferCity(ipsName) {
+      const n = normalizeStr(ipsName);
+      const found = ipsCatalog.find(i => normalizeStr(i.name) === n);
+      if (found) return found.city;
+      if (n.includes('floridablanca') || n.includes('foscal') || n.includes('cardiovascular')) return 'FLORIDABLANCA';
+      if (n.includes('piedecuesta') || n.includes('internacional')) return 'PIEDECUESTA';
+      if (n.includes('barranca') || n.includes('magdalena')) return 'BARRANCABERMEJA';
+      if (n.includes('san gil')) return 'SAN GIL';
+      if (n.includes('socorro') || n.includes('manuela')) return 'SOCORRO';
+      if (n.includes('malaga') || n.includes('rovira')) return 'MÁLAGA';
+      if (n.includes('giron')) return 'GIRÓN';
+      if (n.includes('barbosa')) return 'BARBOSA';
+      if (n.includes('velez')) return 'VÉLEZ';
+      return 'BUCARAMANGA';
+    }
+
+    // Carga desde botón superior (Excel consolidado)
+    async function handleGlobalFiles(fileList) {
       if (!fileList || fileList.length === 0) return;
-      let combinedRows = [];
-      let detectedHeaders = [];
-      loadedFileNames = [];
-
+      let newRows = [];
       for (const file of fileList) {
-        loadedFileNames.push(file.name);
+        loadedFilesCount++;
         const data = await file.arrayBuffer();
-        const workbook = XLSX.read(data, { type: 'array', cellDates: true });
-        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-        if (json.length > 0) {
-          if (detectedHeaders.length === 0) {
-            detectedHeaders = Object.keys(json[0]);
-          }
-          combinedRows = combinedRows.concat(json);
-        }
+        const wb = XLSX.read(data, { type: 'array', cellDates: true });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+        newRows = newRows.concat(json);
       }
-
-      if (combinedRows.length === 0) {
-        alert("El archivo cargado parece estar vacío o no tiene filas con datos.");
+      if (newRows.length === 0) {
+        alert("El archivo seleccionado no contiene filas con datos.");
         return;
       }
-
-      rawRows = combinedRows;
-      headers = detectedHeaders;
-      document.getElementById('fileBadge').textContent = `${loadedFileNames.length} archivo(s): ${loadedFileNames.join(', ')}`;
-      
+      rawRows = newRows;
+      headers = Object.keys(rawRows[0]);
+      document.getElementById('loadedFilesStatus').textContent = `${loadedFilesCount} archivo(s) cargado(s) (${rawRows.length} registros)`;
       populateColumnMappers(headers);
       document.getElementById('columnMapperBar').classList.remove('hidden');
       applyManualMapping();
+    }
+
+    // Carga individual desde una tarjeta de IPS específica
+    async function handleSingleIpsFile(fileList, ipsName) {
+      if (!fileList || fileList.length === 0) return;
+      let addedRows = [];
+      for (const file of fileList) {
+        loadedFilesCount++;
+        const data = await file.arrayBuffer();
+        const wb = XLSX.read(data, { type: 'array', cellDates: true });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+        // Inyectar la IPS de la tarjeta si el archivo no trae columna IPS
+        json.forEach(r => {
+          r.__FORCED_IPS__ = ipsName;
+          addedRows.push(r);
+        });
+      }
+      rawRows = rawRows.concat(addedRows);
+      if (rawRows.length > 0) {
+        headers = Object.keys(rawRows[0]).filter(k => k !== '__FORCED_IPS__');
+        document.getElementById('loadedFilesStatus').textContent = `${loadedFilesCount} archivo(s) cargado(s) (${rawRows.length} registros)`;
+        populateColumnMappers(headers);
+        document.getElementById('columnMapperBar').classList.remove('hidden');
+        applyManualMapping();
+      }
     }
 
     function populateColumnMappers(cols) {
       const selects = ['mapIps', 'mapEsp', 'mapFecha', 'mapEstado', 'mapPaciente', 'mapDoc'];
       selects.forEach(id => {
         const sel = document.getElementById(id);
-        sel.innerHTML = `<option value="">-- No aplica / Auto --</option>` +
+        sel.innerHTML = `<option value="">-- Automático --</option>` +
           cols.map(c => `<option value="${c}">${c}</option>`).join('');
       });
 
-      // Detección inteligente de columnas
       cols.forEach(col => {
         const n = normalizeStr(col);
-        if (!document.getElementById('mapIps').value && (n.includes('ips') || n.includes('clinica') || n.includes('hospital') || n.includes('institucion') || n.includes('origen') || n.includes('prestador'))) {
+        if (!document.getElementById('mapIps').value && (n.includes('ips') || n.includes('clinica') || n.includes('hospital') || n.includes('institucion') || n.includes('origen'))) {
           document.getElementById('mapIps').value = col;
         }
         if (!document.getElementById('mapEsp').value && (n.includes('especialidad') || n.includes('servicio') || n.includes('destino') || n.includes('requerida'))) {
           document.getElementById('mapEsp').value = col;
         }
-        if (!document.getElementById('mapFecha').value && (n.includes('dias') || n.includes('fecha') || n.includes('solicitud') || n.includes('ingreso') || n.includes('remision') || n.includes('espera'))) {
+        if (!document.getElementById('mapFecha').value && (n.includes('dias') || n.includes('fecha') || n.includes('solicitud') || n.includes('ingreso') || n.includes('espera'))) {
           document.getElementById('mapFecha').value = col;
         }
-        if (!document.getElementById('mapEstado').value && (n.includes('estado') || n.includes('situacion') || n.includes('estatus'))) {
+        if (!document.getElementById('mapEstado').value && (n.includes('estado') || n.includes('situacion'))) {
           document.getElementById('mapEstado').value = col;
         }
         if (!document.getElementById('mapPaciente').value && (n.includes('paciente') || n.includes('nombre') || n.includes('usuario'))) {
           document.getElementById('mapPaciente').value = col;
         }
-        if (!document.getElementById('mapDoc').value && (n.includes('doc') || n.includes('cedula') || n.includes('identificacion') || n.includes('numero') || n.includes('id'))) {
+        if (!document.getElementById('mapDoc').value && (n.includes('doc') || n.includes('cedula') || n.includes('identificacion') || n.includes('id'))) {
           document.getElementById('mapDoc').value = col;
         }
       });
@@ -454,30 +484,21 @@
 
     function parseDaysWaiting(val) {
       if (val === null || val === undefined || val === "") return 0;
-
-      // Si ya es un número (ej: 4 días)
-      if (typeof val === 'number' && val < 40000) {
-        return Math.max(0, Math.round(val));
-      }
+      if (typeof val === 'number' && val < 40000) return Math.max(0, Math.round(val));
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-
       let parsedDate = null;
 
       if (val instanceof Date && !isNaN(val)) {
         parsedDate = new Date(val);
       } else if (typeof val === 'number' && val >= 40000) {
-        // Fecha serial de Excel
         parsedDate = new Date(Math.round((val - 25569) * 86400 * 1000));
       } else {
         const str = String(val).trim();
-        // Si es texto numérico como "5" o "5 días"
         const numMatch = str.match(/^(\d+)\s*(d[ií]as?)?$/i);
-        if (numMatch) {
-          return parseInt(numMatch[1], 10);
-        }
-        // Formato DD/MM/YYYY o DD-MM-YYYY
+        if (numMatch) return parseInt(numMatch[1], 10);
+
         const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
         if (dmy) {
           const day = parseInt(dmy[1], 10);
@@ -493,38 +514,18 @@
 
       if (parsedDate && !isNaN(parsedDate)) {
         parsedDate.setHours(0, 0, 0, 0);
-        const diffMs = today - parsedDate;
-        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        return Math.max(0, diffDays);
+        return Math.max(0, Math.floor((today - parsedDate) / (1000 * 60 * 60 * 24)));
       }
-
       return 0;
     }
 
     function formatDisplayDate(val) {
       if (!val) return "—";
-      if (val instanceof Date && !isNaN(val)) {
-        return val.toLocaleDateString('es-CO');
-      }
+      if (val instanceof Date && !isNaN(val)) return val.toLocaleDateString('es-CO');
       if (typeof val === 'number' && val >= 40000) {
-        const d = new Date(Math.round((val - 25569) * 86400 * 1000));
-        return d.toLocaleDateString('es-CO');
+        return new Date(Math.round((val - 25569) * 86400 * 1000)).toLocaleDateString('es-CO');
       }
       return String(val);
-    }
-
-    function inferCityFromIps(ipsName) {
-      const n = normalizeStr(ipsName);
-      const found = BASE_IPS_CATALOG.find(item => normalizeStr(item.name) === n || n.includes(normalizeStr(item.name.split('(')[0].trim())));
-      if (found) return found.city;
-      if (n.includes('floridablanca') || n.includes('foscal') || n.includes('cardiovascular')) return 'FLORIDABLANCA';
-      if (n.includes('piedecuesta') || n.includes('internacional')) return 'PIEDECUESTA';
-      if (n.includes('barranca') || n.includes('magdalena')) return 'BARRANCABERMEJA';
-      if (n.includes('san gil')) return 'SAN GIL';
-      if (n.includes('socorro') || n.includes('manuela')) return 'SOCORRO';
-      if (n.includes('malaga')) return 'MÁLAGA';
-      if (n.includes('giron')) return 'GIRÓN';
-      return 'BUCARAMANGA';
     }
 
     function applyManualMapping() {
@@ -535,33 +536,35 @@
       const colPac = document.getElementById('mapPaciente').value;
       const colDoc = document.getElementById('mapDoc').value;
 
-      // Detectar columna de diagnóstico/observación automáticamente
       const colDiag = headers.find(h => {
         const n = normalizeStr(h);
-        return n.includes('diag') || n.includes('cie') || n.includes('obs') || n.includes('motivo') || n.includes('nota');
+        return n.includes('diag') || n.includes('cie') || n.includes('obs') || n.includes('motivo');
       });
 
       processedCases = [];
+      ipsCatalog = [...INITIAL_IPS_LIST];
 
       rawRows.forEach((row, idx) => {
         const estadoRaw = colEstado ? String(row[colEstado] || '').trim() : 'Pendiente';
         const estadoNorm = normalizeStr(estadoRaw);
 
-        // Filtrar solo casos pendientes si existe columna estado
-        const isClosed = estadoNorm.includes('aceptad') ||
-                         estadoNorm.includes('ubicad') ||
-                         estadoNorm.includes('trasladad') ||
-                         estadoNorm.includes('cancelad') ||
-                         estadoNorm.includes('egres') ||
-                         estadoNorm.includes('cerrad') ||
-                         estadoNorm.includes('efectiv');
+        const isClosed = estadoNorm.includes('aceptad') || estadoNorm.includes('ubicad') ||
+                         estadoNorm.includes('trasladad') || estadoNorm.includes('cancelad') ||
+                         estadoNorm.includes('egres') || estadoNorm.includes('cerrad');
 
-        if (colEstado && estadoRaw !== '' && isClosed) {
-          return;
+        if (colEstado && estadoRaw !== '' && isClosed) return;
+
+        const ips = row.__FORCED_IPS__
+          ? row.__FORCED_IPS__
+          : (colIps && row[colIps]) ? String(row[colIps]).trim() : 'IPS No Especificada';
+
+        // Si viene una IPS nueva en el Excel que no estaba en las 20 iniciales, agregarla
+        const existsInCatalog = ipsCatalog.some(i => normalizeStr(i.name) === normalizeStr(ips));
+        if (!existsInCatalog && ips !== 'IPS No Especificada') {
+          ipsCatalog.unshift({ name: ips, city: inferCity(ips) });
         }
 
-        const ips = (colIps && row[colIps]) ? String(row[colIps]).trim() : 'IPS No Especificada';
-        const esp = (colEsp && row[colEsp]) ? String(row[colEsp]).trim() : 'General / Sin Especificar';
+        const esp = (colEsp && row[colEsp]) ? String(row[colEsp]).trim() : 'Sin Especialidad';
         const fechaRaw = colFecha ? row[colFecha] : '';
         const dias = parseDaysWaiting(fechaRaw);
         const paciente = (colPac && row[colPac]) ? String(row[colPac]).trim() : `Paciente #${idx + 1}`;
@@ -569,9 +572,8 @@
         const diag = (colDiag && row[colDiag]) ? String(row[colDiag]).trim() : '—';
 
         processedCases.push({
-          id: idx + 1,
           ips,
-          city: inferCityFromIps(ips),
+          city: inferCity(ips),
           especialidad: esp,
           dias,
           fechaTexto: formatDisplayDate(fechaRaw),
@@ -582,225 +584,184 @@
         });
       });
 
-      // Ordenar de mayor a menor días de espera
       processedCases.sort((a, b) => b.dias - a.dias);
-      selectedIpsFilter = null;
-      selectedSpecialtyFilter = null;
-      renderDashboard();
+      renderAll();
     }
 
-    function renderDashboard() {
-      // Actualizar KPIs
+    function renderAll() {
+      updateKpis();
+      renderIpsGrid();
+      renderSpecialtyChips();
+      renderTables();
+      document.getElementById('btnClearFilters').classList.toggle('hidden', !selectedIpsFilter && !selectedSpecialtyFilter);
+    }
+
+    function updateKpis() {
+      const ipsWithCases = new Set(processedCases.map(c => normalizeStr(c.ips))).size;
+      const criticos = processedCases.filter(c => c.dias >= 5).length;
+      const alerta = processedCases.filter(c => c.dias >= 3 && c.dias <= 4).length;
+      const sumDias = processedCases.reduce((acc, c) => acc + c.dias, 0);
+
+      document.getElementById('kpiIpsActive').textContent = ipsWithCases;
+      document.getElementById('kpiIpsTotal').textContent = `/${ipsCatalog.length}`;
       document.getElementById('kpiTotalPendientes').textContent = processedCases.length;
-      document.getElementById('kpiTotalRegistros').textContent = `de ${rawRows.length} cargados`;
-
-      const ipsMap = {};
-      const espMap = {};
-      let criticos = 0;
-      let sumDias = 0;
-
-      processedCases.forEach(c => {
-        if (!ipsMap[c.ips]) {
-          ipsMap[c.ips] = { name: c.ips, city: c.city, count: 0, maxDias: 0, criticos: 0 };
-        }
-        ipsMap[c.ips].count++;
-        if (c.dias > ipsMap[c.ips].maxDias) ipsMap[c.ips].maxDias = c.dias;
-        if (c.dias >= 5) {
-          ipsMap[c.ips].criticos++;
-          criticos++;
-        }
-
-        if (!espMap[c.especialidad]) {
-          espMap[c.especialidad] = { name: c.especialidad, count: 0, maxDias: 0 };
-        }
-        espMap[c.especialidad].count++;
-        if (c.dias > espMap[c.especialidad].maxDias) espMap[c.especialidad].maxDias = c.dias;
-
-        sumDias += c.dias;
-      });
-
-      const activeIpsList = Object.values(ipsMap).sort((a, b) => b.count - a.count);
-      const activeEspList = Object.values(espMap).sort((a, b) => b.count - a.count);
-
-      document.getElementById('kpiIpsCount').textContent = activeIpsList.length;
       document.getElementById('kpiCriticos').textContent = criticos;
-      document.getElementById('kpiPromDias').textContent = processedCases.length ? (sumDias / processedCases.length).toFixed(1) : '0.0';
-      document.getElementById('kpiEspCount').textContent = activeEspList.length;
-      document.getElementById('kpiTopEsp').textContent = activeEspList.length ? `${activeEspList[0].name} (${activeEspList[0].count})` : '—';
-
-      renderIpsCards(activeIpsList);
-      renderSpecialtyChips(activeEspList);
-      renderTable();
-      updateFilterButtonState();
+      document.getElementById('kpiAlerta').textContent = alerta;
+      document.getElementById('kpiPromDias').textContent = processedCases.length ? (sumDias / processedCases.length).toFixed(1) : '0';
     }
 
-    function renderIpsCards(activeIpsList) {
+    function renderIpsGrid() {
       const container = document.getElementById('ipsCardsContainer');
       const search = normalizeStr(document.getElementById('searchIpsInput').value);
 
-      // Combinar IPS con casos + catálogo base si showAllIps está activo o si no hay datos aún
-      let displayList = [...activeIpsList];
-      if (showAllIps || activeIpsList.length === 0) {
-        BASE_IPS_CATALOG.forEach(base => {
-          const exists = displayList.some(item => normalizeStr(item.name) === normalizeStr(base.name));
-          if (!exists) {
-            displayList.push({ name: base.name, city: base.city, count: 0, maxDias: 0, criticos: 0 });
-          }
-        });
-      }
+      // Contar casos por IPS
+      const counts = {};
+      const maxDays = {};
+      processedCases.forEach(c => {
+        const key = normalizeStr(c.ips);
+        counts[key] = (counts[key] || 0) + 1;
+        maxDays[key] = Math.max(maxDays[key] || 0, c.dias);
+      });
 
-      if (search) {
-        displayList = displayList.filter(item =>
-          normalizeStr(item.name).includes(search) || normalizeStr(item.city).includes(search)
-        );
-      }
+      let list = ipsCatalog.filter(item =>
+        !search || normalizeStr(item.name).includes(search) || normalizeStr(item.city).includes(search)
+      );
 
-      if (displayList.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">No se encontraron IPS con ese criterio de búsqueda.</div>`;
-        return;
-      }
+      // Ordenar poniendo primero las IPS que tienen casos cargados
+      list.sort((a, b) => (counts[normalizeStr(b.name)] || 0) - (counts[normalizeStr(a.name)] || 0));
 
-      container.innerHTML = displayList.map(ips => {
-        const isSelected = selectedIpsFilter === ips.name;
-        const hasCases = ips.count > 0;
-        const borderClass = isSelected
-          ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-500/30'
-          : hasCases
-            ? 'border-slate-300 bg-white hover:border-blue-400'
-            : 'border-dashed border-slate-200 bg-slate-50/50 opacity-75';
+      container.innerHTML = list.map((ips, index) => {
+        const key = normalizeStr(ips.name);
+        const count = counts[key] || 0;
+        const maxD = maxDays[key] || 0;
+        const isSelected = selectedIpsFilter && normalizeStr(selectedIpsFilter) === key;
 
-        const badgeColor = ips.criticos > 0
-          ? 'bg-rose-100 text-rose-700 border-rose-200'
-          : hasCases
-            ? 'bg-blue-100 text-blue-700 border-blue-200'
-            : 'bg-slate-100 text-slate-500 border-slate-200';
+        const cardClasses = [
+          'ips-card p-3.5 flex flex-col justify-between cursor-pointer',
+          count > 0 ? 'has-cases' : '',
+          isSelected ? 'selected-filter' : ''
+        ].join(' ');
 
         return `
-          <div onclick="toggleIpsFilter('${ips.name.replace(/'/g, "\\'")}')" class="ips-card cursor-pointer rounded-xl border ${borderClass} p-3.5 flex flex-col justify-between">
+          <div onclick="toggleIpsFilter('${ips.name.replace(/'/g, "\\'")}')" class="${cardClasses}">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center justify-between gap-1.5 mb-1.5">
                 <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">
                   ${ips.city}
                 </span>
-                <span class="px-2 py-0.5 rounded-full border text-[11px] font-extrabold ${badgeColor}">
-                  ${ips.count} ${ips.count === 1 ? 'caso' : 'casos'}
-                </span>
+                ${count > 0
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
+                      ${count} pend. · máx ${maxD}d
+                    </span>`
+                  : ''
+                }
               </div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-2 leading-snug" title="${ips.name}">
+              <h3 class="text-[13px] font-bold text-slate-800 leading-snug line-clamp-2" title="${ips.name}">
                 ${ips.name}
               </h3>
             </div>
 
-            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-              ${hasCases
-                ? `<span class="text-slate-500">Máx. espera: <strong class="${ips.maxDias >= 5 ? 'text-rose-600' : 'text-slate-700'}">${ips.maxDias}d</strong></span>
-                   <span class="text-blue-600 font-semibold">${isSelected ? 'Filtrado ✓' : 'Ver casos →'}</span>`
-                : `<span class="text-slate-400">Sin pendientes</span>`
-              }
+            <div class="mt-3" onclick="event.stopPropagation()">
+              <label class="upload-pill-btn w-full py-1.5 px-2.5 rounded-lg text-[11px] font-semibold flex items-center justify-center cursor-pointer text-center">
+                <span>${count > 0 ? `✓ ${count} caso(s) · Añadir Excel` : 'Subir archivo (Excel, CSV)'}</span>
+                <input type="file" accept=".xlsx,.xls,.csv" multiple class="hidden" onchange="handleSingleIpsFile(this.files, '${ips.name.replace(/'/g, "\\'")}')" />
+              </label>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderSpecialtyChips(activeEspList) {
+    function renderSpecialtyChips() {
       const container = document.getElementById('specialtyChipsContainer');
-      if (activeEspList.length === 0) {
-        container.innerHTML = `<span class="text-xs text-slate-400 italic">Carga un archivo Excel para visualizar la demanda por especialidad...</span>`;
+      if (processedCases.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400 italic">Carga un Excel para ver especialidades...</span>`;
         return;
       }
 
-      container.innerHTML = activeEspList.map(esp => {
-        const isSelected = selectedSpecialtyFilter === esp.name;
-        const styleClass = isSelected
-          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-          : 'bg-slate-50 hover:bg-blue-50 text-slate-700 border-slate-200 hover:border-blue-300';
-        const countBadge = isSelected
-          ? 'bg-white/20 text-white'
-          : esp.maxDias >= 5
-            ? 'bg-rose-100 text-rose-700'
-            : 'bg-blue-100 text-blue-700';
+      const map = {};
+      processedCases.forEach(c => {
+        map[c.especialidad] = (map[c.especialidad] || 0) + 1;
+      });
 
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      container.innerHTML = sorted.map(([esp, count]) => {
+        const active = selectedSpecialtyFilter === esp;
         return `
-          <button onclick="toggleSpecialtyFilter('${esp.name.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-2 ${styleClass}">
-            <span>${esp.name}</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${countBadge}">${esp.count}</span>
-            <span class="text-[10px] opacity-75">(máx ${esp.maxDias}d)</span>
+          <button onclick="toggleSpecialtyFilter('${esp.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition flex items-center gap-1.5 ${
+            active
+              ? 'bg-[#065f46] text-white border-[#065f46]'
+              : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border-slate-200'
+          }">
+            <span>${esp}</span>
+            <span class="px-1.5 py-0.2 rounded bg-black/10 text-[11px] font-bold">${count}</span>
           </button>
         `;
       }).join('');
     }
 
-    function maskName(name) {
-      if (!privacyMode) return name;
-      return name.split(' ').map(part => part.length > 1 ? part[0] + '***' : part).join(' ');
-    }
-
-    function maskDoc(doc) {
-      if (!privacyMode || doc === '—') return doc;
-      return doc.length > 4 ? '****' + doc.slice(-4) : '****';
-    }
-
-    function renderTable() {
-      const tbody = document.getElementById('casesTableBody');
-      const daysFilter = document.getElementById('filterDaysSelect').value;
-      const query = normalizeStr(document.getElementById('tableSearchInput').value);
+    function renderTables() {
+      const q = normalizeStr(document.getElementById('globalSearchInput').value);
 
       const filtered = processedCases.filter(c => {
-        if (selectedIpsFilter && c.ips !== selectedIpsFilter) return false;
+        if (selectedIpsFilter && normalizeStr(c.ips) !== normalizeStr(selectedIpsFilter)) return false;
         if (selectedSpecialtyFilter && c.especialidad !== selectedSpecialtyFilter) return false;
-        if (daysFilter === 'CRITICO' && c.dias < 5) return false;
-        if (daysFilter === 'ALERTA' && (c.dias < 2 || c.dias > 4)) return false;
-        if (daysFilter === 'RECIENTE' && c.dias > 1) return false;
-
-        if (query) {
-          const hay = normalizeStr(`${c.ips} ${c.especialidad} ${c.paciente} ${c.documento} ${c.diagnostico}`);
-          if (!hay.includes(query)) return false;
+        if (q) {
+          const text = normalizeStr(`${c.ips} ${c.especialidad} ${c.paciente} ${c.documento} ${c.diagnostico}`);
+          if (!text.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById('tableCountBadge').textContent = `${filtered.length} ${filtered.length === 1 ? 'caso' : 'casos'}`;
+      const criticosList = filtered.filter(c => c.dias >= 3);
+      const recientesList = filtered.filter(c => c.dias < 3);
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-10 text-center text-slate-400">
-              ${processedCases.length === 0
-                ? 'No hay casos pendientes cargados. Sube tu archivo Excel diario en el panel superior o haz clic en <strong>"Cargar Ejemplo"</strong>.'
-                : 'Ningún caso coincide con los filtros seleccionados.'}
-            </td>
-          </tr>
-        `;
-        return;
+      document.getElementById('badgeCuadro1').textContent = `${criticosList.length} casos`;
+      document.getElementById('badgeCuadro2').textContent = `${recientesList.length} casos`;
+
+      document.getElementById('tableCuadro1Body').innerHTML = buildRowsHtml(criticosList, 'No hay remisiones con 3 o más días de espera.');
+      document.getElementById('tableCuadro2Body').innerHTML = buildRowsHtml(recientesList, 'No hay remisiones recientes (0 a 2 días) para mostrar.');
+    }
+
+    function buildRowsHtml(list, emptyMsg) {
+      if (list.length === 0) {
+        return `<tr><td colspan="8" class="py-6 text-center text-slate-400">${emptyMsg}</td></tr>`;
       }
+      return list.map(c => {
+        const badge = c.dias >= 5
+          ? 'bg-rose-100 text-rose-800 border-rose-200 font-extrabold'
+          : c.dias >= 3
+            ? 'bg-amber-100 text-amber-800 border-amber-200 font-bold'
+            : 'bg-blue-100 text-blue-800 border-blue-200 font-semibold';
 
-      tbody.innerHTML = filtered.map(c => {
-        let dayBadge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
-        if (c.dias >= 5) dayBadge = 'bg-rose-100 text-rose-800 border-rose-200 font-extrabold';
-        else if (c.dias >= 2) dayBadge = 'bg-amber-100 text-amber-800 border-amber-200 font-bold';
+        const pacName = privacyMode
+          ? c.paciente.split(' ').map(w => w[0] + '***').join(' ')
+          : c.paciente;
+        const pacDoc = (privacyMode && c.documento !== '—')
+          ? '****' + c.documento.slice(-4)
+          : c.documento;
 
         return `
-          <tr class="hover:bg-blue-50/40 transition">
+          <tr class="hover:bg-slate-50 transition">
             <td class="py-2.5 px-3.5 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-full border text-[11px] ${dayBadge}">
+              <span class="px-2.5 py-0.5 rounded-full border text-[11px] ${badge}">
                 ${c.dias} ${c.dias === 1 ? 'día' : 'días'}
               </span>
             </td>
-            <td class="py-2.5 px-3.5 font-semibold text-slate-800">
-              <div>${c.ips}</div>
-              <div class="text-[10px] text-slate-400 font-normal">${c.city}</div>
+            <td class="py-2.5 px-3.5 font-bold text-slate-800">
+              ${c.ips}
+              <span class="block text-[10px] font-normal text-slate-400">${c.city}</span>
             </td>
             <td class="py-2.5 px-3.5">
-              <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200/80 font-semibold">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold border border-slate-200">
                 ${c.especialidad}
               </span>
             </td>
-            <td class="py-2.5 px-3.5 font-medium text-slate-800">${maskName(c.paciente)}</td>
-            <td class="py-2.5 px-3.5 font-mono text-slate-600">${maskDoc(c.documento)}</td>
-            <td class="py-2.5 px-3.5 whitespace-nowrap text-slate-500">${c.fechaTexto}</td>
+            <td class="py-2.5 px-3.5 font-medium text-slate-800">${pacName}</td>
+            <td class="py-2.5 px-3.5 font-mono text-slate-600">${pacDoc}</td>
+            <td class="py-2.5 px-3.5 text-slate-500 whitespace-nowrap">${c.fechaTexto}</td>
             <td class="py-2.5 px-3.5 text-slate-600 max-w-xs truncate" title="${c.diagnostico}">${c.diagnostico}</td>
-            <td class="py-2.5 px-3.5 whitespace-nowrap">
+            <td class="py-2.5 px-3.5">
               <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">
                 ${c.estado}
               </span>
@@ -811,55 +772,32 @@
     }
 
     function toggleIpsFilter(ipsName) {
-      selectedIpsFilter = (selectedIpsFilter === ipsName) ? null : ipsName;
-      renderDashboard();
+      selectedIpsFilter = (selectedIpsFilter && normalizeStr(selectedIpsFilter) === normalizeStr(ipsName)) ? null : ipsName;
+      renderAll();
     }
 
-    function toggleSpecialtyFilter(espName) {
-      selectedSpecialtyFilter = (selectedSpecialtyFilter === espName) ? null : espName;
-      renderDashboard();
+    function toggleSpecialtyFilter(esp) {
+      selectedSpecialtyFilter = (selectedSpecialtyFilter === esp) ? null : esp;
+      renderAll();
     }
 
     function resetFilters() {
       selectedIpsFilter = null;
       selectedSpecialtyFilter = null;
-      document.getElementById('filterDaysSelect').value = 'ALL';
-      document.getElementById('tableSearchInput').value = '';
-      renderDashboard();
-    }
-
-    function updateFilterButtonState() {
-      const btn = document.getElementById('btnClearFilters');
-      if (selectedIpsFilter || selectedSpecialtyFilter) {
-        btn.classList.remove('hidden');
-      } else {
-        btn.classList.add('hidden');
-      }
+      document.getElementById('globalSearchInput').value = '';
+      renderAll();
     }
 
     function togglePrivacyMode() {
       privacyMode = !privacyMode;
-      document.getElementById('privacyLabel').textContent = privacyMode ? 'Mostrar Nombres' : 'Ocultar Nombres';
-      renderTable();
-    }
-
-    function toggleShowAllIps() {
-      showAllIps = !showAllIps;
-      document.getElementById('btnToggleEmptyIps').textContent = showAllIps ? 'Solo IPS con casos' : 'Mostrar todas las IPS';
-      renderDashboard();
+      document.getElementById('btnPrivacy').textContent = privacyMode ? 'Mostrar Nombres' : 'Ocultar Nombres';
+      renderTables();
     }
 
     function toggleIpsGrid() {
       gridCollapsed = !gridCollapsed;
-      const grid = document.getElementById('ipsCardsContainer');
-      const btn = document.getElementById('btnToggleGrid');
-      if (gridCollapsed) {
-        grid.classList.add('hidden');
-        btn.textContent = 'Expandir';
-      } else {
-        grid.classList.remove('hidden');
-        btn.textContent = 'Contraer';
-      }
+      document.getElementById('ipsCardsContainer').classList.toggle('hidden', gridCollapsed);
+      document.getElementById('btnToggleGrid').textContent = gridCollapsed ? 'Expandir' : 'Contraer';
     }
 
     function clearAllData() {
@@ -868,128 +806,85 @@
       processedCases = [];
       selectedIpsFilter = null;
       selectedSpecialtyFilter = null;
-      loadedFileNames = [];
-      document.getElementById('excelInput').value = '';
-      document.getElementById('fileBadge').textContent = 'Sin archivo cargado hoy';
+      loadedFilesCount = 0;
+      ipsCatalog = [...INITIAL_IPS_LIST];
+      document.getElementById('globalExcelInput').value = '';
+      document.getElementById('loadedFilesStatus').textContent = 'Sin archivos cargados hoy';
       document.getElementById('columnMapperBar').classList.add('hidden');
-      renderDashboard();
+      renderAll();
     }
 
-    // Descargar plantilla Excel lista para llenar diariamente
     function downloadTemplate() {
-      const sampleRows = [
-        {
-          "IPS Origen": "Hospital Regional Manuela Beltrán",
-          "Especialidad Requerida": "Neurocirugía",
-          "Fecha Solicitud": new Date(Date.now() - 6 * 86400000).toLocaleDateString('es-CO'),
-          "Estado": "Pendiente",
-          "Paciente": "Carlos Andrés Gómez",
-          "Documento": "91234567",
-          "Diagnóstico": "Trauma craneoencefálico moderado"
-        },
-        {
-          "IPS Origen": "Hospital Regional de San Gil",
-          "Especialidad Requerida": "Cardiología / Hemodinamia",
-          "Fecha Solicitud": new Date(Date.now() - 3 * 86400000).toLocaleDateString('es-CO'),
-          "Estado": "Pendiente",
-          "Paciente": "María Fernanda Díaz",
-          "Documento": "63456789",
-          "Diagnóstico": "Síndrome coronario agudo"
-        },
-        {
-          "IPS Origen": "Clínica La Magdalena",
-          "Especialidad Requerida": "UCI Adultos",
-          "Fecha Solicitud": new Date(Date.now() - 1 * 86400000).toLocaleDateString('es-CO'),
-          "Estado": "Pendiente",
-          "Paciente": "José Luis Rincón",
-          "Documento": "13890123",
-          "Diagnóstico": "Sepsis de origen pulmonar"
-        }
+      const sample = [
+        { "IPS Origen": "Clínica San Luis", "Especialidad Requerida": "Neurocirugía", "Fecha Solicitud": new Date(Date.now() - 6 * 86400000).toLocaleDateString('es-CO'), "Estado": "Pendiente", "Paciente": "Carlos Andrés Gómez", "Documento": "91234567", "Diagnóstico": "Trauma craneoencefálico" },
+        { "IPS Origen": "Hospital Regional de San Gil", "Especialidad Requerida": "Hemodinamia / Cardiología", "Fecha Solicitud": new Date(Date.now() - 2 * 86400000).toLocaleDateString('es-CO'), "Estado": "Pendiente", "Paciente": "María Fernanda Díaz", "Documento": "63456789", "Diagnóstico": "Síndrome coronario agudo" }
       ];
-
-      const ws = XLSX.utils.json_to_sheet(sampleRows);
+      const ws = XLSX.utils.json_to_sheet(sample);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Remisiones_Diarias");
       XLSX.writeFile(wb, "Plantilla_Remisiones_Bucaramanga.xlsx");
     }
 
-    // Exportar reporte consolidado en Excel (3 hojas: Detalle, Resumen por IPS, Resumen por Especialidad)
     function exportReport() {
       if (processedCases.length === 0) {
-        alert("Primero debes cargar un archivo Excel o los datos de ejemplo para exportar el reporte.");
+        alert("Carga un archivo Excel o los datos de ejemplo primero.");
         return;
       }
-
-      const detailSheetData = processedCases.map(c => ({
+      const detalle = processedCases.map(c => ({
         "Días Espera": c.dias,
         "IPS Origen": c.ips,
         "Municipio": c.city,
         "Especialidad Requerida": c.especialidad,
-        "Paciente": privacyMode ? maskName(c.paciente) : c.paciente,
-        "Documento": privacyMode ? maskDoc(c.documento) : c.documento,
+        "Paciente": c.paciente,
+        "Documento": c.documento,
         "Fecha Solicitud": c.fechaTexto,
         "Diagnóstico": c.diagnostico,
         "Estado": c.estado
       }));
 
-      // Agrupar por IPS
-      const ipsSummary = {};
+      const porIps = {};
       processedCases.forEach(c => {
-        if (!ipsSummary[c.ips]) {
-          ipsSummary[c.ips] = { "IPS Origen": c.ips, "Municipio": c.city, "Casos Pendientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
-        }
-        ipsSummary[c.ips]["Casos Pendientes"]++;
-        if (c.dias >= 5) ipsSummary[c.ips]["Críticos (>=5d)"]++;
-        if (c.dias > ipsSummary[c.ips]["Máx. Días Espera"]) ipsSummary[c.ips]["Máx. Días Espera"] = c.dias;
+        if (!porIps[c.ips]) porIps[c.ips] = { "IPS Origen": c.ips, "Municipio": c.city, "Total Pendientes": 0, "Críticos (>=5d)": 0, "Máx. Días": 0 };
+        porIps[c.ips]["Total Pendientes"]++;
+        if (c.dias >= 5) porIps[c.ips]["Críticos (>=5d)"]++;
+        porIps[c.ips]["Máx. Días"] = Math.max(porIps[c.ips]["Máx. Días"], c.dias);
       });
 
-      // Agrupar por Especialidad
-      const espSummary = {};
+      const porEsp = {};
       processedCases.forEach(c => {
-        if (!espSummary[c.especialidad]) {
-          espSummary[c.especialidad] = { "Especialidad Requerida": c.especialidad, "Casos Pendientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
-        }
-        espSummary[c.especialidad]["Casos Pendientes"]++;
-        if (c.dias >= 5) espSummary[c.especialidad]["Críticos (>=5d)"]++;
-        if (c.dias > espSummary[c.especialidad]["Máx. Días Espera"]) espSummary[c.especialidad]["Máx. Días Espera"] = c.dias;
+        if (!porEsp[c.especialidad]) porEsp[c.especialidad] = { "Especialidad": c.especialidad, "Total Pendientes": 0, "Críticos (>=5d)": 0, "Máx. Días": 0 };
+        porEsp[c.especialidad]["Total Pendientes"]++;
+        if (c.dias >= 5) porEsp[c.especialidad]["Críticos (>=5d)"]++;
+        porEsp[c.especialidad]["Máx. Días"] = Math.max(porEsp[c.especialidad]["Máx. Días"], c.dias);
       });
 
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailSheetData), "Detalle_Pendientes");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(ipsSummary).sort((a, b) => b["Casos Pendientes"] - a["Casos Pendientes"])), "Resumen_por_IPS");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(espSummary).sort((a, b) => b["Casos Pendientes"] - a["Casos Pendientes"])), "Resumen_Especialidad");
-
-      const dateStamp = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(wb, `Reporte_Remisiones_Bucaramanga_${dateStamp}.xlsx`);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detalle), "Detalle_Pendientes");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porIps)), "Resumen_por_IPS");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porEsp)), "Resumen_Especialidad");
+      XLSX.writeFile(wb, `Reporte_Remisiones_Bucaramanga_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
-    // Cargar datos de demostración realista de la Regional Bucaramanga
     function loadDemoData() {
       const daysAgo = (d) => new Date(Date.now() - d * 86400000).toLocaleDateString('es-CO');
       rawRows = [
-        { "IPS Origen": "Hospital Regional Manuela Beltrán", "Especialidad Requerida": "Neurocirugía", "Fecha Solicitud": daysAgo(7), "Estado": "Pendiente", "Paciente": "Luis Eduardo Mantilla", "Documento": "91452310", "Diagnóstico": "Hematoma subdural crónico" },
-        { "IPS Origen": "Hospital Regional de San Gil", "Especialidad Requerida": "Hemodinamia / Cardiología", "Fecha Solicitud": daysAgo(5), "Estado": "Pendiente", "Paciente": "Ana Lucía Quintero", "Documento": "63512890", "Diagnóstico": "Infarto agudo de miocardio sin elevación ST" },
-        { "IPS Origen": "Clínica La Magdalena", "Especialidad Requerida": "UCI Adultos", "Fecha Solicitud": daysAgo(6), "Estado": "Pendiente", "Paciente": "Jorge Eliécer Prada", "Documento": "13567890", "Diagnóstico": "Choque séptico de origen abdominal" },
-        { "IPS Origen": "Clínica San Luis", "Especialidad Requerida": "Cirugía Vascular", "Fecha Solicitud": daysAgo(4), "Estado": "Pendiente", "Paciente": "Carmen Rosa Villamizar", "Documento": "37890456", "Diagnóstico": "Isquemia arterial aguda miembro inferior" },
-        { "IPS Origen": "Hospital Local del Norte", "Especialidad Requerida": "Ortopedia y Traumatología", "Fecha Solicitud": daysAgo(3), "Estado": "Pendiente", "Paciente": "Brayan Stiven Rojas", "Documento": "1098765432", "Diagnóstico": "Fractura abierta de tibia y peroné" },
-        { "IPS Origen": "Hospital Regional García Rovira", "Especialidad Requerida": "Medicina Interna", "Fecha Solicitud": daysAgo(5), "Estado": "Pendiente", "Paciente": "Herminia Suárez de Pardo", "Documento": "28456123", "Diagnóstico": "Falla cardíaca descompensada" },
-        { "IPS Origen": "Clínica Los Comuneros", "Especialidad Requerida": "Gastroenterología", "Fecha Solicitud": daysAgo(2), "Estado": "Pendiente", "Paciente": "Óscar Mauricio León", "Documento": "91289450", "Diagnóstico": "Hemorragia de vías digestivas altas" },
-        { "IPS Origen": "Hospital Regional de San Gil", "Especialidad Requerida": "Neurocirugía", "Fecha Solicitud": daysAgo(2), "Estado": "Pendiente", "Paciente": "Pedro Nel Castellanos", "Documento": "5789123", "Diagnóstico": "ACV hemorrágico" },
-        { "IPS Origen": "Clínica Piedecuesta", "Especialidad Requerida": "UCI Neonatal", "Fecha Solicitud": daysAgo(1), "Estado": "Pendiente", "Paciente": "RN Sofía Valentina Torres", "Documento": "1102345678", "Diagnóstico": "Síndrome de dificultad respiratoria del recién nacido" },
-        { "IPS Origen": "Hospital Regional Manuela Beltrán", "Especialidad Requerida": "Ortopedia y Traumatología", "Fecha Solicitud": daysAgo(1), "Estado": "Pendiente", "Paciente": "Álvaro Javier Uribe", "Documento": "91078345", "Diagnóstico": "Fractura intertrocantérica de fémur" },
-        { "IPS Origen": "Clínica Urgencias Bucaramanga", "Especialidad Requerida": "Cirugía General", "Fecha Solicitud": daysAgo(0), "Estado": "Pendiente", "Paciente": "Diana Marcela Pinzón", "Documento": "1095812345", "Diagnóstico": "Colecistitis aguda litiásica" },
-        { "IPS Origen": "Clínica San Luis", "Especialidad Requerida": "Urología", "Fecha Solicitud": daysAgo(2), "Estado": "Aceptado", "Paciente": "Caso ya ubicado (No se cuenta)", "Documento": "91000000", "Diagnóstico": "Uropatía obstructiva" }
+        { "IPS Origen": "Clínica San Luis", "Especialidad Requerida": "Neurocirugía", "Fecha Solicitud": daysAgo(6), "Estado": "Pendiente", "Paciente": "Luis Eduardo Mantilla", "Documento": "91452310", "Diagnóstico": "Hematoma subdural crónico" },
+        { "IPS Origen": "Clínica San Luis", "Especialidad Requerida": "Cirugía Vascular", "Fecha Solicitud": daysAgo(4), "Estado": "Pendiente", "Paciente": "Carmen Rosa Villamizar", "Documento": "37890456", "Diagnóstico": "Isquemia arterial aguda" },
+        { "IPS Origen": "Hospital Regional Manuela Beltrán", "Especialidad Requerida": "UCI Adultos", "Fecha Solicitud": daysAgo(5), "Estado": "Pendiente", "Paciente": "Jorge Eliécer Prada", "Documento": "13567890", "Diagnóstico": "Choque séptico abdominal" },
+        { "IPS Origen": "Hospital Regional de San Gil", "Especialidad Requerida": "Hemodinamia / Cardiología", "Fecha Solicitud": daysAgo(3), "Estado": "Pendiente", "Paciente": "Ana Lucía Quintero", "Documento": "63512890", "Diagnóstico": "Síndrome coronario agudo" },
+        { "IPS Origen": "Clínica La Magdalena", "Especialidad Requerida": "Ortopedia y Traumatología", "Fecha Solicitud": daysAgo(2), "Estado": "Pendiente", "Paciente": "Brayan Stiven Rojas", "Documento": "1098765432", "Diagnóstico": "Fractura abierta de tibia" },
+        { "IPS Origen": "Hospital Local del Norte", "Especialidad Requerida": "Medicina Interna", "Fecha Solicitud": daysAgo(1), "Estado": "Pendiente", "Paciente": "Herminia Suárez", "Documento": "28456123", "Diagnóstico": "Falla cardíaca descompensada" },
+        { "IPS Origen": "Clínica Los Comuneros", "Especialidad Requerida": "Gastroenterología", "Fecha Solicitud": daysAgo(0), "Estado": "Pendiente", "Paciente": "Óscar Mauricio León", "Documento": "91289450", "Diagnóstico": "Hemorragia vías digestivas" }
       ];
-
       headers = Object.keys(rawRows[0]);
-      document.getElementById('fileBadge').textContent = "Datos de demostración (Regional Bucaramanga)";
+      loadedFilesCount = 1;
+      document.getElementById('loadedFilesStatus').textContent = "Datos de demostración cargados (7 registros)";
       populateColumnMappers(headers);
-      document.getElementById('columnMapperBar').classList.remove('hidden');
       applyManualMapping();
     }
 
-    // Inicializar vista vacía con catálogo de IPS
-    renderDashboard();
+    // Inicializar
+    renderAll();
   </script>
 </body>
 </html>
