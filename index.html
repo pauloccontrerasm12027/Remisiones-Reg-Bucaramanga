@@ -136,7 +136,7 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
-    /* ZONA DE CARGA + KPI */
+    /* ZONA DE CARGA */
     .drop-banner {
       border: 2px dashed #7dd3fc;
       background-color: #f0f9ff;
@@ -155,12 +155,10 @@
       background-color: #e0f2fe;
     }
 
-    /* ==========================================================================
-       SECCIÓN PANORAMA NACIONAL (ESTILO POWER BI / IMAGEN DE REFERENCIA)
-       ========================================================================== */
+    /* SECCIÓN PANORAMA NACIONAL */
     .panorama-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 18px;
       align-items: stretch;
     }
@@ -201,13 +199,13 @@
     .treemap-box {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: 74px;
+      grid-auto-rows: 76px;
       gap: 3px;
       background-color: #e2e8f0;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
-      min-height: 152px;
+      min-height: 156px;
     }
     .tm-tile {
       padding: 8px 10px;
@@ -216,8 +214,7 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: filter 0.15s ease, transform 0.1s ease;
-      position: relative;
+      transition: filter 0.15s ease;
     }
     .tm-tile:hover { filter: brightness(1.08); }
     .tm-tile.active-tm {
@@ -228,7 +225,6 @@
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -256,7 +252,7 @@
       margin-top: 3px;
     }
 
-    /* BARRAS HORIZONTALES (AL DÍA VS ATRASADA / OPORTUNIDAD) */
+    /* BARRAS HORIZONTALES */
     .bars-wrapper {
       display: grid;
       grid-template-columns: 1fr 115px;
@@ -293,29 +289,56 @@
       color: #0f172a;
     }
 
-    /* MAPA DE COLOMBIA CON BURBUJAS INTERACTIVAS */
+    /* MAPA CARTOGRÁFICO DE COLOMBIA */
     .map-card {
-      background-color: #aadaff; /* Azul océano estilo Azure Maps / Power BI */
+      background: linear-gradient(180deg, #9dd2f9 0%, #bce3ff 100%);
       border-radius: 12px;
-      border: 1px solid #93c5fd;
+      border: 1px solid #7dd3fc;
       position: relative;
       overflow: hidden;
-      min-height: 410px;
+      height: 455px;
       display: flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
     }
+    .map-zoom-controls {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 10;
+    }
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+    .zoom-btn:hover { background: #f8fafc; border-color: #0284c7; color: #0284c7; }
     .map-legend {
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       font-size: 11px;
       color: #1e293b;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      z-index: 10;
     }
     .legend-dot {
       display: inline-block;
@@ -328,22 +351,18 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(11, 19, 32, 0.92);
+      background: rgba(11, 19, 32, 0.94);
       color: #ffffff;
-      padding: 9px 13px;
+      padding: 10px 14px;
       border-radius: 9px;
       font-size: 12px;
       pointer-events: none;
-      max-width: 240px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      max-width: 255px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      z-index: 10;
     }
-    .city-bubble {
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .city-bubble:hover {
-      opacity: 0.85;
-    }
+    .city-bubble { cursor: pointer; transition: opacity 0.15s ease; }
+    .city-bubble:hover { opacity: 0.85; }
 
     /* FILTROS EN CASCADA */
     .geo-filter-panel {
@@ -543,7 +562,7 @@
         <div class="brand-icon">+</div>
         <div>
           <div class="brand-title">Panorama Nacional y Regional — Analizador de Remisiones</div>
-          <div class="brand-subtitle">Visualización Geográfica por Ciudad, Regional, IPS Remitente, Servicio Requerido y Días de Espera</div>
+          <div class="brand-subtitle">Lectura Multi-Hoja Automática: Mapa Real de Colombia, Regionales, IPS Remitente y Tiempos de Espera</div>
         </div>
       </div>
 
@@ -574,14 +593,19 @@
             📂 Haz clic aquí o arrastra tu archivo Excel diario (.xlsx, .xls, .csv)
           </div>
           <div style="font-size: 11.5px; color: #475569;">
-            Ubica automáticamente las ciudades y regionales en el mapa de Colombia y clasifica por IPS, servicio y días de espera.
+            Ubica las ciudades de tu Excel por coordenadas geográficas reales en el mapa de Colombia y clasifica todos los pacientes.
           </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px;" onclick="event.stopPropagation()">
-          <select id="statusFilterMode" onchange="reprocessWithFilter()" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #93c5fd; background: #ffffff; color: #0b4a75; font-size: 12px; font-weight: 700;">
-            <option value="PENDIENTES">Solo Pendientes / En Trámite</option>
-            <option value="TODOS">Todos los Estados</option>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;" onclick="event.stopPropagation()">
+          <select id="sheetSelector" onchange="onSheetSelectChange()" class="hidden" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #93c5fd; background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700;">
+            <option value="__ALL__">Todas las hojas del Excel</option>
           </select>
+
+          <select id="statusFilterMode" onchange="reprocessWithFilter()" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #93c5fd; background: #ffffff; color: #0b4a75; font-size: 12px; font-weight: 700;">
+            <option value="TODOS">Todos los Registros del Archivo</option>
+            <option value="PENDIENTES">Solo Pendientes / En Trámite</option>
+          </select>
+
           <span id="loadedFilesStatus" style="padding: 6px 11px; border-radius: 8px; background: #e2e8f0; color: #334155; font-size: 11.5px; font-weight: 700;">
             Sin archivo cargado
           </span>
@@ -589,11 +613,11 @@
       </div>
     </section>
 
-    <!-- SECCIÓN PANORAMA NACIONAL (TREEMAP + BARRAS + MAPA DE COLOMBIA) -->
+    <!-- SECCIÓN PANORAMA NACIONAL -->
     <section class="panel">
       <div class="panorama-grid">
         
-        <!-- COLUMNA IZQUIERDA: BANNER PANORAMA NACIONAL + TREEMAP + BARRAS -->
+        <!-- COLUMNA IZQUIERDA -->
         <div style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div class="panorama-banner-pill">PANORAMA NACIONAL</div>
@@ -648,62 +672,125 @@
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: MAPA DE COLOMBIA CON BURBUJAS POR CIUDAD -->
+        <!-- COLUMNA DERECHA: MAPA CARTOGRÁFICO DETALLADO DE COLOMBIA -->
         <div style="display: flex; flex-direction: column;">
           <div class="sub-chart-title">
-            <span>Mapa por Ciudad de Hospitalización / Remisión</span>
+            <span>Mapa Geográfico por Ciudad de Hospitalización / Remisión</span>
             <span style="font-size: 11px; color: #0284c7; font-weight: 700;" id="activeMapLabel">Vista Nacional Completa</span>
           </div>
 
           <div class="map-card">
-            <!-- Tooltip flotante -->
-            <div id="mapTooltip" class="map-tooltip">
-              <strong>Mapa Interactivo de Colombia</strong><br>
-              <span style="color: #94a3b8; font-size: 11px;">Pasa el cursor o haz clic sobre cualquier burbuja de ciudad para filtrar los pacientes.</span>
+            <!-- Botones de Zoom sobre el mapa -->
+            <div class="map-zoom-controls">
+              <button class="zoom-btn" onclick="zoomMap(1.35)" title="Acercar mapa">+</button>
+              <button class="zoom-btn" onclick="zoomMap(0.75)" title="Alejar mapa">−</button>
+              <button class="zoom-btn" onclick="resetMapZoom()" title="Vista completa de Colombia" style="font-size: 11px;">⌂</button>
             </div>
 
-            <!-- SVG Geográfico de Colombia con Contexto Vecino (estilo Azure Maps) -->
-            <svg id="colombiaMapSvg" viewBox="0 0 500 540" style="width: 100%; height: 100%; max-height: 430px;">
-              <!-- Países vecinos (Panamá, Venezuela, Ecuador, Brasil, Perú) en gris suave -->
-              <!-- Panamá -->
-              <path d="M 10,150 L 95,148 L 125,165 L 135,185 L 110,192 L 75,175 L 10,172 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
-              <text x="48" y="166" font-size="10" fill="#94a3b8" font-weight="700" letter-spacing="1">PANAMÁ</text>
+            <div id="mapTooltip" class="map-tooltip">
+              <strong>Mapa Geográfico de Colombia</strong><br>
+              <span style="color: #94a3b8; font-size: 11px;">Pasa el cursor o haz clic sobre una ciudad para filtrar sus pacientes. Usa + / − para acercar Santander.</span>
+            </div>
 
-              <!-- Venezuela -->
-              <path d="M 275,55 L 395,55 L 490,75 L 490,260 L 390,275 L 365,245 L 350,210 L 315,205 L 295,170 L 275,135 L 265,95 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
-              <text x="395" y="155" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1">VENEZUELA</text>
+            <!-- MAPA SVG REALISTA DE COLOMBIA (Proyección Equirectangular Calibrada: Lon -79.2 a -66.8, Lat 12.6 a -4.3) -->
+            <svg id="colombiaMapSvg" viewBox="0 0 600 660" style="width: 100%; height: 100%;">
+              <defs>
+                <!-- Sombra suave para el relieve del territorio colombiano -->
+                <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
+                  <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14"/>
+                </filter>
+                <!-- Degradado sutil de relieve cordillerano -->
+                <linearGradient id="andesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
 
-              <!-- Ecuador -->
-              <path d="M 75,375 L 155,380 L 185,425 L 145,495 L 65,485 L 55,420 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
-              <text x="90" y="445" font-size="10" fill="#94a3b8" font-weight="700" letter-spacing="1">ECUADOR</text>
+              <g id="mapViewportGroup" transform="translate(0,0) scale(1)">
+                <!-- PAÍSES VECINOS (Estilo Azure Maps / Power BI) -->
+                <!-- Panamá -->
+                <path d="M 10,165 L 65,162 L 105,172 L 138,186 L 154,202 L 146,216 L 122,208 L 88,195 L 42,190 L 10,188 Z"
+                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="58" y="182" font-size="10" fill="#94a3b8" font-weight="700" letter-spacing="1.5">PANAMÁ</text>
 
-              <!-- Perú y Brasil -->
-              <path d="M 145,495 L 185,425 L 245,445 L 315,525 L 145,535 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
-              <path d="M 390,275 L 490,260 L 490,525 L 315,525 L 295,435 L 375,375 Z" fill="#e9ecef" stroke="#cbd5e1" stroke-width="1"/>
+                <!-- Venezuela -->
+                <path d="M 326,38 L 368,36 L 415,48 L 478,56 L 585,68 L 585,320 L 465,332 L 442,302 L 428,272 L 392,258 L 368,242 L 352,208 L 336,184 L 324,148 L 312,115 L 306,82 Z"
+                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="455" y="165" font-size="12" fill="#94a3b8" font-weight="700" letter-spacing="2">VENEZUELA</text>
 
-              <!-- TERRITORIO DE COLOMBIA (Blanco limpio con borde) -->
-              <path d="M 265,38 L 288,42 L 278,68 L 262,88 L 272,115 L 278,145 L 298,172 L 320,202 L 358,208 L 385,235 L 395,272 L 378,315 L 385,355 L 365,382 L 325,388 L 295,425 L 312,485 L 295,505 L 275,465 L 245,445 L 195,425 L 160,395 L 130,378 L 118,350 L 135,310 L 138,255 L 128,205 L 135,180 L 152,165 L 168,140 L 195,112 L 222,82 L 245,55 Z"
-                    fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- Ecuador -->
+                <path d="M 75,442 L 148,448 L 178,472 L 204,504 L 182,555 L 142,595 L 65,585 L 58,495 Z"
+                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="95" y="520" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1.5">ECUADOR</text>
 
-              <!-- Líneas divisorias sutiles de regiones -->
-              <path d="M 168,140 Q 225,155 278,145" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-              <path d="M 138,255 Q 235,245 358,208" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-              <path d="M 135,310 Q 245,315 378,315" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+                <!-- Perú -->
+                <path d="M 142,595 L 182,555 L 204,504 L 258,522 L 308,554 L 348,618 L 362,648 L 142,648 Z"
+                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="215" y="610" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="2">PERÚ</text>
 
-              <!-- Etiquetas de ciudades principales de referencia (estilo mapa base) -->
-              <text x="165" y="102" font-size="9.5" fill="#64748b" font-weight="600">Cartagena</text>
-              <text x="205" y="84" font-size="9.5" fill="#64748b" font-weight="600">Barranquilla</text>
-              <text x="262" y="176" font-size="9.5" fill="#475569" font-weight="700">Bucaramanga</text>
-              <text x="178" y="218" font-size="9.5" fill="#64748b" font-weight="600">Medellín</text>
-              <text x="226" y="268" font-size="9.5" fill="#475569" font-weight="700">Bogotá</text>
-              <text x="158" y="308" font-size="9.5" fill="#64748b" font-weight="600">Cali</text>
-              <text x="265" y="335" font-size="11" fill="#64748b" font-weight="700" letter-spacing="1.5">COLOMBIA</text>
+                <!-- Brasil -->
+                <path d="M 465,332 L 585,320 L 585,648 L 362,648 L 382,618 L 366,574 L 388,524 L 442,462 L 446,385 Z"
+                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="475" y="485" font-size="12" fill="#94a3b8" font-weight="700" letter-spacing="2">BRASIL</text>
 
-              <!-- Capa dinámica donde se dibujan las burbujas de ciudades -->
-              <g id="mapBubblesLayer"></g>
+                <!-- TERRITORIO CONTINENTAL DE COLOMBIA (Contorno Cartográfico Real) -->
+                <path filter="url(#landShadow)"
+                      d="M 326,38
+                         L 339,43 L 342,52 L 326,64 L 308,78 L 306,86
+                         L 292,84 L 274,84 L 255,95 L 238,108 L 224,124
+                         L 215,134 L 219,144 L 206,154 L 194,168 L 182,182
+                         L 165,186 L 154,202 L 158,216 L 152,232 L 146,256
+                         L 145,288 L 148,318 L 144,344 L 148,368 L 138,386
+                         L 118,406 L 98,424 L 94,438 L 114,445 L 134,448
+                         L 154,462 L 178,472 L 196,492 L 204,504
+                         L 228,512 L 258,522 L 286,538 L 308,554
+                         L 332,572 L 348,592 L 352,616 L 362,638
+                         L 378,635 L 382,612 L 368,582 L 366,554
+                         L 382,532 L 395,512 L 422,492 L 444,474
+                         L 442,442 L 446,412 L 444,385 L 456,364
+                         L 465,342 L 465,332 L 442,315 L 434,292
+                         L 428,272 L 398,262 L 376,252 L 362,235
+                         L 352,208 L 338,195 L 336,184 L 326,172
+                         L 324,148 L 314,128 L 312,115 L 308,95
+                         L 318,74 L 326,54 Z"
+                      fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
+
+                <!-- Isla de San Andrés y Providencia (Recuadro superior izquierdo estilo mapa oficial) -->
+                <rect x="24" y="24" width="68" height="58" rx="6" fill="#bce3ff" stroke="#7dd3fc" stroke-width="1"/>
+                <ellipse cx="48" cy="56" rx="3" ry="6" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+                <circle cx="66" cy="40" r="2.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+                <text x="58" y="75" text-anchor="middle" font-size="8" fill="#475569" font-weight="700">San Andrés</text>
+
+                <!-- Relieve sutil de las 3 Cordilleras de los Andes -->
+                <path d="M 164,442 Q 178,340 198,225 Q 208,185 216,155" fill="none" stroke="url(#andesGrad)" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 185,435 Q 214,335 232,235 Q 242,195 248,165" fill="none" stroke="url(#andesGrad)" stroke-width="16" stroke-linecap="round"/>
+                <path d="M 205,430 Q 255,335 292,235 Q 312,185 322,135" fill="none" stroke="url(#andesGrad)" stroke-width="18" stroke-linecap="round"/>
+
+                <!-- Ríos principales (Magdalena y Cauca) en azul tenue -->
+                <path d="M 254,100 Q 252,185 244,265 Q 232,345 212,415" fill="none" stroke="#93c5fd" stroke-width="1.3" opacity="0.8"/>
+                <path d="M 234,148 Q 212,235 194,325 Q 182,375 178,415" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.7"/>
+
+                <!-- Límites departamentales principales (Santander, Antioquia, Cundinamarca, Valle, Bolívar) -->
+                <path d="M 252,175 L 298,175 L 306,218 L 274,234 L 250,214 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+                <path d="M 184,188 L 238,192 L 242,248 L 188,252 Z" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+                <path d="M 236,272 L 284,272 L 282,322 L 234,318 Z" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
+
+                <!-- Etiquetas geográficas de referencia -->
+                <text x="195" y="138" font-size="9" fill="#64748b" font-weight="600">Cartagena</text>
+                <text x="235" y="114" font-size="9" fill="#64748b" font-weight="600">Barranquilla</text>
+                <text x="275" y="102" font-size="8.5" fill="#64748b" font-weight="600">Santa Marta</text>
+                <text x="332" y="168" font-size="9" fill="#64748b" font-weight="600">Cúcuta</text>
+                <text x="296" y="198" font-size="9.5" fill="#0f172a" font-weight="700">Bucaramanga</text>
+                <text x="206" y="232" font-size="9" fill="#64748b" font-weight="600">Medellín</text>
+                <text x="266" y="296" font-size="9.5" fill="#0f172a" font-weight="700">Bogotá</text>
+                <text x="178" y="346" font-size="9" fill="#64748b" font-weight="600">Cali</text>
+                <text x="315" y="405" font-size="11" fill="#94a3b8" font-weight="800" letter-spacing="2">COLOMBIA</text>
+
+                <!-- Capa dinámica de burbujas geográficas -->
+                <g id="mapBubblesLayer"></g>
+              </g>
             </svg>
 
-            <!-- Leyenda de colores de burbuja -->
             <div class="map-legend">
               <div style="font-weight: 800; margin-bottom: 4px; color: #0f172a;">Volumen / Criticidad</div>
               <div><span class="legend-dot" style="background: #12239e;"></span>Mayor concentración / Crítico</div>
@@ -753,7 +840,6 @@
         </div>
       </div>
 
-      <!-- Chips de Especialidad / Servicio -->
       <div style="padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
         <span style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #0b4a75;">🩺 Especialidad / Servicio:</span>
         <div id="specialtyChipsContainer" class="chips-list">
@@ -776,14 +862,14 @@
           <thead>
             <tr>
               <th class="th-green">Días Espera</th>
-              <th class="th-green">Radicado / Higea</th>
-              <th class="th-green">Fecha</th>
+              <th class="th-green">N° Radicado</th>
+              <th class="th-green">Fecha Radicación</th>
               <th class="th-green">Regional</th>
               <th class="th-green">Ciudad</th>
-              <th class="th-green">Institución (Dónde está)</th>
-              <th class="th-green">Servicio / Especialidad</th>
-              <th class="th-green">Paciente</th>
-              <th class="th-green">Documento</th>
+              <th class="th-green">Institución Remite</th>
+              <th class="th-green">Servicio</th>
+              <th class="th-green">Nombre</th>
+              <th class="th-green">Número Documento</th>
               <th class="th-green">Edad / Régimen</th>
               <th class="th-green">Diagnóstico</th>
               <th class="th-green">Motivo / Observaciones</th>
@@ -811,14 +897,14 @@
           <thead>
             <tr>
               <th class="th-blue">Días Espera</th>
-              <th class="th-blue">Radicado / Higea</th>
-              <th class="th-blue">Fecha</th>
+              <th class="th-blue">N° Radicado</th>
+              <th class="th-blue">Fecha Radicación</th>
               <th class="th-blue">Regional</th>
               <th class="th-blue">Ciudad</th>
-              <th class="th-blue">Institución (Dónde está)</th>
-              <th class="th-blue">Servicio / Especialidad</th>
-              <th class="th-blue">Paciente</th>
-              <th class="th-blue">Documento</th>
+              <th class="th-blue">Institución Remite</th>
+              <th class="th-blue">Servicio</th>
+              <th class="th-blue">Nombre</th>
+              <th class="th-blue">Número Documento</th>
               <th class="th-blue">Edad / Régimen</th>
               <th class="th-blue">Diagnóstico</th>
               <th class="th-blue">Motivo / Observaciones</th>
@@ -835,66 +921,137 @@
   </main>
 
   <script>
-    // Coordenadas SVG (viewBox 500x540) de ciudades de Colombia para ubicar las burbujas en el mapa
-    const COLOMBIA_CITY_COORDS = {
-      "riohacha": [268, 52],
-      "santa marta": [232, 65],
-      "barranquilla": [212, 74],
-      "soledad": [214, 78],
-      "cartagena": [194, 94],
-      "valledupar": [262, 86],
-      "sincelejo": [198, 122],
-      "monteria": [182, 138],
-      "apartado": [155, 165],
-      "cucuta": [288, 154],
-      "ocana": [264, 142],
-      "aguachica": [248, 146],
-      "bucaramanga": [262, 182],
-      "floridablanca": [265, 186],
-      "piedecuesta": [264, 191],
-      "giron": [258, 184],
-      "barrancabermeja": [238, 184],
-      "san gil": [260, 202],
-      "socorro": [256, 208],
-      "malaga": [276, 196],
-      "barbosa": [246, 222],
-      "velez": [242, 218],
-      "arauca": [345, 188],
-      "saravena": [306, 182],
-      "yopal": [288, 245],
-      "tunja": [248, 242],
-      "duitama": [256, 232],
-      "sogamoso": [262, 236],
-      "medellin": [186, 212],
-      "bello": [187, 208],
-      "envigado": [186, 216],
-      "rionegro": [194, 215],
-      "quibdo": [146, 232],
-      "manizales": [192, 252],
-      "pereira": [184, 262],
-      "armenia": [185, 274],
-      "ibague": [202, 278],
-      "bogota": [228, 274],
-      "soacha": [224, 278],
-      "chia": [230, 268],
-      "zipaquira": [232, 264],
-      "facatativa": [220, 272],
-      "fusagasuga": [222, 284],
-      "girardot": [212, 285],
-      "villavicencio": [244, 294],
-      "neiva": [198, 326],
-      "cali": [164, 314],
-      "palmira": [168, 310],
-      "tulua": [172, 296],
-      "buenaventura": [142, 308],
-      "popayan": [158, 348],
-      "florencia": [196, 368],
-      "pasto": [142, 384],
-      "ipiales": [136, 396],
-      "mocoa": [158, 386],
-      "leticia": [298, 495]
+    // Coordenadas geográficas reales [Latitud, Longitud] de municipios y ciudades de Colombia
+    const COLOMBIA_LAT_LON = {
+      "riohacha": [11.54, -72.91],
+      "maicao": [11.38, -72.24],
+      "santa marta": [11.24, -74.20],
+      "cienaga": [11.01, -74.25],
+      "barranquilla": [10.96, -74.80],
+      "soledad": [10.92, -74.76],
+      "sabanalarga": [10.63, -74.92],
+      "cartagena": [10.39, -75.48],
+      "turbaco": [10.33, -75.41],
+      "magangue": [9.24, -74.75],
+      "valledupar": [10.46, -73.25],
+      "aguachica": [8.31, -73.62],
+      "codazzi": [10.04, -73.24],
+      "sincelejo": [9.30, -75.39],
+      "corozal": [9.32, -75.29],
+      "monteria": [8.75, -75.88],
+      "lorica": [9.24, -75.81],
+      "cerete": [8.88, -75.79],
+      "apartado": [7.88, -76.63],
+      "turbo": [8.09, -76.73],
+      "cucuta": [7.89, -72.50],
+      "villa del rosario": [7.83, -72.47],
+      "los patios": [7.84, -72.50],
+      "ocana": [8.24, -73.35],
+      "pamplona": [7.38, -72.65],
+      "tibú": [8.64, -72.73],
+      "tibu": [8.64, -72.73],
+      "bucaramanga": [7.12, -73.12],
+      "floridablanca": [7.06, -73.09],
+      "piedecuesta": [6.99, -73.05],
+      "giron": [7.07, -73.17],
+      "barrancabermeja": [7.06, -73.85],
+      "san gil": [6.55, -73.13],
+      "socorro": [6.47, -73.26],
+      "malaga": [6.70, -72.73],
+      "barbosa": [5.93, -73.62],
+      "velez": [6.01, -73.67],
+      "cimitarra": [6.31, -73.95],
+      "puerto wilches": [7.35, -73.90],
+      "sabana de torres": [7.39, -73.50],
+      "arauca": [7.08, -70.76],
+      "saravena": [6.95, -71.88],
+      "tame": [6.46, -71.73],
+      "yopal": [5.34, -72.40],
+      "aguazul": [5.17, -72.55],
+      "tunja": [5.53, -73.36],
+      "duitama": [5.82, -73.03],
+      "sogamoso": [5.71, -72.93],
+      "chiquinquira": [5.62, -73.82],
+      "puerto boyaca": [5.98, -74.59],
+      "medellin": [6.24, -75.58],
+      "bello": [6.34, -75.56],
+      "envigado": [6.17, -75.59],
+      "itagui": [6.17, -75.61],
+      "rionegro": [6.15, -75.37],
+      "caucasia": [7.99, -75.20],
+      "quibdo": [5.69, -76.66],
+      "manizales": [5.07, -75.52],
+      "la dorada": [5.45, -74.66],
+      "pereira": [4.81, -75.69],
+      "dosquebradas": [4.84, -75.67],
+      "armenia": [4.53, -75.68],
+      "ibague": [4.44, -75.23],
+      "espinal": [4.15, -74.88],
+      "bogota": [4.61, -74.08],
+      "soacha": [4.58, -74.22],
+      "chia": [4.86, -74.06],
+      "zipaquira": [5.02, -74.00],
+      "facatativa": [4.81, -74.35],
+      "fusagasuga": [4.34, -74.36],
+      "girardot": [4.30, -74.80],
+      "villavicencio": [4.14, -73.63],
+      "acacias": [3.99, -73.76],
+      "granada": [3.55, -73.71],
+      "neiva": [2.93, -75.28],
+      "pitalito": [1.85, -76.05],
+      "garzon": [2.20, -75.63],
+      "cali": [3.45, -76.53],
+      "palmira": [3.54, -76.30],
+      "tulua": [4.08, -76.20],
+      "buga": [3.90, -76.30],
+      "cartago": [4.75, -75.91],
+      "buenaventura": [3.88, -77.03],
+      "popayan": [2.44, -76.61],
+      "santander de quilichao": [3.01, -76.48],
+      "florencia": [1.61, -75.61],
+      "pasto": [1.21, -77.28],
+      "ipiales": [0.83, -77.64],
+      "tumaco": [1.80, -78.76],
+      "mocoa": [1.15, -76.65],
+      "san jose del guaviare": [2.57, -72.64],
+      "leticia": [-4.21, -69.94],
+      "san andres": [12.58, -81.70]
     };
 
+    // Proyección geográfica real (Lat/Lon -> X/Y en viewBox 600x660)
+    function projectLatLonToSvg(lat, lon) {
+      const minLon = -79.4, maxLon = -66.6;
+      const maxLat = 12.8, minLat = -4.5;
+      const x = ((lon - minLon) / (maxLon - minLon)) * 520 + 40;
+      const y = ((maxLat - lat) / (maxLat - minLat)) * 615 + 22;
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    }
+
+    let mapZoomLevel = 1;
+    let mapPanX = 0;
+    let mapPanY = 0;
+
+    function zoomMap(factor) {
+      mapZoomLevel = Math.max(1, Math.min(4, mapZoomLevel * factor));
+      if (mapZoomLevel === 1) {
+        mapPanX = 0;
+        mapPanY = 0;
+      } else {
+        // Centrar ligeramente hacia el eje andino / Santander al hacer zoom
+        mapPanX = -280 * (mapZoomLevel - 1);
+        mapPanY = -210 * (mapZoomLevel - 1);
+      }
+      document.getElementById('mapViewportGroup').setAttribute('transform', `translate(${mapPanX}, ${mapPanY}) scale(${mapZoomLevel})`);
+    }
+
+    function resetMapZoom() {
+      mapZoomLevel = 1;
+      mapPanX = 0;
+      mapPanY = 0;
+      document.getElementById('mapViewportGroup').setAttribute('transform', 'translate(0,0) scale(1)');
+    }
+
+    let sheetsDataMap = {};
     let rawRows = [];
     let allValidCases = [];
     let selectedRegional = null;
@@ -924,65 +1081,88 @@
       return String(str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
+    function parseSheetSmart(sheet, sheetName) {
+      const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: false });
+      if (!matrix || matrix.length === 0) return [];
+
+      let headerRowIndex = 0;
+      const anchorWords = ['radicado', 'fecharadicacion', 'numerodocumento', 'documento', 'institucion', 'regional', 'servicio', 'diagnostico', 'nombre'];
+
+      for (let i = 0; i < Math.min(15, matrix.length); i++) {
+        const rowCells = matrix[i].map(c => normalizeStr(c).replace(/\s+/g, ''));
+        const matches = anchorWords.filter(w => rowCells.some(cell => cell.includes(w)));
+        if (matches.length >= 2) {
+          headerRowIndex = i;
+          break;
+        }
+      }
+
+      const headerRow = matrix[headerRowIndex].map((h, idx) => {
+        const clean = String(h || '').replace(/\r?\n/g, ' ').trim();
+        return clean || `COL_${idx}`;
+      });
+
+      const records = [];
+      for (let r = headerRowIndex + 1; r < matrix.length; r++) {
+        const rowArr = matrix[r];
+        const nonEmptyCount = rowArr.filter(v => String(v || '').trim() !== '').length;
+        if (nonEmptyCount < 2) continue;
+
+        const obj = { __SHEET_NAME__: sheetName };
+        headerRow.forEach((colName, cIdx) => {
+          obj[colName] = rowArr[cIdx] !== undefined ? rowArr[cIdx] : "";
+        });
+        records.push(obj);
+      }
+      return records;
+    }
+
     function getColValue(row, exactList, partialList = []) {
-      const keys = Object.keys(row);
+      const keys = Object.keys(row).filter(k => k !== '__SHEET_NAME__');
       for (const ex of exactList) {
         const found = keys.find(k => normalizeStr(k).replace(/\s+/g, '') === ex);
-        if (found !== undefined && row[found] !== "") return row[found];
+        if (found !== undefined && String(row[found]).trim() !== "") return row[found];
       }
       for (const pt of partialList) {
         const found = keys.find(k => normalizeStr(k).replace(/\s+/g, '').includes(pt));
-        if (found !== undefined && row[found] !== "") return row[found];
+        if (found !== undefined && String(row[found]).trim() !== "") return row[found];
       }
       return "";
     }
 
     function inferCityFromText(cityRaw, ipsRaw, regionalRaw) {
       const cleanCity = normalizeStr(cityRaw).replace(/d\.c\.|d\.e\.|s\.a\.|ips|clinica|hospital/g, '').trim();
-      if (cleanCity && COLOMBIA_CITY_COORDS[cleanCity]) return cityRaw.trim();
+      if (cleanCity && COLOMBIA_LAT_LON[cleanCity]) return cityRaw.trim();
 
       const combined = normalizeStr(`${cityRaw} ${ipsRaw} ${regionalRaw}`);
-      for (const cityKey of Object.keys(COLOMBIA_CITY_COORDS)) {
+      for (const cityKey of Object.keys(COLOMBIA_LAT_LON)) {
         if (combined.includes(cityKey)) {
           return cityRaw && cityRaw !== 'Sin Ciudad'
             ? cityRaw.trim()
-            : cityKey.charAt(0).toUpperCase() + cityKey.slice(1);
+            : cityKey.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
         }
       }
       return cityRaw && cityRaw !== 'Sin Ciudad' ? cityRaw.trim() : (regionalRaw || 'Bucaramanga');
     }
 
-    function getCoordsForCity(cityName, regionalName) {
+    function getSvgCoordsForCity(cityName, regionalName) {
       const nCity = normalizeStr(cityName);
-      for (const [key, coords] of Object.entries(COLOMBIA_CITY_COORDS)) {
-        if (nCity.includes(key)) return coords;
+      for (const [key, latLon] of Object.entries(COLOMBIA_LAT_LON)) {
+        if (nCity.includes(key)) return projectLatLonToSvg(latLon[0], latLon[1]);
       }
       const nReg = normalizeStr(regionalName);
-      for (const [key, coords] of Object.entries(COLOMBIA_CITY_COORDS)) {
-        if (nReg.includes(key)) return coords;
+      for (const [key, latLon] of Object.entries(COLOMBIA_LAT_LON)) {
+        if (nReg.includes(key)) return projectLatLonToSvg(latLon[0], latLon[1]);
       }
-      // Coordenada por defecto (centro del país) con leve dispersión determinística
+      // Dispersión controlada en zona andina si es un municipio pequeño no catalogado
       let hash = 0;
       for (let i = 0; i < nCity.length; i++) hash = nCity.charCodeAt(i) + ((hash << 5) - hash);
-      return [225 + (hash % 35), 240 + ((hash >> 3) % 35)];
-    }
-
-    function parseCsvFallback(text) {
-      const lines = text.split(/\r?\n/).filter(l => l.trim());
-      if (lines.length < 2) return [];
-      const sep = lines[0].includes(';') ? ';' : ',';
-      const cols = lines[0].split(sep).map(c => c.replace(/^"|"$/g, '').trim());
-      return lines.slice(1).map(line => {
-        const vals = line.split(sep).map(v => v.replace(/^"|"$/g, '').trim());
-        const obj = {};
-        cols.forEach((c, i) => obj[c] = vals[i] || '');
-        return obj;
-      });
+      return projectLatLonToSvg(5.8 + (hash % 25) * 0.08, -73.8 + ((hash >> 3) % 25) * 0.08);
     }
 
     async function handleGlobalFiles(fileList) {
       if (!fileList || fileList.length === 0) return;
-      let loadedRows = [];
+      sheetsDataMap = {};
       let fileNames = [];
 
       for (const file of fileList) {
@@ -990,22 +1170,52 @@
         if (typeof XLSX !== 'undefined') {
           const data = await file.arrayBuffer();
           const wb = XLSX.read(data, { type: 'array', cellDates: true });
-          const sheet = wb.Sheets[wb.SheetNames[0]];
-          loadedRows = loadedRows.concat(XLSX.utils.sheet_to_json(sheet, { defval: "" }));
-        } else if (file.name.toLowerCase().endsWith('.csv')) {
-          const text = await file.text();
-          loadedRows = loadedRows.concat(parseCsvFallback(text));
+          wb.SheetNames.forEach(sName => {
+            const parsed = parseSheetSmart(wb.Sheets[sName], sName);
+            if (parsed.length > 0) {
+              const key = fileList.length > 1 ? `${file.name} - ${sName}` : sName;
+              sheetsDataMap[key] = parsed;
+            }
+          });
         } else {
-          alert("Tu red bloqueó la lectura directa de .xlsx. Guarda tu Excel como 'CSV (delimitado por comas)' y súbelo aquí.");
+          alert("Tu red bloqueó la librería de lectura de Excel. Intenta nuevamente con conexión o guarda como CSV.");
           return;
         }
       }
 
-      if (loadedRows.length === 0) return;
+      const sheetNames = Object.keys(sheetsDataMap);
+      if (sheetNames.length === 0) {
+        alert("No se encontraron filas con datos válidos en el archivo.");
+        return;
+      }
 
-      rawRows = loadedRows;
+      const sheetSel = document.getElementById('sheetSelector');
+      const totalAllSheets = Object.values(sheetsDataMap).reduce((acc, arr) => acc + arr.length, 0);
+
+      if (sheetNames.length > 1) {
+        sheetSel.classList.remove('hidden');
+        sheetSel.innerHTML = `<option value="__ALL__">Todas las hojas (${totalAllSheets} filas)</option>` +
+          sheetNames.map(name => `<option value="${name.replace(/"/g, '&quot;')}">Hoja: ${name} (${sheetsDataMap[name].length})</option>`).join('');
+      } else {
+        sheetSel.classList.add('hidden');
+        sheetSel.innerHTML = `<option value="__ALL__">Todas las hojas (${totalAllSheets})</option>`;
+      }
+
+      document.getElementById('loadedFilesStatus').dataset.filename = fileNames.join(', ');
+      onSheetSelectChange();
+    }
+
+    function onSheetSelectChange() {
+      const selVal = document.getElementById('sheetSelector').value;
+      if (!selVal || selVal === '__ALL__') {
+        rawRows = Object.values(sheetsDataMap).flat();
+      } else {
+        rawRows = sheetsDataMap[selVal] || [];
+      }
+
+      const fName = document.getElementById('loadedFilesStatus').dataset.filename || 'Archivo';
       const statusEl = document.getElementById('loadedFilesStatus');
-      statusEl.textContent = `✓ ${fileNames.join(', ')} (${rawRows.length} filas)`;
+      statusEl.textContent = `✓ ${fName} (${rawRows.length} filas leídas)`;
       statusEl.style.backgroundColor = '#d1fae5';
       statusEl.style.color = '#065f46';
 
@@ -1018,7 +1228,8 @@
 
     function parseDaysWaiting(val) {
       if (val === null || val === undefined || val === "") return 0;
-      if (typeof val === 'number' && val < 40000) return Math.max(0, Math.round(val));
+      const str = String(val).trim();
+      if (/^\d{1,4}$/.test(str)) return Math.max(0, parseInt(str, 10));
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -1026,18 +1237,21 @@
 
       if (val instanceof Date && !isNaN(val)) {
         parsedDate = new Date(val);
-      } else if (typeof val === 'number' && val >= 40000) {
-        parsedDate = new Date(Math.round((val - 25569) * 86400 * 1000));
       } else {
-        const str = String(val).trim();
         const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
         const ymd = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
         if (ymd) {
           parsedDate = new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10));
         } else if (dmy) {
+          let p1 = parseInt(dmy[1], 10);
+          let p2 = parseInt(dmy[2], 10);
           let year = parseInt(dmy[3], 10);
           if (year < 100) year += 2000;
-          parsedDate = new Date(year, parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10));
+          if (p2 > 12 && p1 <= 12) {
+            parsedDate = new Date(year, p1 - 1, p2);
+          } else {
+            parsedDate = new Date(year, p2 - 1, p1);
+          }
         } else {
           const attempt = new Date(str);
           if (!isNaN(attempt)) parsedDate = attempt;
@@ -1049,15 +1263,6 @@
         return Math.max(0, Math.floor((today - parsedDate) / (1000 * 60 * 60 * 24)));
       }
       return 0;
-    }
-
-    function formatDisplayDate(val) {
-      if (!val) return "—";
-      if (val instanceof Date && !isNaN(val)) return val.toLocaleDateString('es-CO');
-      if (typeof val === 'number' && val >= 40000) {
-        return new Date(Math.round((val - 25569) * 86400 * 1000)).toLocaleDateString('es-CO');
-      }
-      return String(val).trim();
     }
 
     function reprocessWithFilter() {
@@ -1079,7 +1284,6 @@
 
         const radicado = String(getColValue(row, ['n°radicado', 'noradicado', 'nradicado', 'radicado', 'higea'], ['radicado', 'higea']) || '—').trim();
         const fechaRadRaw = getColValue(row, ['fecharadicacion', 'fecha'], ['fecha']);
-        const tipoDoc = String(getColValue(row, ['doc', 'tipodoc'], []) || '').trim();
         const documento = String(getColValue(row, ['numerodocumento', 'documento'], ['documento', 'cedula']) || '—').trim();
         const nombre = String(getColValue(row, ['nombresyapellidos', 'nombre', 'paciente'], ['nombre', 'paciente']) || 'Sin Nombre').trim();
         const edad = String(getColValue(row, ['edad'], ['edad']) || '—').trim();
@@ -1087,21 +1291,25 @@
         const institucion = String(getColValue(row, ['institucionremite', 'institucion'], ['institucion', 'ips']) || 'Institución No Especificada').trim();
         const diagnostico = String(getColValue(row, ['diagnostico'], ['diagnostico', 'cie']) || '—').trim();
         const observaciones = String(getColValue(row, ['observaciones', 'observacion'], ['observacion']) || '').trim();
-        const regional = String(getColValue(row, ['regional'], ['regional']) || 'Sin Regional').trim();
+
+        let regional = String(getColValue(row, ['regional'], ['regional']) || '').trim();
+        if (!regional) {
+          regional = row.__SHEET_NAME__ && row.__SHEET_NAME__ !== 'Sheet1' && row.__SHEET_NAME__ !== 'Hoja1'
+            ? row.__SHEET_NAME__
+            : 'Sin Regional';
+        }
+
         const ciudadRaw = String(getColValue(row, ['ciudad', 'municipio'], ['ciudad', 'municipio']) || '').trim();
         const ciudad = inferCityFromText(ciudadRaw, institucion, regional);
-        const cups = String(getColValue(row, ['cups'], ['cups']) || '').trim();
-        const servicioRaw = String(getColValue(row, ['serviciosolicitado', 'servicio'], ['servicio', 'especialidad']) || 'Sin Servicio').trim();
-        const servicio = cups ? `${cups} - ${servicioRaw}` : servicioRaw;
+        const servicio = String(getColValue(row, ['serviciosolicitado', 'servicio'], ['servicio', 'especialidad']) || 'Sin Servicio').trim();
         const motivo = String(getColValue(row, ['motivoderemision'], ['motivo']) || '').trim();
 
         const dias = parseDaysWaiting(fechaRadRaw);
 
         allValidCases.push({
           radicado,
-          fechaTexto: formatDisplayDate(fechaRadRaw),
+          fechaTexto: String(fechaRadRaw || '—').trim(),
           dias,
-          tipoDoc,
           documento,
           nombre,
           edad,
@@ -1150,7 +1358,6 @@
       document.getElementById('btnClearFilters').classList.toggle('hidden', !hasAnyFilter);
     }
 
-    // 1. RENDERIZAR TREEMAP DE REGIONALES Y BARRAS (PANORAMA NACIONAL)
     function renderPanoramaCharts(filteredList) {
       const treemapEl = document.getElementById('regionalTreemap');
       const total = filteredList.length;
@@ -1160,7 +1367,6 @@
       document.getElementById('statAvgPde').textContent = pde;
       document.getElementById('statTotalEventos').textContent = total;
 
-      // Barras Al Día vs Atrasada
       const alDia = filteredList.filter(c => c.dias <= 2).length;
       const atrasada = filteredList.filter(c => c.dias >= 3).length;
       const maxBar = Math.max(alDia, atrasada, 1);
@@ -1170,7 +1376,6 @@
       document.getElementById('barAlDiaFill').style.width = `${Math.round((alDia / maxBar) * 82)}%`;
       document.getElementById('barAtrasadaFill').style.width = `${Math.round((atrasada / maxBar) * 82)}%`;
 
-      // Treemap por Regional (usando allValidCases para permitir hacer clic entre regionales)
       if (allValidCases.length === 0) {
         treemapEl.innerHTML = `<div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; background: #f8fafc; color: #64748b; font-size: 12px;">Sube un Excel para ver los bloques por Regional</div>`;
         return;
@@ -1202,7 +1407,6 @@
       }).join('');
     }
 
-    // 2. RENDERIZAR BURBUJAS EN EL MAPA DE COLOMBIA POR CIUDAD
     function renderColombiaMap(casesForMap) {
       const layer = document.getElementById('mapBubblesLayer');
       const labelEl = document.getElementById('activeMapLabel');
@@ -1228,7 +1432,7 @@
             count: 0,
             criticos: 0,
             maxDias: 0,
-            coords: getCoordsForCity(c.ciudad, c.regional)
+            coords: getSvgCoordsForCity(c.ciudad, c.regional)
           };
         }
         cityGroups[key].count++;
@@ -1241,7 +1445,7 @@
 
       layer.innerHTML = cities.map(item => {
         const [cx, cy] = item.coords;
-        const radius = Math.max(7, Math.min(24, 7 + Math.sqrt(item.count / maxCount) * 17));
+        const radius = Math.max(7.5, Math.min(24, 7.5 + Math.sqrt(item.count / maxCount) * 16.5));
         const fill = item.criticos > 0 || item.count >= maxCount * 0.6
           ? '#12239e'
           : item.count >= maxCount * 0.25
@@ -1257,10 +1461,7 @@
              onclick="toggleCityBubble('${item.city.replace(/'/g, "\\'")}')"
              onmouseenter="showMapTooltip('${item.city.replace(/'/g, "\\'")}', '${item.regional.replace(/'/g, "\\'")}', ${item.count}, ${item.criticos}, ${item.maxDias})">
             <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" fill-opacity="0.88" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
-            ${item.count >= 2 || cities.length <= 12
-              ? `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff" pointer-events="none">${item.count}</text>`
-              : ''
-            }
+            <text x="${cx}" y="${cy + 3.2}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff" pointer-events="none">${item.count}</text>
           </g>
         `;
       }).join('');
@@ -1271,7 +1472,7 @@
       tt.innerHTML = `
         <div style="font-weight: 800; font-size: 13px; color: #38bdf8;">📍 ${city}</div>
         <div style="font-size: 11px; color: #cbd5e1; margin-bottom: 4px;">Regional: ${regional}</div>
-        <div><strong>${count}</strong> paciente(s) en espera</div>
+        <div><strong>${count}</strong> paciente(s)</div>
         <div>Críticos (&ge;5d): <strong style="color: #fda4af;">${criticos}</strong> · Máx: <strong>${maxDias}d</strong></div>
         <div style="font-size: 10px; color: #94a3b8; margin-top: 4px;">Haz clic en la burbuja para filtrar</div>
       `;
@@ -1415,7 +1616,6 @@
           ? '****' + c.documento.slice(-4)
           : c.documento;
 
-        const fullDoc = [c.tipoDoc, pacDoc].filter(Boolean).join(' ');
         const edadReg = [c.edad && c.edad !== '—' ? c.edad : '', c.regimen].filter(Boolean).join(' · ') || '—';
         const motivoObs = [
           c.motivo ? `<strong>Motivo:</strong> ${c.motivo}` : '',
@@ -1432,7 +1632,7 @@
             <td style="font-weight: 700; color: #0f172a;">${c.institucion}</td>
             <td><span class="esp-pill">${c.servicio}</span></td>
             <td style="font-weight: 600; color: #0f172a;">${pacName}</td>
-            <td style="font-family: monospace; white-space: nowrap;">${fullDoc}</td>
+            <td style="font-family: monospace; white-space: nowrap;">${pacDoc}</td>
             <td style="white-space: nowrap; font-size: 11px;">${edadReg}</td>
             <td style="max-width: 210px;">${c.diagnostico}</td>
             <td style="max-width: 240px; font-size: 11px;">${motivoObs}</td>
@@ -1448,6 +1648,7 @@
       selectedIps = null;
       selectedSpecialty = null;
       document.getElementById('globalSearchInput').value = '';
+      resetMapZoom();
       renderAll();
     }
 
@@ -1458,6 +1659,7 @@
     }
 
     function clearAllData() {
+      sheetsDataMap = {};
       rawRows = [];
       allValidCases = [];
       selectedRegional = null;
@@ -1465,10 +1667,12 @@
       selectedIps = null;
       selectedSpecialty = null;
       document.getElementById('globalExcelInput').value = '';
+      document.getElementById('sheetSelector').classList.add('hidden');
       const statusEl = document.getElementById('loadedFilesStatus');
       statusEl.textContent = 'Sin archivo cargado';
       statusEl.style.backgroundColor = '#e2e8f0';
       statusEl.style.color = '#334155';
+      resetMapZoom();
       renderAll();
     }
 
@@ -1485,16 +1689,19 @@
 
       const detalle = currentList.map(c => ({
         "Días Espera": c.dias,
-        "Radicado": c.radicado,
-        "Fecha": c.fechaTexto,
+        "N° Radicado": c.radicado,
+        "FechaRadicación": c.fechaTexto,
         "Regional": c.regional,
         "Ciudad": c.ciudad,
-        "Institución": c.institucion,
+        "InstituciónRemite": c.institucion,
         "Servicio": c.servicio,
-        "Paciente": c.nombre,
-        "Documento": c.documento,
+        "Nombre": c.nombre,
+        "NúmeroDocumento": c.documento,
         "Edad": c.edad,
-        "Diagnóstico": c.diagnostico,
+        "Regimen": c.regimen,
+        "Diagnostico": c.diagnostico,
+        "Motivo de remision": c.motivo,
+        "Observaciones": c.observaciones,
         "Estado": c.estado
       }));
 
@@ -1507,7 +1714,7 @@
 
       const porIps = {};
       currentList.forEach(c => {
-        if (!porIps[c.institucion]) porIps[c.institucion] = { "Regional": c.regional, "Ciudad": c.ciudad, "Institución": c.institucion, "Total Casos": 0 };
+        if (!porIps[c.institucion]) porIps[c.institucion] = { "Regional": c.regional, "Ciudad": c.ciudad, "InstituciónRemite": c.institucion, "Total Casos": 0 };
         porIps[c.institucion]["Total Casos"]++;
       });
 
