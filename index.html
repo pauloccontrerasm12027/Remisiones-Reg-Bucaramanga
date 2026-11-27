@@ -158,7 +158,7 @@
     /* SECCIÓN PANORAMA NACIONAL */
     .panorama-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 18px;
       align-items: stretch;
     }
@@ -289,14 +289,14 @@
       color: #0f172a;
     }
 
-    /* MAPA CARTOGRÁFICO DE COLOMBIA */
+    /* MAPA POLÍTICO DE COLOMBIA POR DEPARTAMENTOS (COMO LA IMAGEN ADJUNTA) */
     .map-card {
-      background: linear-gradient(180deg, #9dd2f9 0%, #bce3ff 100%);
+      background: radial-gradient(circle at center, #ffffff 0%, #e5e7eb 100%);
       border-radius: 12px;
-      border: 1px solid #7dd3fc;
+      border: 1px solid #cbd5e1;
       position: relative;
       overflow: hidden;
-      height: 455px;
+      height: 480px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,8 +361,25 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.22);
       z-index: 10;
     }
-    .city-bubble { cursor: pointer; transition: opacity 0.15s ease; }
-    .city-bubble:hover { opacity: 0.85; }
+    .dept-poly {
+      stroke: #ffffff;
+      stroke-width: 1.1;
+      stroke-linejoin: round;
+      transition: opacity 0.15s ease;
+    }
+    .dept-poly:hover {
+      opacity: 0.88;
+    }
+    .dept-lbl {
+      font-size: 7.5px;
+      font-weight: 800;
+      fill: #1e293b;
+      text-anchor: middle;
+      pointer-events: none;
+      letter-spacing: 0.02em;
+    }
+    .city-bubble { cursor: pointer; }
+    .city-bubble:hover circle { stroke: #0f172a; stroke-width: 2.5; }
 
     /* FILTROS EN CASCADA */
     .geo-filter-panel {
@@ -562,7 +579,7 @@
         <div class="brand-icon">+</div>
         <div>
           <div class="brand-title">Panorama Nacional y Regional — Analizador de Remisiones</div>
-          <div class="brand-subtitle">Lectura Multi-Hoja Automática: Mapa Real de Colombia, Regionales, IPS Remitente y Tiempos de Espera</div>
+          <div class="brand-subtitle">Mapa Político de Colombia por Departamentos y Ciudades · Regionales, IPS y Días de Espera</div>
         </div>
       </div>
 
@@ -593,7 +610,7 @@
             📂 Haz clic aquí o arrastra tu archivo Excel diario (.xlsx, .xls, .csv)
           </div>
           <div style="font-size: 11.5px; color: #475569;">
-            Ubica las ciudades de tu Excel por coordenadas geográficas reales en el mapa de Colombia y clasifica todos los pacientes.
+            Lee todas las hojas del Excel y ubica tus pacientes sobre el mapa político departamental de Colombia.
           </div>
         </div>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;" onclick="event.stopPropagation()">
@@ -672,130 +689,155 @@
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: MAPA CARTOGRÁFICO DETALLADO DE COLOMBIA -->
+        <!-- COLUMNA DERECHA: MAPA POLÍTICO DE COLOMBIA POR DEPARTAMENTOS (COMO TU IMAGEN) -->
         <div style="display: flex; flex-direction: column;">
           <div class="sub-chart-title">
-            <span>Mapa Geográfico por Ciudad de Hospitalización / Remisión</span>
+            <span>Mapa Político de Colombia — Distribución por Ciudad y Departamento</span>
             <span style="font-size: 11px; color: #0284c7; font-weight: 700;" id="activeMapLabel">Vista Nacional Completa</span>
           </div>
 
           <div class="map-card">
-            <!-- Botones de Zoom sobre el mapa -->
             <div class="map-zoom-controls">
               <button class="zoom-btn" onclick="zoomMap(1.35)" title="Acercar mapa">+</button>
               <button class="zoom-btn" onclick="zoomMap(0.75)" title="Alejar mapa">−</button>
-              <button class="zoom-btn" onclick="resetMapZoom()" title="Vista completa de Colombia" style="font-size: 11px;">⌂</button>
+              <button class="zoom-btn" onclick="resetMapZoom()" title="Vista completa" style="font-size: 11px;">⌂</button>
             </div>
 
             <div id="mapTooltip" class="map-tooltip">
-              <strong>Mapa Geográfico de Colombia</strong><br>
-              <span style="color: #94a3b8; font-size: 11px;">Pasa el cursor o haz clic sobre una ciudad para filtrar sus pacientes. Usa + / − para acercar Santander.</span>
+              <strong>Mapa Departamental de Colombia</strong><br>
+              <span style="color: #94a3b8; font-size: 11px;">Pasa el cursor o haz clic sobre una burbuja de ciudad para filtrar sus pacientes.</span>
             </div>
 
-            <!-- MAPA SVG REALISTA DE COLOMBIA (Proyección Equirectangular Calibrada: Lon -79.2 a -66.8, Lat 12.6 a -4.3) -->
+            <!-- MAPA SVG DE COLOMBIA CON LOS 32 DEPARTAMENTOS A COLOR -->
             <svg id="colombiaMapSvg" viewBox="0 0 600 660" style="width: 100%; height: 100%;">
               <defs>
-                <!-- Sombra suave para el relieve del territorio colombiano -->
-                <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
-                  <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14"/>
+                <filter id="colShadow" x="-5%" y="-5%" width="110%" height="110%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/>
                 </filter>
-                <!-- Degradado sutil de relieve cordillerano -->
-                <linearGradient id="andesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.55"/>
-                  <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.25"/>
-                </linearGradient>
               </defs>
 
               <g id="mapViewportGroup" transform="translate(0,0) scale(1)">
-                <!-- PAÍSES VECINOS (Estilo Azure Maps / Power BI) -->
-                <!-- Panamá -->
-                <path d="M 10,165 L 65,162 L 105,172 L 138,186 L 154,202 L 146,216 L 122,208 L 88,195 L 42,190 L 10,188 Z"
-                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
-                <text x="58" y="182" font-size="10" fill="#94a3b8" font-weight="700" letter-spacing="1.5">PANAMÁ</text>
+                <g filter="url(#colShadow)">
+                  <!-- REGIÓN CARIBE -->
+                  <!-- La Guajira (Magenta) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="326,38 342,46 344,58 324,72 308,86 296,82 306,66"/>
+                  <!-- Magdalena (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="262,82 296,82 294,114 276,136 260,136 254,104"/>
+                  <!-- Atlántico (Amarillo) -->
+                  <polygon class="dept-poly" fill="#facc15" points="236,96 254,96 254,114 234,116"/>
+                  <!-- Cesar (Naranja) -->
+                  <polygon class="dept-poly" fill="#fb8c00" points="296,82 308,86 306,118 296,148 282,168 272,164 276,136 294,114"/>
+                  <!-- Bolívar (Magenta / Amarillo) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="218,118 236,116 254,114 260,136 276,136 272,164 252,186 238,184 238,154 224,142"/>
+                  <!-- Sucre (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="212,134 224,134 234,152 226,168 212,162"/>
+                  <!-- Córdoba (Amarillo) -->
+                  <polygon class="dept-poly" fill="#facc15" points="184,154 212,146 216,166 218,186 194,192 182,174"/>
 
-                <!-- Venezuela -->
-                <path d="M 326,38 L 368,36 L 415,48 L 478,56 L 585,68 L 585,320 L 465,332 L 442,302 L 428,272 L 392,258 L 368,242 L 352,208 L 336,184 L 324,148 L 312,115 L 306,82 Z"
-                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
-                <text x="455" y="165" font-size="12" fill="#94a3b8" font-weight="700" letter-spacing="2">VENEZUELA</text>
+                  <!-- REGIÓN ANDINA Y SANTANDERES -->
+                  <!-- Norte de Santander (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="296,148 318,142 326,162 324,186 306,194 292,184 282,168"/>
+                  <!-- Santander (Magenta como en la imagen) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="252,186 282,168 292,184 306,194 294,222 264,226 248,212"/>
+                  <!-- Antioquia (Amarillo) -->
+                  <polygon class="dept-poly" fill="#facc15" points="166,184 194,192 218,186 238,184 252,186 248,212 242,242 204,248 184,238 174,212"/>
+                  <!-- Boyacá (Naranja / Ámbar) -->
+                  <polygon class="dept-poly" fill="#fb8c00" points="264,226 294,222 326,222 332,242 296,258 266,258 252,244"/>
+                  <!-- Caldas (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="204,248 242,242 246,258 212,264"/>
+                  <!-- Risaralda (Naranja) -->
+                  <polygon class="dept-poly" fill="#fb8c00" points="192,252 212,256 210,272 192,270"/>
+                  <!-- Quindío (Magenta) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="204,272 218,272 216,286 202,284"/>
+                  <!-- Cundinamarca y Bogotá (Magenta) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="242,244 266,258 286,262 282,298 252,304 238,286 240,262"/>
+                  <!-- Tolima (Amarillo) -->
+                  <polygon class="dept-poly" fill="#facc15" points="212,264 240,262 238,296 226,332 204,328 206,288"/>
+                  <!-- Huila (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="204,328 226,332 234,358 206,386 190,372 196,346"/>
 
-                <!-- Ecuador -->
-                <path d="M 75,442 L 148,448 L 178,472 L 204,504 L 182,555 L 142,595 L 65,585 L 58,495 Z"
-                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
-                <text x="95" y="520" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="1.5">ECUADOR</text>
+                  <!-- REGIÓN PACÍFICA -->
+                  <!-- Chocó (Naranja) -->
+                  <polygon class="dept-poly" fill="#fb8c00" points="154,198 168,186 178,214 188,242 192,272 182,296 154,294 148,254 152,222"/>
+                  <!-- Valle del Cauca (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="154,294 192,272 206,288 204,324 172,332 152,318"/>
+                  <!-- Cauca (Naranja) -->
+                  <polygon class="dept-poly" fill="#fb8c00" points="146,322 172,332 204,324 196,346 190,372 164,382 138,364"/>
+                  <!-- Nariño (Magenta) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="138,364 164,382 162,418 134,442 98,434 114,404"/>
 
-                <!-- Perú -->
-                <path d="M 142,595 L 182,555 L 204,504 L 258,522 L 308,554 L 348,618 L 362,648 L 142,648 Z"
-                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
-                <text x="215" y="610" font-size="11" fill="#94a3b8" font-weight="700" letter-spacing="2">PERÚ</text>
+                  <!-- REGIÓN ORINOQUÍA -->
+                  <!-- Arauca (Amarillo claro) -->
+                  <polygon class="dept-poly" fill="#fde047" points="306,194 342,194 378,204 374,224 326,222"/>
+                  <!-- Casanare (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="296,222 374,224 388,254 342,276 296,258"/>
+                  <!-- Vichada (Naranja) -->
+                  <polygon class="dept-poly" fill="#fb8c00" points="374,224 442,242 464,274 456,318 388,314 388,254"/>
+                  <!-- Meta (Amarillo) -->
+                  <polygon class="dept-poly" fill="#facc15" points="266,258 342,276 388,278 382,344 294,352 252,334 252,304"/>
 
-                <!-- Brasil -->
-                <path d="M 465,332 L 585,320 L 585,648 L 362,648 L 382,618 L 366,574 L 388,524 L 442,462 L 446,385 Z"
-                      fill="#eaedf0" stroke="#cbd5e1" stroke-width="1"/>
-                <text x="475" y="485" font-size="12" fill="#94a3b8" font-weight="700" letter-spacing="2">BRASIL</text>
+                  <!-- REGIÓN AMAZONÍA -->
+                  <!-- Guainía (Naranja claro) -->
+                  <polygon class="dept-poly" fill="#ffa726" points="388,314 456,318 465,356 444,394 398,384 384,352"/>
+                  <!-- Guaviare (Verde) -->
+                  <polygon class="dept-poly" fill="#00897b" points="294,352 382,344 398,384 352,402 302,388"/>
+                  <!-- Vaupés (Amarillo) -->
+                  <polygon class="dept-poly" fill="#facc15" points="352,402 398,384 444,394 442,456 394,468 364,436"/>
+                  <!-- Caquetá (Magenta) -->
+                  <polygon class="dept-poly" fill="#d81b60" points="234,358 294,352 302,388 352,402 364,436 326,466 254,448 212,414"/>
+                  <!-- Putumayo (Amarillo suave) -->
+                  <polygon class="dept-poly" fill="#fde047" points="164,382 206,386 254,448 286,486 248,494 196,462 162,418"/>
+                  <!-- Amazonas (Verde esmeralda) -->
+                  <polygon class="dept-poly" fill="#00897b" points="254,448 326,466 364,436 394,468 386,522 368,566 378,622 358,626 346,568 298,524 248,494"/>
+                </g>
 
-                <!-- TERRITORIO CONTINENTAL DE COLOMBIA (Contorno Cartográfico Real) -->
-                <path filter="url(#landShadow)"
-                      d="M 326,38
-                         L 339,43 L 342,52 L 326,64 L 308,78 L 306,86
-                         L 292,84 L 274,84 L 255,95 L 238,108 L 224,124
-                         L 215,134 L 219,144 L 206,154 L 194,168 L 182,182
-                         L 165,186 L 154,202 L 158,216 L 152,232 L 146,256
-                         L 145,288 L 148,318 L 144,344 L 148,368 L 138,386
-                         L 118,406 L 98,424 L 94,438 L 114,445 L 134,448
-                         L 154,462 L 178,472 L 196,492 L 204,504
-                         L 228,512 L 258,522 L 286,538 L 308,554
-                         L 332,572 L 348,592 L 352,616 L 362,638
-                         L 378,635 L 382,612 L 368,582 L 366,554
-                         L 382,532 L 395,512 L 422,492 L 444,474
-                         L 442,442 L 446,412 L 444,385 L 456,364
-                         L 465,342 L 465,332 L 442,315 L 434,292
-                         L 428,272 L 398,262 L 376,252 L 362,235
-                         L 352,208 L 338,195 L 336,184 L 326,172
-                         L 324,148 L 314,128 L 312,115 L 308,95
-                         L 318,74 L 326,54 Z"
-                      fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
+                <!-- Isla de San Andrés y Providencia -->
+                <rect x="26" y="26" width="66" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                <ellipse cx="48" cy="52" rx="3.5" ry="6.5" fill="#d81b60" stroke="#ffffff" stroke-width="1"/>
+                <circle cx="68" cy="40" r="3" fill="#00897b" stroke="#ffffff" stroke-width="1"/>
+                <text x="59" y="71" class="dept-lbl">SAN ANDRÉS</text>
 
-                <!-- Isla de San Andrés y Providencia (Recuadro superior izquierdo estilo mapa oficial) -->
-                <rect x="24" y="24" width="68" height="58" rx="6" fill="#bce3ff" stroke="#7dd3fc" stroke-width="1"/>
-                <ellipse cx="48" cy="56" rx="3" ry="6" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
-                <circle cx="66" cy="40" r="2.5" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
-                <text x="58" y="75" text-anchor="middle" font-size="8" fill="#475569" font-weight="700">San Andrés</text>
+                <!-- ETIQUETAS DE LOS DEPARTAMENTOS (Estilo mapa político) -->
+                <text x="325" y="64" class="dept-lbl">GUAJIRA</text>
+                <text x="275" y="106" class="dept-lbl">MAGDALENA</text>
+                <text x="218" y="96" class="dept-lbl">ATLÁNTICO</text>
+                <text x="294" y="132" class="dept-lbl">CESAR</text>
+                <text x="246" y="152" class="dept-lbl">BOLÍVAR</text>
+                <text x="218" y="156" class="dept-lbl">SUCRE</text>
+                <text x="196" y="176" class="dept-lbl">CÓRDOBA</text>
+                <text x="314" y="172" class="dept-lbl">N. SANTANDER</text>
+                <text x="276" y="206" class="dept-lbl">SANTANDER</text>
+                <text x="208" y="220" class="dept-lbl">ANTIOQUIA</text>
+                <text x="288" y="244" class="dept-lbl">BOYACÁ</text>
+                <text x="348" y="212" class="dept-lbl">ARAUCA</text>
+                <text x="342" y="252" class="dept-lbl">CASANARE</text>
+                <text x="422" y="282" class="dept-lbl">VICHADA</text>
+                <text x="164" y="254" class="dept-lbl">CHOCÓ</text>
+                <text x="224" y="256" class="dept-lbl">CALDAS</text>
+                <text x="262" y="284" class="dept-lbl">BOGOTÁ / CUND.</text>
+                <text x="222" y="302" class="dept-lbl">TOLIMA</text>
+                <text x="174" y="310" class="dept-lbl">VALLE</text>
+                <text x="318" y="314" class="dept-lbl">META</text>
+                <text x="170" y="354" class="dept-lbl">CAUCA</text>
+                <text x="210" y="358" class="dept-lbl">HUILA</text>
+                <text x="424" y="356" class="dept-lbl">GUAINÍA</text>
+                <text x="344" y="376" class="dept-lbl">GUAVIARE</text>
+                <text x="136" y="408" class="dept-lbl">NARIÑO</text>
+                <text x="288" y="416" class="dept-lbl">CAQUETÁ</text>
+                <text x="404" y="428" class="dept-lbl">VAUPÉS</text>
+                <text x="204" y="446" class="dept-lbl">PUTUMAYO</text>
+                <text x="328" y="512" class="dept-lbl">AMAZONAS</text>
 
-                <!-- Relieve sutil de las 3 Cordilleras de los Andes -->
-                <path d="M 164,442 Q 178,340 198,225 Q 208,185 216,155" fill="none" stroke="url(#andesGrad)" stroke-width="14" stroke-linecap="round"/>
-                <path d="M 185,435 Q 214,335 232,235 Q 242,195 248,165" fill="none" stroke="url(#andesGrad)" stroke-width="16" stroke-linecap="round"/>
-                <path d="M 205,430 Q 255,335 292,235 Q 312,185 322,135" fill="none" stroke="url(#andesGrad)" stroke-width="18" stroke-linecap="round"/>
-
-                <!-- Ríos principales (Magdalena y Cauca) en azul tenue -->
-                <path d="M 254,100 Q 252,185 244,265 Q 232,345 212,415" fill="none" stroke="#93c5fd" stroke-width="1.3" opacity="0.8"/>
-                <path d="M 234,148 Q 212,235 194,325 Q 182,375 178,415" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.7"/>
-
-                <!-- Límites departamentales principales (Santander, Antioquia, Cundinamarca, Valle, Bolívar) -->
-                <path d="M 252,175 L 298,175 L 306,218 L 274,234 L 250,214 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
-                <path d="M 184,188 L 238,192 L 242,248 L 188,252 Z" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
-                <path d="M 236,272 L 284,272 L 282,322 L 234,318 Z" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,2"/>
-
-                <!-- Etiquetas geográficas de referencia -->
-                <text x="195" y="138" font-size="9" fill="#64748b" font-weight="600">Cartagena</text>
-                <text x="235" y="114" font-size="9" fill="#64748b" font-weight="600">Barranquilla</text>
-                <text x="275" y="102" font-size="8.5" fill="#64748b" font-weight="600">Santa Marta</text>
-                <text x="332" y="168" font-size="9" fill="#64748b" font-weight="600">Cúcuta</text>
-                <text x="296" y="198" font-size="9.5" fill="#0f172a" font-weight="700">Bucaramanga</text>
-                <text x="206" y="232" font-size="9" fill="#64748b" font-weight="600">Medellín</text>
-                <text x="266" y="296" font-size="9.5" fill="#0f172a" font-weight="700">Bogotá</text>
-                <text x="178" y="346" font-size="9" fill="#64748b" font-weight="600">Cali</text>
-                <text x="315" y="405" font-size="11" fill="#94a3b8" font-weight="800" letter-spacing="2">COLOMBIA</text>
-
-                <!-- Capa dinámica de burbujas geográficas -->
+                <!-- Capa dinámica donde se dibujan las burbujas de tus pacientes -->
                 <g id="mapBubblesLayer"></g>
               </g>
             </svg>
 
             <div class="map-legend">
-              <div style="font-weight: 800; margin-bottom: 4px; color: #0f172a;">Volumen / Criticidad</div>
+              <div style="font-weight: 800; margin-bottom: 4px; color: #0f172a;">Pacientes en Mapa</div>
               <div><span class="legend-dot" style="background: #12239e;"></span>Mayor concentración / Crítico</div>
               <div><span class="legend-dot" style="background: #118dff;"></span>Concentración media</div>
-              <div><span class="legend-dot" style="background: #00b7c3;"></span>Casos activos</div>
+              <div><span class="legend-dot" style="background: #0f172a;"></span>Casos activos</div>
             </div>
           </div>
         </div>
@@ -921,111 +963,100 @@
   </main>
 
   <script>
-    // Coordenadas geográficas reales [Latitud, Longitud] de municipios y ciudades de Colombia
-    const COLOMBIA_LAT_LON = {
-      "riohacha": [11.54, -72.91],
-      "maicao": [11.38, -72.24],
-      "santa marta": [11.24, -74.20],
-      "cienaga": [11.01, -74.25],
-      "barranquilla": [10.96, -74.80],
-      "soledad": [10.92, -74.76],
-      "sabanalarga": [10.63, -74.92],
-      "cartagena": [10.39, -75.48],
-      "turbaco": [10.33, -75.41],
-      "magangue": [9.24, -74.75],
-      "valledupar": [10.46, -73.25],
-      "aguachica": [8.31, -73.62],
-      "codazzi": [10.04, -73.24],
-      "sincelejo": [9.30, -75.39],
-      "corozal": [9.32, -75.29],
-      "monteria": [8.75, -75.88],
-      "lorica": [9.24, -75.81],
-      "cerete": [8.88, -75.79],
-      "apartado": [7.88, -76.63],
-      "turbo": [8.09, -76.73],
-      "cucuta": [7.89, -72.50],
-      "villa del rosario": [7.83, -72.47],
-      "los patios": [7.84, -72.50],
-      "ocana": [8.24, -73.35],
-      "pamplona": [7.38, -72.65],
-      "tibú": [8.64, -72.73],
-      "tibu": [8.64, -72.73],
-      "bucaramanga": [7.12, -73.12],
-      "floridablanca": [7.06, -73.09],
-      "piedecuesta": [6.99, -73.05],
-      "giron": [7.07, -73.17],
-      "barrancabermeja": [7.06, -73.85],
-      "san gil": [6.55, -73.13],
-      "socorro": [6.47, -73.26],
-      "malaga": [6.70, -72.73],
-      "barbosa": [5.93, -73.62],
-      "velez": [6.01, -73.67],
-      "cimitarra": [6.31, -73.95],
-      "puerto wilches": [7.35, -73.90],
-      "sabana de torres": [7.39, -73.50],
-      "arauca": [7.08, -70.76],
-      "saravena": [6.95, -71.88],
-      "tame": [6.46, -71.73],
-      "yopal": [5.34, -72.40],
-      "aguazul": [5.17, -72.55],
-      "tunja": [5.53, -73.36],
-      "duitama": [5.82, -73.03],
-      "sogamoso": [5.71, -72.93],
-      "chiquinquira": [5.62, -73.82],
-      "puerto boyaca": [5.98, -74.59],
-      "medellin": [6.24, -75.58],
-      "bello": [6.34, -75.56],
-      "envigado": [6.17, -75.59],
-      "itagui": [6.17, -75.61],
-      "rionegro": [6.15, -75.37],
-      "caucasia": [7.99, -75.20],
-      "quibdo": [5.69, -76.66],
-      "manizales": [5.07, -75.52],
-      "la dorada": [5.45, -74.66],
-      "pereira": [4.81, -75.69],
-      "dosquebradas": [4.84, -75.67],
-      "armenia": [4.53, -75.68],
-      "ibague": [4.44, -75.23],
-      "espinal": [4.15, -74.88],
-      "bogota": [4.61, -74.08],
-      "soacha": [4.58, -74.22],
-      "chia": [4.86, -74.06],
-      "zipaquira": [5.02, -74.00],
-      "facatativa": [4.81, -74.35],
-      "fusagasuga": [4.34, -74.36],
-      "girardot": [4.30, -74.80],
-      "villavicencio": [4.14, -73.63],
-      "acacias": [3.99, -73.76],
-      "granada": [3.55, -73.71],
-      "neiva": [2.93, -75.28],
-      "pitalito": [1.85, -76.05],
-      "garzon": [2.20, -75.63],
-      "cali": [3.45, -76.53],
-      "palmira": [3.54, -76.30],
-      "tulua": [4.08, -76.20],
-      "buga": [3.90, -76.30],
-      "cartago": [4.75, -75.91],
-      "buenaventura": [3.88, -77.03],
-      "popayan": [2.44, -76.61],
-      "santander de quilichao": [3.01, -76.48],
-      "florencia": [1.61, -75.61],
-      "pasto": [1.21, -77.28],
-      "ipiales": [0.83, -77.64],
-      "tumaco": [1.80, -78.76],
-      "mocoa": [1.15, -76.65],
-      "san jose del guaviare": [2.57, -72.64],
-      "leticia": [-4.21, -69.94],
-      "san andres": [12.58, -81.70]
+    // Coordenadas calibradas exactamente sobre los polígonos departamentales del mapa SVG [x, y]
+    const COLOMBIA_MAP_COORDS = {
+      "riohacha": [324, 56],
+      "maicao": [336, 60],
+      "santa marta": [274, 88],
+      "cienaga": [270, 96],
+      "barranquilla": [244, 102],
+      "soledad": [246, 107],
+      "sabanalarga": [242, 112],
+      "cartagena": [224, 124],
+      "turbaco": [228, 128],
+      "magangue": [254, 158],
+      "valledupar": [298, 106],
+      "aguachica": [278, 162],
+      "codazzi": [298, 122],
+      "sincelejo": [222, 150],
+      "corozal": [225, 152],
+      "monteria": [196, 166],
+      "lorica": [194, 156],
+      "cerete": [198, 162],
+      "apartado": [168, 194],
+      "turbo": [165, 188],
+      "cucuta": [314, 164],
+      "villa del rosario": [317, 167],
+      "los patios": [313, 168],
+      "ocana": [292, 162],
+      "pamplona": [306, 182],
+      "tibu": [312, 148],
+      "bucaramanga": [278, 196],
+      "floridablanca": [280, 200],
+      "piedecuesta": [281, 204],
+      "giron": [274, 199],
+      "barrancabermeja": [256, 198],
+      "san gil": [278, 214],
+      "socorro": [274, 218],
+      "malaga": [294, 210],
+      "barbosa": [264, 224],
+      "velez": [260, 222],
+      "cimitarra": [254, 214],
+      "puerto wilches": [258, 190],
+      "sabana de torres": [266, 192],
+      "arauca": [368, 208],
+      "saravena": [324, 202],
+      "tame": [328, 214],
+      "yopal": [332, 248],
+      "aguazul": [324, 252],
+      "tunja": [274, 248],
+      "duitama": [284, 240],
+      "sogamoso": [290, 244],
+      "chiquinquira": [262, 246],
+      "medellin": [208, 216],
+      "bello": [209, 212],
+      "envigado": [208, 220],
+      "itagui": [206, 220],
+      "rionegro": [216, 218],
+      "caucasia": [224, 188],
+      "quibdo": [166, 244],
+      "manizales": [218, 256],
+      "la dorada": [238, 250],
+      "pereira": [202, 262],
+      "dosquebradas": [204, 260],
+      "armenia": [208, 278],
+      "ibague": [224, 286],
+      "espinal": [232, 294],
+      "bogota": [262, 278],
+      "soacha": [258, 282],
+      "chia": [264, 272],
+      "zipaquira": [266, 266],
+      "facatativa": [252, 274],
+      "fusagasuga": [254, 288],
+      "girardot": [244, 288],
+      "villavicencio": [278, 296],
+      "acacias": [276, 304],
+      "granada": [282, 316],
+      "neiva": [214, 344],
+      "pitalito": [198, 378],
+      "garzon": [208, 362],
+      "cali": [174, 314],
+      "palmira": [180, 310],
+      "tulua": [184, 296],
+      "buga": [182, 302],
+      "cartago": [194, 276],
+      "buenaventura": [156, 308],
+      "popayan": [168, 352],
+      "santander de quilichao": [174, 336],
+      "florencia": [232, 386],
+      "pasto": [144, 412],
+      "ipiales": [136, 428],
+      "tumaco": [112, 416],
+      "mocoa": [176, 408],
+      "san jose del guaviare": [324, 366],
+      "leticia": [368, 608],
+      "san andres": [48, 52]
     };
-
-    // Proyección geográfica real (Lat/Lon -> X/Y en viewBox 600x660)
-    function projectLatLonToSvg(lat, lon) {
-      const minLon = -79.4, maxLon = -66.6;
-      const maxLat = 12.8, minLat = -4.5;
-      const x = ((lon - minLon) / (maxLon - minLon)) * 520 + 40;
-      const y = ((maxLat - lat) / (maxLat - minLat)) * 615 + 22;
-      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
-    }
 
     let mapZoomLevel = 1;
     let mapPanX = 0;
@@ -1037,9 +1068,8 @@
         mapPanX = 0;
         mapPanY = 0;
       } else {
-        // Centrar ligeramente hacia el eje andino / Santander al hacer zoom
-        mapPanX = -280 * (mapZoomLevel - 1);
-        mapPanY = -210 * (mapZoomLevel - 1);
+        mapPanX = -275 * (mapZoomLevel - 1);
+        mapPanY = -195 * (mapZoomLevel - 1);
       }
       document.getElementById('mapViewportGroup').setAttribute('transform', `translate(${mapPanX}, ${mapPanY}) scale(${mapZoomLevel})`);
     }
@@ -1132,10 +1162,10 @@
 
     function inferCityFromText(cityRaw, ipsRaw, regionalRaw) {
       const cleanCity = normalizeStr(cityRaw).replace(/d\.c\.|d\.e\.|s\.a\.|ips|clinica|hospital/g, '').trim();
-      if (cleanCity && COLOMBIA_LAT_LON[cleanCity]) return cityRaw.trim();
+      if (cleanCity && COLOMBIA_MAP_COORDS[cleanCity]) return cityRaw.trim();
 
       const combined = normalizeStr(`${cityRaw} ${ipsRaw} ${regionalRaw}`);
-      for (const cityKey of Object.keys(COLOMBIA_LAT_LON)) {
+      for (const cityKey of Object.keys(COLOMBIA_MAP_COORDS)) {
         if (combined.includes(cityKey)) {
           return cityRaw && cityRaw !== 'Sin Ciudad'
             ? cityRaw.trim()
@@ -1147,17 +1177,16 @@
 
     function getSvgCoordsForCity(cityName, regionalName) {
       const nCity = normalizeStr(cityName);
-      for (const [key, latLon] of Object.entries(COLOMBIA_LAT_LON)) {
-        if (nCity.includes(key)) return projectLatLonToSvg(latLon[0], latLon[1]);
+      for (const [key, xy] of Object.entries(COLOMBIA_MAP_COORDS)) {
+        if (nCity.includes(key)) return xy;
       }
       const nReg = normalizeStr(regionalName);
-      for (const [key, latLon] of Object.entries(COLOMBIA_LAT_LON)) {
-        if (nReg.includes(key)) return projectLatLonToSvg(latLon[0], latLon[1]);
+      for (const [key, xy] of Object.entries(COLOMBIA_MAP_COORDS)) {
+        if (nReg.includes(key)) return xy;
       }
-      // Dispersión controlada en zona andina si es un municipio pequeño no catalogado
       let hash = 0;
       for (let i = 0; i < nCity.length; i++) hash = nCity.charCodeAt(i) + ((hash << 5) - hash);
-      return projectLatLonToSvg(5.8 + (hash % 25) * 0.08, -73.8 + ((hash >> 3) % 25) * 0.08);
+      return [260 + (hash % 28), 215 + ((hash >> 3) % 28)];
     }
 
     async function handleGlobalFiles(fileList) {
@@ -1445,22 +1474,22 @@
 
       layer.innerHTML = cities.map(item => {
         const [cx, cy] = item.coords;
-        const radius = Math.max(7.5, Math.min(24, 7.5 + Math.sqrt(item.count / maxCount) * 16.5));
+        const radius = Math.max(8, Math.min(23, 8 + Math.sqrt(item.count / maxCount) * 15));
         const fill = item.criticos > 0 || item.count >= maxCount * 0.6
           ? '#12239e'
           : item.count >= maxCount * 0.25
             ? '#118dff'
-            : '#00b7c3';
+            : '#0f172a';
 
         const isSelected = selectedCity && normalizeStr(selectedCity) === normalizeStr(item.city);
-        const strokeColor = isSelected ? '#f59e0b' : '#ffffff';
-        const strokeWidth = isSelected ? 3 : 1.5;
+        const strokeColor = isSelected ? '#facc15' : '#ffffff';
+        const strokeWidth = isSelected ? 3 : 1.8;
 
         return `
           <g class="city-bubble"
              onclick="toggleCityBubble('${item.city.replace(/'/g, "\\'")}')"
              onmouseenter="showMapTooltip('${item.city.replace(/'/g, "\\'")}', '${item.regional.replace(/'/g, "\\'")}', ${item.count}, ${item.criticos}, ${item.maxDias})">
-            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" fill-opacity="0.88" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
+            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" fill-opacity="0.92" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
             <text x="${cx}" y="${cy + 3.2}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff" pointer-events="none">${item.count}</text>
           </g>
         `;
