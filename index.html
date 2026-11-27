@@ -289,14 +289,14 @@
       color: #0f172a;
     }
 
-    /* MAPA POLÍTICO DE COLOMBIA POR DEPARTAMENTOS (COMO LA IMAGEN ADJUNTA) */
+    /* MAPA POLÍTICO UNIFICADO DE COLOMBIA */
     .map-card {
-      background: radial-gradient(circle at center, #ffffff 0%, #e5e7eb 100%);
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e6e8ec 100%);
       border-radius: 12px;
       border: 1px solid #cbd5e1;
       position: relative;
       overflow: hidden;
-      height: 480px;
+      height: 500px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,25 +361,33 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.22);
       z-index: 10;
     }
-    .dept-poly {
+    .dept-shape {
       stroke: #ffffff;
-      stroke-width: 1.1;
+      stroke-width: 0.9;
       stroke-linejoin: round;
-      transition: opacity 0.15s ease;
+      stroke-linecap: round;
+      transition: filter 0.15s ease;
     }
-    .dept-poly:hover {
-      opacity: 0.88;
+    .dept-shape:hover {
+      filter: brightness(1.07);
     }
-    .dept-lbl {
-      font-size: 7.5px;
+    .dept-txt {
+      font-size: 6.8px;
       font-weight: 800;
-      fill: #1e293b;
+      fill: #111827;
       text-anchor: middle;
       pointer-events: none;
       letter-spacing: 0.02em;
     }
+    .cap-txt {
+      font-size: 5.8px;
+      font-weight: 600;
+      fill: #374151;
+      text-anchor: middle;
+      pointer-events: none;
+    }
     .city-bubble { cursor: pointer; }
-    .city-bubble:hover circle { stroke: #0f172a; stroke-width: 2.5; }
+    .city-bubble:hover circle { stroke: #facc15; stroke-width: 2.8; }
 
     /* FILTROS EN CASCADA */
     .geo-filter-panel {
@@ -689,7 +697,7 @@
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: MAPA POLÍTICO DE COLOMBIA POR DEPARTAMENTOS (COMO TU IMAGEN) -->
+        <!-- COLUMNA DERECHA: MAPA POLÍTICO UNIFICADO DE COLOMBIA -->
         <div style="display: flex; flex-direction: column;">
           <div class="sub-chart-title">
             <span>Mapa Político de Colombia — Distribución por Ciudad y Departamento</span>
@@ -698,8 +706,8 @@
 
           <div class="map-card">
             <div class="map-zoom-controls">
-              <button class="zoom-btn" onclick="zoomMap(1.35)" title="Acercar mapa">+</button>
-              <button class="zoom-btn" onclick="zoomMap(0.75)" title="Alejar mapa">−</button>
+              <button class="zoom-btn" onclick="zoomMap(1.4)" title="Acercar mapa">+</button>
+              <button class="zoom-btn" onclick="zoomMap(0.72)" title="Alejar mapa">−</button>
               <button class="zoom-btn" onclick="resetMapZoom()" title="Vista completa" style="font-size: 11px;">⌂</button>
             </div>
 
@@ -708,127 +716,30 @@
               <span style="color: #94a3b8; font-size: 11px;">Pasa el cursor o haz clic sobre una burbuja de ciudad para filtrar sus pacientes.</span>
             </div>
 
-            <!-- MAPA SVG DE COLOMBIA CON LOS 32 DEPARTAMENTOS A COLOR -->
+            <!-- MAPA TOPOLÓGICO UNIFICADO DE COLOMBIA (32 DEPARTAMENTOS SIN HUECOS) -->
             <svg id="colombiaMapSvg" viewBox="0 0 600 660" style="width: 100%; height: 100%;">
               <defs>
-                <filter id="colShadow" x="-5%" y="-5%" width="110%" height="110%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/>
+                <filter id="mapDropShadow" x="-6%" y="-6%" width="112%" height="112%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.22"/>
                 </filter>
               </defs>
 
               <g id="mapViewportGroup" transform="translate(0,0) scale(1)">
-                <g filter="url(#colShadow)">
-                  <!-- REGIÓN CARIBE -->
-                  <!-- La Guajira (Magenta) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="326,38 342,46 344,58 324,72 308,86 296,82 306,66"/>
-                  <!-- Magdalena (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="262,82 296,82 294,114 276,136 260,136 254,104"/>
-                  <!-- Atlántico (Amarillo) -->
-                  <polygon class="dept-poly" fill="#facc15" points="236,96 254,96 254,114 234,116"/>
-                  <!-- Cesar (Naranja) -->
-                  <polygon class="dept-poly" fill="#fb8c00" points="296,82 308,86 306,118 296,148 282,168 272,164 276,136 294,114"/>
-                  <!-- Bolívar (Magenta / Amarillo) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="218,118 236,116 254,114 260,136 276,136 272,164 252,186 238,184 238,154 224,142"/>
-                  <!-- Sucre (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="212,134 224,134 234,152 226,168 212,162"/>
-                  <!-- Córdoba (Amarillo) -->
-                  <polygon class="dept-poly" fill="#facc15" points="184,154 212,146 216,166 218,186 194,192 182,174"/>
+                <!-- Grupo unificado de departamentos con fronteras exactas compartidas -->
+                <g id="colombiaDepartmentsLayer" filter="url(#mapDropShadow)"></g>
 
-                  <!-- REGIÓN ANDINA Y SANTANDERES -->
-                  <!-- Norte de Santander (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="296,148 318,142 326,162 324,186 306,194 292,184 282,168"/>
-                  <!-- Santander (Magenta como en la imagen) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="252,186 282,168 292,184 306,194 294,222 264,226 248,212"/>
-                  <!-- Antioquia (Amarillo) -->
-                  <polygon class="dept-poly" fill="#facc15" points="166,184 194,192 218,186 238,184 252,186 248,212 242,242 204,248 184,238 174,212"/>
-                  <!-- Boyacá (Naranja / Ámbar) -->
-                  <polygon class="dept-poly" fill="#fb8c00" points="264,226 294,222 326,222 332,242 296,258 266,258 252,244"/>
-                  <!-- Caldas (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="204,248 242,242 246,258 212,264"/>
-                  <!-- Risaralda (Naranja) -->
-                  <polygon class="dept-poly" fill="#fb8c00" points="192,252 212,256 210,272 192,270"/>
-                  <!-- Quindío (Magenta) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="204,272 218,272 216,286 202,284"/>
-                  <!-- Cundinamarca y Bogotá (Magenta) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="242,244 266,258 286,262 282,298 252,304 238,286 240,262"/>
-                  <!-- Tolima (Amarillo) -->
-                  <polygon class="dept-poly" fill="#facc15" points="212,264 240,262 238,296 226,332 204,328 206,288"/>
-                  <!-- Huila (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="204,328 226,332 234,358 206,386 190,372 196,346"/>
-
-                  <!-- REGIÓN PACÍFICA -->
-                  <!-- Chocó (Naranja) -->
-                  <polygon class="dept-poly" fill="#fb8c00" points="154,198 168,186 178,214 188,242 192,272 182,296 154,294 148,254 152,222"/>
-                  <!-- Valle del Cauca (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="154,294 192,272 206,288 204,324 172,332 152,318"/>
-                  <!-- Cauca (Naranja) -->
-                  <polygon class="dept-poly" fill="#fb8c00" points="146,322 172,332 204,324 196,346 190,372 164,382 138,364"/>
-                  <!-- Nariño (Magenta) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="138,364 164,382 162,418 134,442 98,434 114,404"/>
-
-                  <!-- REGIÓN ORINOQUÍA -->
-                  <!-- Arauca (Amarillo claro) -->
-                  <polygon class="dept-poly" fill="#fde047" points="306,194 342,194 378,204 374,224 326,222"/>
-                  <!-- Casanare (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="296,222 374,224 388,254 342,276 296,258"/>
-                  <!-- Vichada (Naranja) -->
-                  <polygon class="dept-poly" fill="#fb8c00" points="374,224 442,242 464,274 456,318 388,314 388,254"/>
-                  <!-- Meta (Amarillo) -->
-                  <polygon class="dept-poly" fill="#facc15" points="266,258 342,276 388,278 382,344 294,352 252,334 252,304"/>
-
-                  <!-- REGIÓN AMAZONÍA -->
-                  <!-- Guainía (Naranja claro) -->
-                  <polygon class="dept-poly" fill="#ffa726" points="388,314 456,318 465,356 444,394 398,384 384,352"/>
-                  <!-- Guaviare (Verde) -->
-                  <polygon class="dept-poly" fill="#00897b" points="294,352 382,344 398,384 352,402 302,388"/>
-                  <!-- Vaupés (Amarillo) -->
-                  <polygon class="dept-poly" fill="#facc15" points="352,402 398,384 444,394 442,456 394,468 364,436"/>
-                  <!-- Caquetá (Magenta) -->
-                  <polygon class="dept-poly" fill="#d81b60" points="234,358 294,352 302,388 352,402 364,436 326,466 254,448 212,414"/>
-                  <!-- Putumayo (Amarillo suave) -->
-                  <polygon class="dept-poly" fill="#fde047" points="164,382 206,386 254,448 286,486 248,494 196,462 162,418"/>
-                  <!-- Amazonas (Verde esmeralda) -->
-                  <polygon class="dept-poly" fill="#00897b" points="254,448 326,466 364,436 394,468 386,522 368,566 378,622 358,626 346,568 298,524 248,494"/>
+                <!-- Recuadro Insular: San Andrés y Providencia -->
+                <g filter="url(#mapDropShadow)">
+                  <rect x="24" y="24" width="68" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+                  <ellipse cx="46" cy="52" rx="3.2" ry="6.2" fill="#d81b60" stroke="#ffffff" stroke-width="0.9"/>
+                  <circle cx="66" cy="40" r="2.8" fill="#00897b" stroke="#ffffff" stroke-width="0.9"/>
+                  <text x="58" y="72" class="dept-txt">SAN ANDRÉS</text>
                 </g>
 
-                <!-- Isla de San Andrés y Providencia -->
-                <rect x="26" y="26" width="66" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
-                <ellipse cx="48" cy="52" rx="3.5" ry="6.5" fill="#d81b60" stroke="#ffffff" stroke-width="1"/>
-                <circle cx="68" cy="40" r="3" fill="#00897b" stroke="#ffffff" stroke-width="1"/>
-                <text x="59" y="71" class="dept-lbl">SAN ANDRÉS</text>
+                <!-- Etiquetas de Departamentos y Capitales -->
+                <g id="colombiaLabelsLayer"></g>
 
-                <!-- ETIQUETAS DE LOS DEPARTAMENTOS (Estilo mapa político) -->
-                <text x="325" y="64" class="dept-lbl">GUAJIRA</text>
-                <text x="275" y="106" class="dept-lbl">MAGDALENA</text>
-                <text x="218" y="96" class="dept-lbl">ATLÁNTICO</text>
-                <text x="294" y="132" class="dept-lbl">CESAR</text>
-                <text x="246" y="152" class="dept-lbl">BOLÍVAR</text>
-                <text x="218" y="156" class="dept-lbl">SUCRE</text>
-                <text x="196" y="176" class="dept-lbl">CÓRDOBA</text>
-                <text x="314" y="172" class="dept-lbl">N. SANTANDER</text>
-                <text x="276" y="206" class="dept-lbl">SANTANDER</text>
-                <text x="208" y="220" class="dept-lbl">ANTIOQUIA</text>
-                <text x="288" y="244" class="dept-lbl">BOYACÁ</text>
-                <text x="348" y="212" class="dept-lbl">ARAUCA</text>
-                <text x="342" y="252" class="dept-lbl">CASANARE</text>
-                <text x="422" y="282" class="dept-lbl">VICHADA</text>
-                <text x="164" y="254" class="dept-lbl">CHOCÓ</text>
-                <text x="224" y="256" class="dept-lbl">CALDAS</text>
-                <text x="262" y="284" class="dept-lbl">BOGOTÁ / CUND.</text>
-                <text x="222" y="302" class="dept-lbl">TOLIMA</text>
-                <text x="174" y="310" class="dept-lbl">VALLE</text>
-                <text x="318" y="314" class="dept-lbl">META</text>
-                <text x="170" y="354" class="dept-lbl">CAUCA</text>
-                <text x="210" y="358" class="dept-lbl">HUILA</text>
-                <text x="424" y="356" class="dept-lbl">GUAINÍA</text>
-                <text x="344" y="376" class="dept-lbl">GUAVIARE</text>
-                <text x="136" y="408" class="dept-lbl">NARIÑO</text>
-                <text x="288" y="416" class="dept-lbl">CAQUETÁ</text>
-                <text x="404" y="428" class="dept-lbl">VAUPÉS</text>
-                <text x="204" y="446" class="dept-lbl">PUTUMAYO</text>
-                <text x="328" y="512" class="dept-lbl">AMAZONAS</text>
-
-                <!-- Capa dinámica donde se dibujan las burbujas de tus pacientes -->
+                <!-- Burbujas interactivas de tus pacientes -->
                 <g id="mapBubblesLayer"></g>
               </g>
             </svg>
@@ -963,99 +874,187 @@
   </main>
 
   <script>
-    // Coordenadas calibradas exactamente sobre los polígonos departamentales del mapa SVG [x, y]
+    // =========================================================================
+    // MALLA TOPOLÓGICA UNIFICADA DE COLOMBIA (Vértices compartidos = 0 huecos)
+    // =========================================================================
+    const V = {
+      // Costa Caribe y La Guajira
+      puntaGallinas: [338, 30], caboVela: [318, 42], riohacha: [305, 58],
+      paraguachon: [345, 58], maicao: [332, 68],
+      santaMarta: [270, 68], cienaga: [266, 82],
+      barranquilla: [242, 82], galapa: [232, 96],
+      cartagena: [220, 108], baru: [214, 120],
+      tolu: [212, 134], sanAntero: [202, 144],
+      monteriaCosta: [182, 156], arboletes: [168, 168],
+      turbo: [158, 184], acandi: [144, 180],
+
+      // Nodos internos Caribe / Magdalena Medio
+      valleduparN: [316, 84], valleduparS: [306, 118],
+      bosconia: [286, 114], plato: [262, 116],
+      calamar: [244, 108], carmenBolivar: [236, 126],
+      sincelejo: [222, 134], magangue: [248, 142],
+      elBanco: [272, 142], aguachica: [284, 162],
+      ayapel: [224, 168], caucasia: [216, 182],
+      sanPablo: [256, 178],
+
+      // Norte de Santander y Catatumbo
+      tibuN: [316, 134], tibuE: [332, 152],
+      cucuta: [328, 172], pamplona: [312, 188],
+      ocana: [294, 168],
+
+      // Santander
+      puertoWilches: [258, 188], barranca: [252, 204],
+      bucaramanga: [288, 194], malaga: [302, 206],
+      sanGil: [282, 216], cimitarra: [248, 224],
+      barbosa: [266, 228],
+
+      // Antioquia y Eje Cafetero
+      dabeiba: [166, 202], urrao: [168, 224],
+      medellin: [204, 214], puertoBerrio: [242, 218],
+      andes: [186, 242], sonson: [218, 242],
+      laDorada: [242, 248],
+      manizales: [214, 254], pereira: [198, 260],
+      armenia: [204, 274],
+
+      // Boyacá y Cundinamarca
+      chiquinquira: [260, 244], tunja: [282, 244],
+      sogamoso: [298, 242], cubara: [324, 204],
+      pisba: [316, 232],
+      guaduas: [242, 266], zipaquira: [268, 264],
+      bogota: [264, 282], villavicencio: [282, 294],
+      girardot: [244, 292], sumapaz: [256, 308],
+
+      // Tolima y Huila
+      honda: [238, 260], ibague: [222, 284],
+      chaparral: [212, 312], natagaima: [226, 322],
+      neiva: [214, 344], garzon: [204, 366],
+      pitalito: [192, 386],
+
+      // Costa Pacífica (Chocó, Valle, Cauca, Nariño)
+      jurado: [142, 204], bahiaSolano: [144, 234],
+      quibdo: [164, 244], nuqui: [144, 262],
+      istmina: [164, 272], sanJuanBoca: [152, 292],
+      buenaventura: [154, 308], cali: [176, 312],
+      tulua: [188, 292], cartago: [192, 272],
+      guapi: [138, 346], popayan: [172, 348],
+      bolivarCauca: [168, 376],
+      tumaco: [104, 404], caboManglares: [94, 422],
+      pasto: [144, 408], ipiales: [132, 434],
+
+      // Orinoquía (Arauca, Casanare, Vichada, Meta)
+      araucaCap: [376, 206], cravoNorte: [374, 224],
+      tame: [328, 218],
+      yopal: [314, 250], orocue: [348, 272],
+      puertoCarreno: [464, 246], cumaribo: [426, 286],
+      santaRosalia: [388, 268], amanaven: [456, 314],
+      puertoGaitan: [344, 294], puertoLleras: [298, 332],
+      laMacarena: [262, 352],
+
+      // Amazonía (Guainía, Guaviare, Vaupés, Caquetá, Putumayo, Amazonas)
+      inirida: [454, 334], sanFelipe: [456, 394],
+      mapiripan: [368, 338], sanJoseGuaviare: [318, 354],
+      calamarGuaviare: [316, 382], miraflores: [358, 396],
+      mitu: [418, 412], taraira: [426, 464],
+      sanVicenteCaguan: [256, 368], florencia: [216, 386],
+      solano: [264, 424], araracuara: [316, 456],
+      mocoa: [174, 406], puertoAsis: [166, 436],
+      puertoLeguizamo: [226, 468],
+      elEncanto: [276, 496], laPedrera: [392, 488],
+      tarapaca: [382, 558], leticia: [368, 622],
+      puertoNarino: [354, 616], atacuari: [348, 566]
+    };
+
+    const DEPARTMENTS_DATA = [
+      { name: "LA GUAJIRA", cap: "Riohacha", color: "#d81b60", lbl: [322, 54], pts: [V.puntaGallinas, V.paraguachon, V.maicao, V.valleduparN, V.riohacha, V.caboVela] },
+      { name: "MAGDALENA", cap: "Santa Marta", color: "#00897b", lbl: [274, 98], pts: [V.santaMarta, V.valleduparN, V.bosconia, V.elBanco, V.plato, V.calamar, V.barranquilla, V.cienaga] },
+      { name: "ATLÁNTICO", cap: "Barranquilla", color: "#facc15", lbl: [242, 96], pts: [V.barranquilla, V.calamar, V.cartagena, V.galapa] },
+      { name: "CESAR", cap: "Valledupar", color: "#fb8c00", lbl: [294, 134], pts: [V.valleduparN, V.tibuN, V.ocana, V.aguachica, V.elBanco, V.bosconia, V.valleduparS] },
+      { name: "BOLÍVAR", cap: "Cartagena", color: "#d81b60", lbl: [248, 156], pts: [V.cartagena, V.calamar, V.plato, V.elBanco, V.aguachica, V.sanPablo, V.caucasia, V.ayapel, V.magangue, V.carmenBolivar, V.baru] },
+      { name: "SUCRE", cap: "Sincelejo", color: "#00897b", lbl: [224, 146], pts: [V.baru, V.carmenBolivar, V.magangue, V.ayapel, V.sanAntero, V.tolu] },
+      { name: "CÓRDOBA", cap: "Montería", color: "#facc15", lbl: [198, 166], pts: [V.sanAntero, V.ayapel, V.caucasia, V.dabeiba, V.turbo, V.arboletes, V.monteriaCosta] },
+      { name: "N. SANTANDER", cap: "Cúcuta", color: "#00897b", lbl: [312, 168], pts: [V.tibuN, V.tibuE, V.cucuta, V.cubara, V.pamplona, V.ocana] },
+      { name: "SANTANDER", cap: "Bucaramanga", color: "#d81b60", lbl: [274, 206], pts: [V.aguachica, V.ocana, V.pamplona, V.malaga, V.sanGil, V.barbosa, V.cimitarra, V.puertoBerrio, V.barranca, V.puertoWilches, V.sanPablo] },
+      { name: "ANTIOQUIA", cap: "Medellín", color: "#facc15", lbl: [204, 214], pts: [V.turbo, V.dabeiba, V.caucasia, V.sanPablo, V.puertoWilches, V.barranca, V.puertoBerrio, V.laDorada, V.sonson, V.andes, V.urrao] },
+      { name: "CHOCÓ", cap: "Quibdó", color: "#fb8c00", lbl: [160, 246], pts: [V.acandi, V.turbo, V.dabeiba, V.urrao, V.andes, V.pereira, V.cartago, V.tulua, V.cali, V.buenaventura, V.sanJuanBoca, V.istmina, V.nuqui, V.quibdo, V.bahiaSolano, V.jurado] },
+      { name: "CALDAS", cap: "Manizales", color: "#00897b", lbl: [222, 254], pts: [V.andes, V.sonson, V.laDorada, V.honda, V.manizales, V.pereira] },
+      { name: "RISARALDA", cap: "Pereira", color: "#fb8c00", lbl: [198, 260], pts: [V.andes, V.pereira, V.armenia, V.cartago] },
+      { name: "QUINDÍO", cap: "Armenia", color: "#d81b60", lbl: [206, 274], pts: [V.pereira, V.manizales, V.ibague, V.armenia] },
+      { name: "BOYACÁ", cap: "Tunja", color: "#fb8c00", lbl: [288, 244], pts: [V.puertoBerrio, V.cimitarra, V.barbosa, V.sanGil, V.malaga, V.cubara, V.tame, V.pisba, V.yopal, V.sogamoso, V.tunja, V.zipaquira, V.chiquinquira, V.laDorada] },
+      { name: "CUNDINAMARCA", cap: "Bogotá", color: "#d81b60", lbl: [262, 280], pts: [V.laDorada, V.chiquinquira, V.zipaquira, V.tunja, V.villavicencio, V.sumapaz, V.girardot, V.guaduas, V.honda] },
+      { name: "TOLIMA", cap: "Ibagué", color: "#facc15", lbl: [222, 294], pts: [V.honda, V.guaduas, V.girardot, V.sumapaz, V.natagaima, V.chaparral, V.tulua, V.cartago, V.armenia, V.ibague, V.manizales] },
+      { name: "VALLE", cap: "Cali", color: "#00897b", lbl: [176, 304], pts: [V.buenaventura, V.cali, V.tulua, V.chaparral, V.popayan, V.guapi] },
+      { name: "CAUCA", cap: "Popayán", color: "#fb8c00", lbl: [174, 352], pts: [V.guapi, V.popayan, V.chaparral, V.neiva, V.garzon, V.pitalito, V.mocoa, V.bolivarCauca, V.pasto] },
+      { name: "HUILA", cap: "Neiva", color: "#00897b", lbl: [212, 348], pts: [V.chaparral, V.natagaima, V.sumapaz, V.sanVicenteCaguan, V.florencia, V.pitalito, V.garzon, V.neiva] },
+      { name: "NARIÑO", cap: "Pasto", color: "#d81b60", lbl: [134, 412], pts: [V.guapi, V.bolivarCauca, V.pasto, V.mocoa, V.puertoAsis, V.ipiales, V.caboManglares, V.tumaco] },
+      { name: "ARAUCA", cap: "Arauca", color: "#fde047", lbl: [350, 210], pts: [V.cubara, V.araucaCap, V.cravoNorte, V.tame] },
+      { name: "CASANARE", cap: "Yopal", color: "#00897b", lbl: [338, 250], pts: [V.tame, V.cravoNorte, V.santaRosalia, V.orocue, V.puertoGaitan, V.villavicencio, V.tunja, V.sogamoso, V.yopal, V.pisba] },
+      { name: "VICHADA", cap: "Pto. Carreño", color: "#fb8c00", lbl: [422, 278], pts: [V.cravoNorte, V.puertoCarreno, V.amanaven, V.mapiripan, V.puertoGaitan, V.orocue, V.santaRosalia] },
+      { name: "META", cap: "Villavicencio", color: "#facc15", lbl: [302, 314], pts: [V.villavicencio, V.puertoGaitan, V.mapiripan, V.sanJoseGuaviare, V.laMacarena, V.sanVicenteCaguan, V.sumapaz] },
+      { name: "GUAINÍA", cap: "Inírida", color: "#ffa726", lbl: [424, 356], pts: [V.mapiripan, V.amanaven, V.inirida, V.sanFelipe, V.mitu, V.miraflores, V.sanJoseGuaviare] },
+      { name: "GUAVIARE", cap: "San José", color: "#00897b", lbl: [334, 372], pts: [V.laMacarena, V.sanJoseGuaviare, V.miraflores, V.calamarGuaviare, V.sanVicenteCaguan] },
+      { name: "VAUPÉS", cap: "Mitú", color: "#facc15", lbl: [396, 428], pts: [V.calamarGuaviare, V.miraflores, V.mitu, V.taraira, V.laPedrera, V.araracuara] },
+      { name: "CAQUETÁ", cap: "Florencia", color: "#d81b60", lbl: [278, 412], pts: [V.sanVicenteCaguan, V.laMacarena, V.calamarGuaviare, V.araracuara, V.solano, V.puertoLeguizamo, V.mocoa, V.pitalito, V.florencia] },
+      { name: "PUTUMAYO", cap: "Mocoa", color: "#fde047", lbl: [194, 444], pts: [V.pitalito, V.mocoa, V.solano, V.puertoLeguizamo, V.puertoAsis] },
+      { name: "AMAZONAS", cap: "Leticia", color: "#00897b", lbl: [334, 514], pts: [V.puertoLeguizamo, V.solano, V.araracuara, V.laPedrera, V.tarapaca, V.leticia, V.puertoNarino, V.atacuari, V.elEncanto] }
+    ];
+
+    function initPoliticalMap() {
+      const deptLayer = document.getElementById('colombiaDepartmentsLayer');
+      const lblLayer = document.getElementById('colombiaLabelsLayer');
+
+      deptLayer.innerHTML = DEPARTMENTS_DATA.map(d => {
+        const pointsStr = d.pts.map(p => `${p[0]},${p[1]}`).join(' ');
+        return `<polygon class="dept-shape" fill="${d.color}" points="${pointsStr}" />`;
+      }).join('');
+
+      lblLayer.innerHTML = DEPARTMENTS_DATA.map(d => {
+        return `
+          <text x="${d.lbl[0]}" y="${d.lbl[1]}" class="dept-txt">${d.name}</text>
+          <text x="${d.lbl[0]}" y="${d.lbl[1] + 6.5}" class="cap-txt">${d.cap}</text>
+        `;
+      }).join('');
+    }
+
+    // Coordenadas exactas de ciudades sobre los vértices de la malla
     const COLOMBIA_MAP_COORDS = {
-      "riohacha": [324, 56],
-      "maicao": [336, 60],
-      "santa marta": [274, 88],
-      "cienaga": [270, 96],
-      "barranquilla": [244, 102],
-      "soledad": [246, 107],
-      "sabanalarga": [242, 112],
-      "cartagena": [224, 124],
-      "turbaco": [228, 128],
-      "magangue": [254, 158],
-      "valledupar": [298, 106],
-      "aguachica": [278, 162],
-      "codazzi": [298, 122],
-      "sincelejo": [222, 150],
-      "corozal": [225, 152],
-      "monteria": [196, 166],
-      "lorica": [194, 156],
-      "cerete": [198, 162],
-      "apartado": [168, 194],
-      "turbo": [165, 188],
-      "cucuta": [314, 164],
-      "villa del rosario": [317, 167],
-      "los patios": [313, 168],
-      "ocana": [292, 162],
-      "pamplona": [306, 182],
-      "tibu": [312, 148],
-      "bucaramanga": [278, 196],
-      "floridablanca": [280, 200],
-      "piedecuesta": [281, 204],
-      "giron": [274, 199],
-      "barrancabermeja": [256, 198],
-      "san gil": [278, 214],
-      "socorro": [274, 218],
-      "malaga": [294, 210],
-      "barbosa": [264, 224],
-      "velez": [260, 222],
-      "cimitarra": [254, 214],
-      "puerto wilches": [258, 190],
-      "sabana de torres": [266, 192],
-      "arauca": [368, 208],
-      "saravena": [324, 202],
-      "tame": [328, 214],
-      "yopal": [332, 248],
-      "aguazul": [324, 252],
-      "tunja": [274, 248],
-      "duitama": [284, 240],
-      "sogamoso": [290, 244],
-      "chiquinquira": [262, 246],
-      "medellin": [208, 216],
-      "bello": [209, 212],
-      "envigado": [208, 220],
-      "itagui": [206, 220],
-      "rionegro": [216, 218],
-      "caucasia": [224, 188],
-      "quibdo": [166, 244],
-      "manizales": [218, 256],
-      "la dorada": [238, 250],
-      "pereira": [202, 262],
-      "dosquebradas": [204, 260],
-      "armenia": [208, 278],
-      "ibague": [224, 286],
-      "espinal": [232, 294],
-      "bogota": [262, 278],
-      "soacha": [258, 282],
-      "chia": [264, 272],
-      "zipaquira": [266, 266],
-      "facatativa": [252, 274],
-      "fusagasuga": [254, 288],
-      "girardot": [244, 288],
-      "villavicencio": [278, 296],
-      "acacias": [276, 304],
-      "granada": [282, 316],
-      "neiva": [214, 344],
-      "pitalito": [198, 378],
-      "garzon": [208, 362],
-      "cali": [174, 314],
-      "palmira": [180, 310],
-      "tulua": [184, 296],
-      "buga": [182, 302],
-      "cartago": [194, 276],
-      "buenaventura": [156, 308],
-      "popayan": [168, 352],
-      "santander de quilichao": [174, 336],
-      "florencia": [232, 386],
-      "pasto": [144, 412],
-      "ipiales": [136, 428],
-      "tumaco": [112, 416],
-      "mocoa": [176, 408],
-      "san jose del guaviare": [324, 366],
-      "leticia": [368, 608],
-      "san andres": [48, 52]
+      "riohacha": V.riohacha, "maicao": V.maicao,
+      "santa marta": V.santaMarta, "cienaga": V.cienaga,
+      "barranquilla": V.barranquilla, "soledad": [244, 87], "sabanalarga": [238, 96],
+      "cartagena": V.cartagena, "turbaco": [224, 112], "magangue": V.magangue,
+      "valledupar": [306, 98], "aguachica": V.aguachica, "codazzi": [306, 112],
+      "sincelejo": V.sincelejo, "corozal": [226, 136],
+      "monteria": [192, 162], "lorica": [194, 150], "cerete": [196, 158],
+      "apartado": [164, 192], "turbo": V.turbo,
+      "cucuta": V.cucuta, "villa del rosario": [330, 175], "los patios": [326, 176],
+      "ocana": V.ocana, "pamplona": V.pamplona, "tibu": V.tibuN,
+      "bucaramanga": V.bucaramanga, "floridablanca": [289, 198], "piedecuesta": [290, 202],
+      "giron": [284, 197], "barrancabermeja": V.barranca,
+      "san gil": V.sanGil, "socorro": [278, 220], "malaga": V.malaga,
+      "barbosa": V.barbosa, "velez": [262, 226], "cimitarra": V.cimitarra,
+      "puerto wilches": V.puertoWilches, "sabana de torres": [268, 192],
+      "arauca": V.araucaCap, "saravena": [326, 208], "tame": V.tame,
+      "yopal": V.yopal, "aguazul": [310, 254],
+      "tunja": V.tunja, "duitama": [292, 238], "sogamoso": V.sogamoso, "chiquinquira": V.chiquinquira,
+      "medellin": V.medellin, "bello": [205, 210], "envigado": [204, 218], "itagui": [202, 218],
+      "rionegro": [212, 216], "caucasia": V.caucasia,
+      "quibdo": V.quibdo,
+      "manizales": V.manizales, "la dorada": V.laDorada,
+      "pereira": V.pereira, "dosquebradas": [200, 258],
+      "armenia": V.armenia,
+      "ibague": V.ibague, "espinal": [234, 290],
+      "bogota": V.bogota, "soacha": [260, 286], "chia": [266, 274], "zipaquira": V.zipaquira,
+      "facatativa": [254, 276], "fusagasuga": [256, 292], "girardot": V.girardot,
+      "villavicencio": V.villavicencio, "acacias": [280, 302], "granada": [286, 316],
+      "neiva": V.neiva, "pitalito": V.pitalito, "garzon": V.garzon,
+      "cali": V.cali, "palmira": [182, 310], "tulua": V.tulua, "buga": [184, 302],
+      "cartago": V.cartago, "buenaventura": V.buenaventura,
+      "popayan": V.popayan, "santander de quilichao": [176, 332],
+      "florencia": V.florencia,
+      "pasto": V.pasto, "ipiales": V.ipiales, "tumaco": V.tumaco,
+      "mocoa": V.mocoa,
+      "san jose del guaviare": V.sanJoseGuaviare,
+      "leticia": V.leticia,
+      "san andres": [46, 52]
     };
 
     let mapZoomLevel = 1;
@@ -1186,7 +1185,7 @@
       }
       let hash = 0;
       for (let i = 0; i < nCity.length; i++) hash = nCity.charCodeAt(i) + ((hash << 5) - hash);
-      return [260 + (hash % 28), 215 + ((hash >> 3) % 28)];
+      return [260 + (hash % 24), 215 + ((hash >> 3) % 24)];
     }
 
     async function handleGlobalFiles(fileList) {
@@ -1474,7 +1473,7 @@
 
       layer.innerHTML = cities.map(item => {
         const [cx, cy] = item.coords;
-        const radius = Math.max(8, Math.min(23, 8 + Math.sqrt(item.count / maxCount) * 15));
+        const radius = Math.max(8, Math.min(22, 8 + Math.sqrt(item.count / maxCount) * 14));
         const fill = item.criticos > 0 || item.count >= maxCount * 0.6
           ? '#12239e'
           : item.count >= maxCount * 0.25
@@ -1753,6 +1752,9 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porIps)), "Por_Institucion");
       XLSX.writeFile(wb, `Panorama_Remisiones_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
+
+    // Dibujar el mapa político de Colombia apenas cargue la página
+    initPoliticalMap();
   </script>
 </body>
 </html>
