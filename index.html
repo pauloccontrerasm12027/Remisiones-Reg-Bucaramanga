@@ -127,14 +127,14 @@
       padding: 16px 24px 32px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
     }
     .panel {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 15px 18px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
@@ -167,33 +167,6 @@
       border-radius: 6px;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-    }
-    .tag-catalog {
-      background-color: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1d4ed8;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .tag-catalog:hover { background-color: #dbeafe; }
-    .strip-box {
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .strip-gray {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #334155;
-    }
-    .strip-blue {
-      background-color: #eff6ff;
-      border: 1px solid #dbeafe;
-      color: #1e40af;
     }
 
     /* 5 RECUADROS KPI DE COLORES */
@@ -247,7 +220,7 @@
       border: 2px dashed #93c5fd;
       background-color: #f8fafc;
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -261,7 +234,103 @@
       background-color: #eff6ff;
     }
 
-    /* TARJETAS DE IPS REMITENTES (InstituciónRemite) */
+    /* PANEL DE FILTROS GEOGRÁFICOS: 5 REGIONALES + CIUDAD + IPS */
+    .geo-filter-panel {
+      background: linear-gradient(to right, #f8fafc, #eff6ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .regional-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #1e3a8a;
+      margin-right: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .reg-btn {
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .reg-btn:hover {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .reg-btn.active {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+    .reg-pill-count {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .reg-btn.active .reg-pill-count {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .cascading-selects-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .select-group label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .geo-select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #94a3b8;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .geo-select:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    /* TARJETAS DE IPS REMITENTES */
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -287,6 +356,7 @@
       font-size: 12px;
       width: 240px;
       outline: none;
+      background-color: #ffffff;
     }
     .search-input:focus {
       border-color: #0d9488;
@@ -525,7 +595,7 @@
         <div class="brand-icon">+</div>
         <div>
           <div class="brand-title">Analizador Diario de Remisiones — Regional Bucaramanga</div>
-          <div class="brand-subtitle">Clasificación automática por InstituciónRemite, Servicio Requerido, Días de Espera y Datos Completos del Paciente</div>
+          <div class="brand-subtitle">Clasificación por Regional, Ciudad, InstituciónRemite, Servicio Requerido y Días de Espera</div>
         </div>
       </div>
 
@@ -555,7 +625,7 @@
           <div class="rules-header">
             <span class="tag-reglas">REGLAS ACTIVAS</span>
             <span style="font-size: 12px; color: #334155;">
-              Lectura directa de tu matriz (<code>InstituciónRemite</code>, <code>Servicio</code>, <code>FechaRadicación</code>, <code>Estado</code>)
+              Lectura automática (<code>Regional</code>, <code>Ciudad</code>, <code>InstituciónRemite</code>, <code>Servicio</code>, <code>FechaRadicación</code>)
             </span>
             <select id="statusFilterMode" onchange="reprocessWithFilter()" style="padding: 3px 8px; border-radius: 6px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 600;">
               <option value="PENDIENTES">Solo Pendientes / En Trámite</option>
@@ -563,17 +633,16 @@
             </select>
           </div>
 
-          <!-- Zona de arrastre / clic rápido -->
           <div id="dropZone" class="drop-banner" onclick="document.getElementById('globalExcelInput').click()">
             <div>
               <div style="font-size: 13px; font-weight: 700; color: #0f172a;">
                 📂 Haz clic aquí o arrastra tu archivo Excel diario (.xlsx, .xls, .csv)
               </div>
               <div style="font-size: 11.5px; color: #475569; margin-top: 2px;">
-                Detecta automáticamente: N° Radicado, FechaRadicación, NúmeroDocumento, Nombre, Edad, Regimen, InstituciónRemite, Diagnostico, Observaciones, Regional, Ciudad, Servicio, Motivo de remision y Estado.
+                Clasifica las 5 Regionales, Ciudades, IPS donde está cada paciente, Servicio requerido y tiempos de espera.
               </div>
             </div>
-            <div style="display: flex; gap: 8px;" onclick="event.stopPropagation()">
+            <div onclick="event.stopPropagation()">
               <span id="loadedFilesStatus" style="padding: 6px 10px; border-radius: 8px; background: #e2e8f0; color: #334155; font-size: 11.5px; font-weight: 700;">
                 Sin archivo cargado
               </span>
@@ -607,21 +676,60 @@
       </div>
     </section>
 
-    <!-- PANEL 2: DÓNDE ESTÁN LOS PACIENTES (InstituciónRemite) -->
+    <!-- NUEVO PANEL DE FILTRADO RÁPIDO: LAS 5 REGIONALES + CIUDAD + IPS -->
+    <section class="geo-filter-panel">
+      <!-- Fila 1: Botones directos de las 5 Regionales -->
+      <div class="regional-row">
+        <span class="filter-section-label">📍 Filtrar por Regional:</span>
+        <div id="regionalButtonsContainer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 7px;">
+          <button class="reg-btn active" onclick="selectRegional(null)">
+            Todas las Regionales <span class="reg-pill-count" id="regCountAll">0</span>
+          </button>
+          <span style="font-size: 12px; color: #64748b; font-style: italic;">(Se cargarán automáticamente las 5 regionales de tu Excel)</span>
+        </div>
+      </div>
+
+      <!-- Fila 2: Desplegables en cascada por Ciudad, IPS y Buscador General -->
+      <div class="cascading-selects-row">
+        <div class="select-group">
+          <label for="selectCityFilter">🏙️ Filtrar por Ciudad / Municipio</label>
+          <select id="selectCityFilter" class="geo-select" onchange="onCitySelectChange(this.value)">
+            <option value="">Todas las ciudades (0)</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="selectIpsFilter">🏥 Filtrar por IPS Remitente (Dónde está)</label>
+          <select id="selectIpsFilter" class="geo-select" onchange="onIpsSelectChange(this.value)">
+            <option value="">Todas las IPS (0)</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="globalSearchInput">🔍 Buscar Paciente, Cédula, Radicado o CIE-10</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="globalSearchInput" class="search-input" style="width: 100%;" oninput="renderAll()" placeholder="Escribe nombre, documento, radicado..." />
+            <button id="btnClearFilters" class="btn btn-light hidden" style="color: #be123c; border-color: #fecdd3; background: #fff1f2; white-space: nowrap;" onclick="resetFilters()">✕ Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: TARJETAS POR IPS REMITENTE -->
     <section class="panel">
       <div class="section-header">
         <div>
-          <div class="section-title">¿Dónde están los pacientes? — Clasificación por Institución Remitente</div>
-          <div class="section-sub">Se genera automáticamente con las instituciones de tu archivo. Haz clic en cualquier tarjeta para filtrar sus pacientes.</div>
+          <div class="section-title">¿Dónde están los pacientes? — Tarjetas por Institución Remitente</div>
+          <div class="section-sub">Haz clic sobre cualquier institución para filtrar sus pacientes o usa los selectores superiores.</div>
         </div>
         <div style="display: flex; align-items: center; gap: 8px;">
-          <input type="text" id="searchIpsInput" class="search-input" oninput="renderIpsGrid()" placeholder="Filtrar IPS o ciudad..." />
+          <input type="text" id="searchIpsInput" class="search-input" oninput="renderIpsGrid()" placeholder="Buscar tarjeta de IPS o ciudad..." />
           <button class="btn btn-light" id="btnToggleGrid" onclick="toggleIpsGrid()">Contraer</button>
         </div>
       </div>
 
       <div id="ipsCardsContainer" class="ips-grid">
-        <div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: #94a3b8; font-size: 12.5px; border: 1.5px dashed #cbd5e1; border-radius: 12px;">
+        <div style="grid-column: 1 / -1; text-align: center; padding: 22px; color: #94a3b8; font-size: 12.5px; border: 1.5px dashed #cbd5e1; border-radius: 12px;">
           Sube tu archivo Excel en el recuadro superior para clasificar automáticamente las instituciones donde están los pacientes.
         </div>
       </div>
@@ -635,10 +743,6 @@
           <div id="specialtyChipsContainer" class="chips-list">
             <span style="font-size: 12px; color: #94a3b8; font-style: italic;">Esperando carga de archivo...</span>
           </div>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <input type="text" id="globalSearchInput" class="search-input" oninput="renderTables()" placeholder="Buscar radicado, nombre, cédula, CIE-10..." />
-          <button id="btnClearFilters" class="btn btn-light hidden" style="color: #be123c; border-color: #fecdd3; background: #fff1f2;" onclick="resetFilters()">✕ Quitar filtros</button>
         </div>
       </div>
     </section>
@@ -659,8 +763,9 @@
               <th class="th-green">Días Espera</th>
               <th class="th-green">N° Radicado</th>
               <th class="th-green">Fecha Radicación</th>
+              <th class="th-green">Regional</th>
+              <th class="th-green">Ciudad</th>
               <th class="th-green">Institución Remite (Dónde está)</th>
-              <th class="th-green">Ciudad / Regional</th>
               <th class="th-green">Servicio Requerido</th>
               <th class="th-green">Nombre Paciente</th>
               <th class="th-green">Documento</th>
@@ -671,7 +776,7 @@
             </tr>
           </thead>
           <tbody id="tableCuadro1Body">
-            <tr><td colspan="12" style="text-align: center; padding: 24px; color: #94a3b8;">Sube tu archivo Excel para visualizar los pacientes.</td></tr>
+            <tr><td colspan="13" style="text-align: center; padding: 24px; color: #94a3b8;">Sube tu archivo Excel para visualizar los pacientes.</td></tr>
           </tbody>
         </table>
       </div>
@@ -693,8 +798,9 @@
               <th class="th-blue">Días Espera</th>
               <th class="th-blue">N° Radicado</th>
               <th class="th-blue">Fecha Radicación</th>
+              <th class="th-blue">Regional</th>
+              <th class="th-blue">Ciudad</th>
               <th class="th-blue">Institución Remite (Dónde está)</th>
-              <th class="th-blue">Ciudad / Regional</th>
               <th class="th-blue">Servicio Requerido</th>
               <th class="th-blue">Nombre Paciente</th>
               <th class="th-blue">Documento</th>
@@ -705,7 +811,7 @@
             </tr>
           </thead>
           <tbody id="tableCuadro2Body">
-            <tr><td colspan="12" style="text-align: center; padding: 24px; color: #94a3b8;">Sube tu archivo Excel para visualizar los pacientes.</td></tr>
+            <tr><td colspan="13" style="text-align: center; padding: 24px; color: #94a3b8;">Sube tu archivo Excel para visualizar los pacientes.</td></tr>
           </tbody>
         </table>
       </div>
@@ -715,13 +821,14 @@
 
   <script>
     let rawRows = [];
-    let processedCases = [];
-    let selectedIpsFilter = null;
-    let selectedSpecialtyFilter = null;
+    let allValidCases = [];       // Todos los casos tras filtro de estado (Pendientes / Todos)
+    let selectedRegional = null;  // Filtro Regional activo
+    let selectedCity = null;      // Filtro Ciudad activo
+    let selectedIps = null;       // Filtro IPS activo
+    let selectedSpecialty = null; // Filtro Servicio activo
     let privacyMode = false;
     let gridCollapsed = false;
 
-    // Drag & Drop en la zona de carga
     const dropZone = document.getElementById('dropZone');
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
@@ -745,7 +852,6 @@
       return String(str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
-    // Busca el valor de una columna tolerando espacios o saltos de línea del encabezado
     function getColValue(row, targetKeywords) {
       const keys = Object.keys(row);
       for (const kw of targetKeywords) {
@@ -805,8 +911,10 @@
       statusEl.style.backgroundColor = '#d1fae5';
       statusEl.style.color = '#065f46';
 
-      selectedIpsFilter = null;
-      selectedSpecialtyFilter = null;
+      selectedRegional = null;
+      selectedCity = null;
+      selectedIps = null;
+      selectedSpecialty = null;
       reprocessWithFilter();
     }
 
@@ -824,7 +932,6 @@
         parsedDate = new Date(Math.round((val - 25569) * 86400 * 1000));
       } else {
         const str = String(val).trim();
-        // Soporta DD/MM/YYYY o YYYY-MM-DD con o sin hora
         const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
         const ymd = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
         if (ymd) {
@@ -857,13 +964,12 @@
 
     function reprocessWithFilter() {
       const mode = document.getElementById('statusFilterMode').value;
-      processedCases = [];
+      allValidCases = [];
 
       rawRows.forEach((row) => {
         const estadoRaw = String(getColValue(row, ['estado']) || 'Pendiente').trim();
         const estadoNorm = normalizeStr(estadoRaw);
 
-        // Si el filtro está en "Solo Pendientes", excluye los cerrados/aceptados/cancelados/trasladados
         if (mode === 'PENDIENTES' && estadoRaw !== '') {
           const isClosed = estadoNorm.includes('aceptad') ||
                            estadoNorm.includes('ubicad') ||
@@ -885,14 +991,14 @@
         const institucion = String(getColValue(row, ['institucionremite', 'institucion', 'ips']) || 'Institución No Especificada').trim();
         const diagnostico = String(getColValue(row, ['diagnostico', 'cie']) || '—').trim();
         const observaciones = String(getColValue(row, ['observaciones', 'observacion']) || '').trim();
-        const regional = String(getColValue(row, ['regional']) || '').trim();
-        const ciudad = String(getColValue(row, ['ciudad', 'municipio']) || '').trim();
+        const regional = String(getColValue(row, ['regional']) || 'Sin Regional').trim();
+        const ciudad = String(getColValue(row, ['ciudad', 'municipio']) || 'Sin Ciudad').trim();
         const servicio = String(getColValue(row, ['servicio', 'especialidad']) || 'Sin Servicio Especificado').trim();
         const motivo = String(getColValue(row, ['motivoderemision', 'motivo']) || '').trim();
 
         const dias = parseDaysWaiting(fechaRadRaw);
 
-        processedCases.push({
+        allValidCases.push({
           radicado,
           fechaTexto: formatDisplayDate(fechaRadRaw),
           dias,
@@ -911,51 +1017,173 @@
         });
       });
 
-      // Ordenar de mayor a menor días de espera
-      processedCases.sort((a, b) => b.dias - a.dias);
+      allValidCases.sort((a, b) => b.dias - a.dias);
       renderAll();
     }
 
-    function renderAll() {
-      updateKpis();
-      renderIpsGrid();
-      renderSpecialtyChips();
-      renderTables();
-      document.getElementById('btnClearFilters').classList.toggle('hidden', !selectedIpsFilter && !selectedSpecialtyFilter);
+    // Obtener casos filtrados por Regional, Ciudad, IPS, Servicio y Buscador
+    function getFilteredCases(ignoreIps = false, ignoreSpec = false) {
+      const q = normalizeStr(document.getElementById('globalSearchInput').value);
+
+      return allValidCases.filter(c => {
+        if (selectedRegional && normalizeStr(c.regional) !== normalizeStr(selectedRegional)) return false;
+        if (selectedCity && normalizeStr(c.ciudad) !== normalizeStr(selectedCity)) return false;
+        if (!ignoreIps && selectedIps && normalizeStr(c.institucion) !== normalizeStr(selectedIps)) return false;
+        if (!ignoreSpec && selectedSpecialty && c.servicio !== selectedSpecialty) return false;
+        if (q) {
+          const text = normalizeStr(`${c.radicado} ${c.regional} ${c.institucion} ${c.ciudad} ${c.servicio} ${c.nombre} ${c.documento} ${c.diagnostico} ${c.motivo} ${c.observaciones}`);
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
     }
 
-    function updateKpis() {
-      const ipsSet = new Set(processedCases.map(c => normalizeStr(c.institucion)));
-      const criticos = processedCases.filter(c => c.dias >= 5).length;
-      const alerta = processedCases.filter(c => c.dias >= 3 && c.dias <= 4).length;
-      const sumDias = processedCases.reduce((acc, c) => acc + c.dias, 0);
+    function renderAll() {
+      renderRegionalButtons();
+      renderCascadingDropdowns();
+
+      const currentFiltered = getFilteredCases(false, false);
+      updateKpis(currentFiltered);
+      renderIpsGrid(getFilteredCases(true, false));
+      renderSpecialtyChips(getFilteredCases(false, true));
+      renderTables(currentFiltered);
+
+      const hasAnyFilter = Boolean(selectedRegional || selectedCity || selectedIps || selectedSpecialty || document.getElementById('globalSearchInput').value.trim());
+      document.getElementById('btnClearFilters').classList.toggle('hidden', !hasAnyFilter);
+    }
+
+    // 1. Renderizar los botones de las 5 Regionales
+    function renderRegionalButtons() {
+      const container = document.getElementById('regionalButtonsContainer');
+      if (allValidCases.length === 0) {
+        container.innerHTML = `
+          <button class="reg-btn active" onclick="selectRegional(null)">
+            Todas las Regionales <span class="reg-pill-count">0</span>
+          </button>
+          <span style="font-size: 12px; color: #64748b; font-style: italic;">(Se mostrarán aquí las 5 regionales al subir tu archivo)</span>
+        `;
+        return;
+      }
+
+      const regMap = {};
+      allValidCases.forEach(c => {
+        const key = c.regional || 'Sin Regional';
+        regMap[key] = (regMap[key] || 0) + 1;
+      });
+
+      // Ordenar por mayor cantidad de casos (tomando todas las regionales detectadas, destacando las 5 principales)
+      const sortedRegionals = Object.entries(regMap).sort((a, b) => b[1] - a[1]);
+
+      let html = `
+        <button class="reg-btn ${!selectedRegional ? 'active' : ''}" onclick="selectRegional(null)">
+          Todas las Regionales <span class="reg-pill-count">${allValidCases.length}</span>
+        </button>
+      `;
+
+      sortedRegionals.forEach(([regName, count]) => {
+        const isActive = selectedRegional && normalizeStr(selectedRegional) === normalizeStr(regName);
+        html += `
+          <button class="reg-btn ${isActive ? 'active' : ''}" onclick="selectRegional('${regName.replace(/'/g, "\\'")}')">
+            ${regName} <span class="reg-pill-count">${count}</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 2. Renderizar desplegables en cascada de Ciudad e IPS según la Regional elegida
+    function renderCascadingDropdowns() {
+      const citySelect = document.getElementById('selectCityFilter');
+      const ipsSelect = document.getElementById('selectIpsFilter');
+
+      // Base de casos filtrados por Regional para poblar Ciudades
+      const casesInRegional = allValidCases.filter(c =>
+        !selectedRegional || normalizeStr(c.regional) === normalizeStr(selectedRegional)
+      );
+
+      const cityCounts = {};
+      casesInRegional.forEach(c => {
+        cityCounts[c.ciudad] = (cityCounts[c.ciudad] || 0) + 1;
+      });
+      const sortedCities = Object.entries(cityCounts).sort((a, b) => b[1] - a[1]);
+
+      citySelect.innerHTML = `<option value="">Todas las ciudades (${casesInRegional.length})</option>` +
+        sortedCities.map(([city, count]) => {
+          const sel = selectedCity && normalizeStr(selectedCity) === normalizeStr(city) ? 'selected' : '';
+          return `<option value="${city.replace(/"/g, '&quot;')}" ${sel}>${city} (${count})</option>`;
+        }).join('');
+
+      // Base de casos filtrados por Regional + Ciudad para poblar IPS
+      const casesInCity = casesInRegional.filter(c =>
+        !selectedCity || normalizeStr(c.ciudad) === normalizeStr(selectedCity)
+      );
+
+      const ipsCounts = {};
+      casesInCity.forEach(c => {
+        ipsCounts[c.institucion] = (ipsCounts[c.institucion] || 0) + 1;
+      });
+      const sortedIps = Object.entries(ipsCounts).sort((a, b) => b[1] - a[1]);
+
+      ipsSelect.innerHTML = `<option value="">Todas las IPS (${casesInCity.length})</option>` +
+        sortedIps.map(([ips, count]) => {
+          const sel = selectedIps && normalizeStr(selectedIps) === normalizeStr(ips) ? 'selected' : '';
+          return `<option value="${ips.replace(/"/g, '&quot;')}" ${sel}>${ips} (${count})</option>`;
+        }).join('');
+    }
+
+    function selectRegional(regName) {
+      selectedRegional = (selectedRegional && regName && normalizeStr(selectedRegional) === normalizeStr(regName)) ? null : regName;
+      // Al cambiar de regional, limpiar ciudad e IPS si ya no pertenecen a la nueva regional
+      selectedCity = null;
+      selectedIps = null;
+      renderAll();
+    }
+
+    function onCitySelectChange(val) {
+      selectedCity = val || null;
+      selectedIps = null;
+      renderAll();
+    }
+
+    function onIpsSelectChange(val) {
+      selectedIps = val || null;
+      renderAll();
+    }
+
+    function updateKpis(list) {
+      const ipsSet = new Set(list.map(c => normalizeStr(c.institucion)));
+      const criticos = list.filter(c => c.dias >= 5).length;
+      const alerta = list.filter(c => c.dias >= 3 && c.dias <= 4).length;
+      const sumDias = list.reduce((acc, c) => acc + c.dias, 0);
 
       document.getElementById('kpiIpsActive').textContent = ipsSet.size;
-      document.getElementById('kpiTotalPendientes').textContent = processedCases.length;
+      document.getElementById('kpiTotalPendientes').textContent = list.length;
       document.getElementById('kpiCriticos').textContent = criticos;
       document.getElementById('kpiAlerta').textContent = alerta;
-      document.getElementById('kpiPromDias').textContent = processedCases.length ? (sumDias / processedCases.length).toFixed(1) : '0';
+      document.getElementById('kpiPromDias').textContent = list.length ? (sumDias / list.length).toFixed(1) : '0';
     }
 
-    function renderIpsGrid() {
+    function renderIpsGrid(baseList) {
       const container = document.getElementById('ipsCardsContainer');
       const search = normalizeStr(document.getElementById('searchIpsInput').value);
 
-      if (processedCases.length === 0) {
+      if (allValidCases.length === 0) {
         container.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: #94a3b8; font-size: 12.5px; border: 1.5px dashed #cbd5e1; border-radius: 12px;">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 22px; color: #94a3b8; font-size: 12.5px; border: 1.5px dashed #cbd5e1; border-radius: 12px;">
             Sube tu archivo Excel en el recuadro superior para clasificar automáticamente las instituciones donde están los pacientes.
           </div>`;
         return;
       }
 
       const ipsMap = {};
-      processedCases.forEach(c => {
+      baseList.forEach(c => {
         const key = normalizeStr(c.institucion);
         if (!ipsMap[key]) {
           ipsMap[key] = {
             name: c.institucion,
-            city: c.ciudad || c.regional || 'SANTANDER',
+            city: c.ciudad || 'SANTANDER',
+            regional: c.regional || '',
             count: 0,
             maxDias: 0
           };
@@ -967,17 +1195,24 @@
       let list = Object.values(ipsMap).sort((a, b) => b.count - a.count);
       if (search) {
         list = list.filter(item =>
-          normalizeStr(item.name).includes(search) || normalizeStr(item.city).includes(search)
+          normalizeStr(item.name).includes(search) ||
+          normalizeStr(item.city).includes(search) ||
+          normalizeStr(item.regional).includes(search)
         );
       }
 
+      if (list.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: #94a3b8; font-size: 12px;">No hay IPS que coincidan con los filtros seleccionados.</div>`;
+        return;
+      }
+
       container.innerHTML = list.map(ips => {
-        const isSelected = selectedIpsFilter && normalizeStr(selectedIpsFilter) === normalizeStr(ips.name);
+        const isSelected = selectedIps && normalizeStr(selectedIps) === normalizeStr(ips.name);
         return `
-          <div onclick="toggleIpsFilter('${ips.name.replace(/'/g, "\\'")}')" class="ips-card ${isSelected ? 'selected-filter' : ''}">
+          <div onclick="toggleIpsCard('${ips.name.replace(/'/g, "\\'")}')" class="ips-card ${isSelected ? 'selected-filter' : ''}">
             <div>
               <div class="ips-card-top">
-                <span class="city-badge">${ips.city}</span>
+                <span class="city-badge" title="${ips.regional}">${ips.city}</span>
                 <span class="count-pill">${ips.count} ${ips.count === 1 ? 'paciente' : 'pacientes'}</span>
               </div>
               <div class="ips-name">${ips.name}</div>
@@ -991,21 +1226,26 @@
       }).join('');
     }
 
-    function renderSpecialtyChips() {
+    function renderSpecialtyChips(baseList) {
       const container = document.getElementById('specialtyChipsContainer');
-      if (processedCases.length === 0) {
+      if (allValidCases.length === 0) {
         container.innerHTML = `<span style="font-size: 12px; color: #94a3b8; font-style: italic;">Esperando carga de archivo...</span>`;
         return;
       }
 
       const map = {};
-      processedCases.forEach(c => {
+      baseList.forEach(c => {
         map[c.servicio] = (map[c.servicio] || 0) + 1;
       });
 
       const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      if (sorted.length === 0) {
+        container.innerHTML = `<span style="font-size: 12px; color: #94a3b8;">Sin especialidades en este filtro.</span>`;
+        return;
+      }
+
       container.innerHTML = sorted.map(([serv, count]) => {
-        const active = selectedSpecialtyFilter === serv;
+        const active = selectedSpecialty === serv;
         return `
           <button onclick="toggleSpecialtyFilter('${serv.replace(/'/g, "\\'")}')" class="chip-btn ${active ? 'active' : ''}">
             <span>${serv}</span>
@@ -1015,32 +1255,20 @@
       }).join('');
     }
 
-    function renderTables() {
-      const q = normalizeStr(document.getElementById('globalSearchInput').value);
-
-      const filtered = processedCases.filter(c => {
-        if (selectedIpsFilter && normalizeStr(c.institucion) !== normalizeStr(selectedIpsFilter)) return false;
-        if (selectedSpecialtyFilter && c.servicio !== selectedSpecialtyFilter) return false;
-        if (q) {
-          const text = normalizeStr(`${c.radicado} ${c.institucion} ${c.ciudad} ${c.servicio} ${c.nombre} ${c.documento} ${c.diagnostico} ${c.motivo} ${c.observaciones}`);
-          if (!text.includes(q)) return false;
-        }
-        return true;
-      });
-
+    function renderTables(filtered) {
       const criticosList = filtered.filter(c => c.dias >= 3);
       const recientesList = filtered.filter(c => c.dias < 3);
 
       document.getElementById('badgeCuadro1').textContent = `${criticosList.length} casos`;
       document.getElementById('badgeCuadro2').textContent = `${recientesList.length} casos`;
 
-      document.getElementById('tableCuadro1Body').innerHTML = buildRowsHtml(criticosList, 'No hay pacientes con 3 o más días de espera.');
-      document.getElementById('tableCuadro2Body').innerHTML = buildRowsHtml(recientesList, 'No hay pacientes recientes (0 a 2 días) para mostrar.');
+      document.getElementById('tableCuadro1Body').innerHTML = buildRowsHtml(criticosList, 'No hay pacientes con 3 o más días de espera en esta selección.');
+      document.getElementById('tableCuadro2Body').innerHTML = buildRowsHtml(recientesList, 'No hay pacientes recientes (0 a 2 días) en esta selección.');
     }
 
     function buildRowsHtml(list, emptyMsg) {
       if (list.length === 0) {
-        return `<tr><td colspan="12" style="text-align: center; padding: 24px; color: #94a3b8;">${emptyMsg}</td></tr>`;
+        return `<tr><td colspan="13" style="text-align: center; padding: 24px; color: #94a3b8;">${emptyMsg}</td></tr>`;
       }
       return list.map(c => {
         const pillClass = c.dias >= 5 ? 'day-crit' : c.dias >= 3 ? 'day-warn' : 'day-ok';
@@ -1051,8 +1279,7 @@
           ? '****' + c.documento.slice(-4)
           : c.documento;
 
-        const ubicacion = [c.ciudad, c.regional].filter(Boolean).join(' · ') || '—';
-        const edadReg = [c.edad ? `${c.edad} años` : '', c.regimen].filter(v => v && v !== '—').join(' · ') || '—';
+        const edadReg = [c.edad && c.edad !== '—' ? `${c.edad} años` : '', c.regimen].filter(v => v && v !== '—').join(' · ') || '—';
         const motivoObs = [
           c.motivo ? `<strong>Motivo:</strong> ${c.motivo}` : '',
           c.observaciones ? `<strong>Obs:</strong> ${c.observaciones}` : ''
@@ -1063,8 +1290,9 @@
             <td><span class="day-pill ${pillClass}">${c.dias} ${c.dias === 1 ? 'día' : 'días'}</span></td>
             <td style="font-weight: 700; white-space: nowrap;">${c.radicado}</td>
             <td style="white-space: nowrap; color: #64748b;">${c.fechaTexto}</td>
+            <td style="font-weight: 600; color: #1e3a8a; white-space: nowrap;">${c.regional}</td>
+            <td style="color: #475569; white-space: nowrap;">${c.ciudad}</td>
             <td style="font-weight: 700; color: #0f172a;">${c.institucion}</td>
-            <td style="font-size: 11px; color: #475569;">${ubicacion}</td>
             <td><span class="esp-pill">${c.servicio}</span></td>
             <td style="font-weight: 600; color: #0f172a;">${pacName}</td>
             <td style="font-family: monospace; white-space: nowrap;">${pacDoc}</td>
@@ -1077,27 +1305,30 @@
       }).join('');
     }
 
-    function toggleIpsFilter(ipsName) {
-      selectedIpsFilter = (selectedIpsFilter && normalizeStr(selectedIpsFilter) === normalizeStr(ipsName)) ? null : ipsName;
+    function toggleIpsCard(ipsName) {
+      selectedIps = (selectedIps && normalizeStr(selectedIps) === normalizeStr(ipsName)) ? null : ipsName;
       renderAll();
     }
 
     function toggleSpecialtyFilter(serv) {
-      selectedSpecialtyFilter = (selectedSpecialtyFilter === serv) ? null : serv;
+      selectedSpecialty = (selectedSpecialty === serv) ? null : serv;
       renderAll();
     }
 
     function resetFilters() {
-      selectedIpsFilter = null;
-      selectedSpecialtyFilter = null;
+      selectedRegional = null;
+      selectedCity = null;
+      selectedIps = null;
+      selectedSpecialty = null;
       document.getElementById('globalSearchInput').value = '';
+      document.getElementById('searchIpsInput').value = '';
       renderAll();
     }
 
     function togglePrivacyMode() {
       privacyMode = !privacyMode;
       document.getElementById('btnPrivacy').textContent = privacyMode ? 'Mostrar Nombres' : 'Ocultar Nombres';
-      renderTables();
+      renderAll();
     }
 
     function toggleIpsGrid() {
@@ -1108,9 +1339,11 @@
 
     function clearAllData() {
       rawRows = [];
-      processedCases = [];
-      selectedIpsFilter = null;
-      selectedSpecialtyFilter = null;
+      allValidCases = [];
+      selectedRegional = null;
+      selectedCity = null;
+      selectedIps = null;
+      selectedSpecialty = null;
       document.getElementById('globalExcelInput').value = '';
       const statusEl = document.getElementById('loadedFilesStatus');
       statusEl.textContent = 'Sin archivo cargado';
@@ -1120,8 +1353,9 @@
     }
 
     function exportReport() {
-      if (processedCases.length === 0) {
-        alert("Primero sube tu archivo Excel para exportar el reporte clasificado.");
+      const currentList = getFilteredCases(false, false);
+      if (currentList.length === 0) {
+        alert("No hay datos filtrados para exportar. Sube tu archivo Excel primero.");
         return;
       }
       if (typeof XLSX === 'undefined') {
@@ -1129,13 +1363,13 @@
         return;
       }
 
-      const detalle = processedCases.map(c => ({
+      const detalle = currentList.map(c => ({
         "Días Espera": c.dias,
         "N° Radicado": c.radicado,
         "FechaRadicación": c.fechaTexto,
-        "InstituciónRemite": c.institucion,
-        "Ciudad": c.ciudad,
         "Regional": c.regional,
+        "Ciudad": c.ciudad,
+        "InstituciónRemite": c.institucion,
         "Servicio": c.servicio,
         "Nombre": c.nombre,
         "NúmeroDocumento": c.documento,
@@ -1148,9 +1382,9 @@
       }));
 
       const porIps = {};
-      processedCases.forEach(c => {
+      currentList.forEach(c => {
         if (!porIps[c.institucion]) {
-          porIps[c.institucion] = { "InstituciónRemite": c.institucion, "Ciudad": c.ciudad, "Total Pacientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
+          porIps[c.institucion] = { "Regional": c.regional, "Ciudad": c.ciudad, "InstituciónRemite": c.institucion, "Total Pacientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
         }
         porIps[c.institucion]["Total Pacientes"]++;
         if (c.dias >= 5) porIps[c.institucion]["Críticos (>=5d)"]++;
@@ -1158,7 +1392,7 @@
       });
 
       const porServ = {};
-      processedCases.forEach(c => {
+      currentList.forEach(c => {
         if (!porServ[c.servicio]) {
           porServ[c.servicio] = { "Servicio Requerido": c.servicio, "Total Pacientes": 0, "Críticos (>=5d)": 0, "Máx. Días Espera": 0 };
         }
@@ -1171,7 +1405,7 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detalle), "Detalle_Pacientes");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porIps).sort((a, b) => b["Total Pacientes"] - a["Total Pacientes"])), "Por_Institucion");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.values(porServ).sort((a, b) => b["Total Pacientes"] - a["Total Pacientes"])), "Por_Servicio");
-      XLSX.writeFile(wb, `Clasificacion_Remisiones_Bucaramanga_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      XLSX.writeFile(wb, `Clasificacion_Remisiones_${selectedRegional || 'Regionales'}_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
   </script>
 </body>
